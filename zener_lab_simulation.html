@@ -489,12 +489,16 @@ const LABS = {
     ],
     getSteps: (m) => m === 'bias' ? [
       { title: 'R1 · 1 kΩ Series', desc: 'Insert 1 kΩ series resistor at D3 ↔ D8.', holes: ['D3','D8'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#dc2626','#eab308'] },
-      { title: 'R2 · 4 kΩ Branch 1', desc: 'Insert first 4 kΩ branch resistor at E8 ↔ F8.', holes: ['E8','F8'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
-      { title: 'R3 · 4 kΩ Branch 2', desc: 'Insert second 4 kΩ branch resistor at E11 ↔ F11.', holes: ['E11','F11'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
-      { title: 'Top Bus Jumper (8–11)', desc: 'Link branch top nodes A8 ↔ A11.', holes: ['A8','A11'], type: 'jumper', col: '#0ea5e9' },
-      { title: 'Bot Bus Jumper (8–11)', desc: 'Link branch bottom nodes J8 ↔ J11.', holes: ['J8','J11'], type: 'jumper', col: '#64748b' },
-      { title: 'DC Supply (+) & (−)', desc: 'Connect PS+ to C3 and PS− to H8.', holes: ['C3','H8'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS+' },
-      { title: 'DMM Probe (+)', desc: 'Connect VΩ probe to B8 (node voltage).', holes: ['B8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
+      { title: 'R2 · 4 kΩ Branch 1', desc: 'Insert 4 kΩ branch 1 at E8 ↔ F8.', holes: ['E8','F8'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
+      { title: 'R3 · 4 kΩ Branch 2', desc: 'Insert 4 kΩ branch 2 at E11 ↔ F11.', holes: ['E11','F11'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
+      { title: 'R4 · 4 kΩ Branch 3', desc: 'Insert 4 kΩ branch 3 at E14 ↔ F14.', holes: ['E14','F14'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
+      { title: 'R5 · 4 kΩ Branch 4', desc: 'Insert 4 kΩ branch 4 at E17 ↔ F17.', holes: ['E17','F17'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
+      { title: 'Top Bus Jumpers', desc: 'Link branch top nodes A8 ↔ A11 (auto-links bus).', holes: ['A8','A11'], type: 'jumper', col: '#0ea5e9' },
+      { title: 'Top Bus Jumpers 2', desc: 'Link branch top nodes C11 ↔ A14 and C14 ↔ A17.', holes: ['C14','A17'], type: 'jumper', col: '#0ea5e9' },
+      { title: 'Bottom Bus Jumpers', desc: 'Link branch bottom nodes J8 ↔ J17.', holes: ['J8','J17'], type: 'jumper', col: '#64748b' },
+      { title: 'DC Supply (+) Red', desc: 'Connect PS+ to C3.', holes: ['C3'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS+' },
+      { title: 'DC Supply (−) Black', desc: 'Connect PS− to H8.', holes: ['H8'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'PS−', bot: true },
+      { title: 'DMM Probe (+)', desc: 'Connect VΩ probe to B8.', holes: ['B8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
       { title: 'DMM COM (−)', desc: 'Connect COM probe to G8.', holes: ['G8'], type: 'wire', px: 525, py: 18, col: '#7c3aed', lbl: 'COM' }
     ] : [
       { title: '100 Ω Power Load', desc: 'Insert 100 Ω resistor (Brown-Black-Brown) at E8 ↔ F8.', holes: ['E8','F8'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#5c2d0c','#eab308'] },
@@ -505,35 +509,50 @@ const LABS = {
     ]
   },
   '04': {
-    title: 'Lab 04: Half-Wave & Full-Wave Bridge Rectifiers',
+    title: 'Lab 04: Half-Wave & Full-Wave Rectification',
     scopeType: 'wave',
     sourceName: 'AC SOURCE (Vpeak)', unit: 'Vp', min: 2, max: 15, step: 0.5, def: 10,
     modes: [
       { id: 'half', label: 'Half-Wave Rectifier' },
+      { id: 'center', label: 'Center-Tapped Full-Wave' },
       { id: 'bridge', label: 'Full-Wave Bridge' }
     ],
     options: [
-      { id: 'filterCap', label: 'Filter C:', choices: [['0','No Filter (Unfiltered)'],['22','22 µF Cap'],['470','470 µF Cap']] }
+      { id: 'loadRes', label: 'Load RL:', choices: [['500','500 Ω'],['1000','1 kΩ (1000 Ω)'],['100','100 Ω'],['10000','10 kΩ']] },
+      { id: 'filterCap', label: 'Filter C:', choices: [['0','No Filter (0 µF)'],['47','47 µF Cap'],['470','470 µF Cap']] }
     ],
     getSteps: (m) => m === 'half' ? [
-      { title: '1N4002 Rectifier Diode', desc: 'Insert 1N4002 diode: Anode D5, Cathode (silver band) D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
-      { title: '10 kΩ Load Resistor', desc: 'Insert RL = 10 kΩ across E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
-      { title: 'Filter Capacitor', desc: 'Insert electrolytic cap (+ at C13, − at C16).', holes: ['C13','C16'], type: 'cap' },
+      { title: '1N4002 Rectifier Diode', desc: 'Insert 1N4002 diode: Anode D5 → Cathode (silver band) D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
+      { title: 'Load Resistor RL', desc: 'Insert load resistor RL across E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#10b981','#0f172a','#5c2d0c','#eab308'] },
+      { title: 'Filter Capacitor (C)', desc: 'Insert electrolytic cap (+ at C13, − at C16).', holes: ['C13','C16'], type: 'cap' },
       { title: 'Cap Ground Jumper', desc: 'Connect J13 ↔ A16 to ground filter negative.', holes: ['J13','A16'], type: 'jumper', col: '#475569' },
-      { title: 'AC Source HI (CH1)', desc: 'Connect Function Gen HI to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC HI' },
-      { title: 'AC Return LO', desc: 'Connect Function Gen LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'AC LO', bot: true },
-      { title: 'Scope CH2 Output', desc: 'Connect GDS-1102B CH2 tip to A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
-      { title: 'Scope Ground Clip', desc: 'Connect Scope GND clip to I13.', holes: ['I13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+      { title: 'AC Source HI (CH1)', desc: 'Connect Transformer/FG HI to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC HI' },
+      { title: 'AC Return LO', desc: 'Connect AC Return LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'AC LO', bot: true },
+      { title: 'Scope CH2 Output (+)', desc: 'Connect GDS-1102B CH2 tip to A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2+' },
+      { title: 'Scope Ground Clip (−)', desc: 'Connect Scope GND clip to I13.', holes: ['I13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+    ] : (m === 'center' ? [
+      { title: 'Diode D1 (D5 → D13)', desc: 'Insert D1: Anode D5 → Cathode (silver band) D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
+      { title: 'Diode D2 (C9 → B13)', desc: 'Insert D2: Anode C9 → Cathode (silver band) B13.', holes: ['C9','B13'], type: 'diode1n', rev: false },
+      { title: 'Load Resistor RL', desc: 'Insert load resistor RL across E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#10b981','#0f172a','#5c2d0c','#eab308'] },
+      { title: 'Filter Capacitor (C)', desc: 'Insert electrolytic cap (+ at C13, − at C16).', holes: ['C13','C16'], type: 'cap' },
+      { title: 'Cap Ground Jumper', desc: 'Connect J13 ↔ A16 to ground filter negative.', holes: ['J13','A16'], type: 'jumper', col: '#475569' },
+      { title: 'Transformer AC1', desc: 'Connect Transformer End AC1 to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC1' },
+      { title: 'Transformer AC2', desc: 'Connect Transformer End AC2 to A9.', holes: ['A9'], type: 'wire', px: 215, py: 18, col: '#f59e0b', lbl: 'AC2' },
+      { title: 'Center-Tap (CT)', desc: 'Connect Transformer Center-Tap (CT) to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'CT GND', bot: true },
+      { title: 'Scope CH2 Output (+)', desc: 'Connect Scope CH2 tip to A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2+' }
     ] : [
-      { title: 'Bridge D1 (D5→D13)', desc: 'Insert D1: Anode D5, Cathode D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
-      { title: 'Bridge D2 (H13→E9)', desc: 'Insert D2: Anode H13, Cathode E9.', holes: ['H13','E9'], type: 'diode1n', rev: true },
-      { title: 'Bridge D3 (I13→E5)', desc: 'Insert D3: Anode I13, Cathode E5.', holes: ['I13','E5'], type: 'diode1n', rev: true },
-      { title: 'Bridge D4 (C9→B13)', desc: 'Insert D4: Anode C9, Cathode B13.', holes: ['C9','B13'], type: 'diode1n', rev: false },
-      { title: '10 kΩ Load RL', desc: 'Insert RL = 10 kΩ at E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
-      { title: 'Filter Capacitor', desc: 'Insert filter capacitor at C13 ↔ C16.', holes: ['C13','C16'], type: 'cap' },
-      { title: 'Transformer AC1 & AC2', desc: 'Connect AC1 to A5 and AC2 to A9.', holes: ['A5','A9'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC1/2' },
-      { title: 'Scope CH2 Output', desc: 'Connect Scope CH2 across load at A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2+' }
-    ]
+      { title: 'Bridge D1 (D5 → D13)', desc: 'Insert D1: Anode D5 → Cathode (silver band) D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
+      { title: 'Bridge D2 (H13 → E9)', desc: 'Insert D2: Anode H13 → Cathode (silver band) E9.', holes: ['H13','E9'], type: 'diode1n', rev: false },
+      { title: 'Bridge D3 (I13 → E5)', desc: 'Insert D3: Anode I13 → Cathode (silver band) E5.', holes: ['I13','E5'], type: 'diode1n', rev: false },
+      { title: 'Bridge D4 (C9 → B13)', desc: 'Insert D4: Anode C9 → Cathode (silver band) B13.', holes: ['C9','B13'], type: 'diode1n', rev: false },
+      { title: 'Load Resistor RL', desc: 'Insert load resistor RL across E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#10b981','#0f172a','#5c2d0c','#eab308'] },
+      { title: 'Filter Capacitor (C)', desc: 'Insert electrolytic cap (+ at C13, − at C16).', holes: ['C13','C16'], type: 'cap' },
+      { title: 'Cap Ground Jumper', desc: 'Connect J13 ↔ A16 to ground filter negative.', holes: ['J13','A16'], type: 'jumper', col: '#475569' },
+      { title: 'Transformer AC1', desc: 'Connect secondary AC1 lead to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC1' },
+      { title: 'Transformer AC2', desc: 'Connect secondary AC2 lead to A9.', holes: ['A9'], type: 'wire', px: 215, py: 18, col: '#f59e0b', lbl: 'AC2' },
+      { title: 'Scope CH2 (+)', desc: 'Connect Scope CH2 (+) probe to A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2+' },
+      { title: 'Scope CH2 (−)', desc: 'Connect Scope CH2 (−) return to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'CH2−', bot: true }
+    ])
   },
   '05': {
     title: 'Lab 05: Diode Clipping Circuits',
@@ -607,6 +626,7 @@ let state = {
   sourceVal: 10.0,
   secVal: 2.0,
   zenerModel: '6.2',
+  loadRes: '500',
   filterCap: '0',
   sweepActive: false,
   sweepDir: 1,
@@ -738,15 +758,33 @@ function computeLabPhysics() {
   }
   if (state.labId === '04') {
     const cap = parseFloat(state.filterCap || '0');
-    const drop = state.mode === 'half' ? 0.7 : 1.4;
+    const RL = parseFloat(state.loadRes || '500');
+    const drop = state.mode === 'bridge' ? 1.4 : 0.7;
     const VpeakOut = Math.max(0, V - drop);
-    const freq = state.mode === 'half' ? 50 : 100;
-    const ripple = cap > 0 ? Math.min(VpeakOut*0.5, VpeakOut / (freq * 10000 * cap * 1e-6)) : VpeakOut;
-    const Vdc = cap > 0 ? (VpeakOut - ripple/2) : (state.mode==='half' ? VpeakOut/Math.PI : (2*VpeakOut)/Math.PI);
+    const f = 50; // 50 Hz mains AC
+    const freqOut = state.mode === 'half' ? f : 2 * f;
+
+    let Vdc, ripplePP, rFactor;
+    if (cap > 0) {
+      // Filtered capacitor-input rectifier: Vr(pp) ≈ Vm / (f_out * RL * C)
+      const C = cap * 1e-6;
+      ripplePP = Math.min(VpeakOut, VpeakOut / (freqOut * RL * C));
+      Vdc = Math.max(0, VpeakOut - ripplePP / 2);
+      const Vr_rms = ripplePP / (2 * Math.sqrt(3));
+      rFactor = Vdc > 0 ? (Vr_rms / Vdc) : 0;
+    } else {
+      // Unfiltered rectifier
+      Vdc = state.mode === 'half' ? (VpeakOut / Math.PI) : ((2 * VpeakOut) / Math.PI);
+      ripplePP = VpeakOut;
+      rFactor = state.mode === 'half' ? 1.21 : 0.482;
+    }
+    const Idc_mA = (Vdc / RL) * 1000;
     return {
-      dmm1: (Vdc/10).toFixed(2), dmm1U: 'mA', dmm2: Vdc.toFixed(2), dmm2U: 'V',
-      dmm2Sub: cap>0?`Filtered (${cap}µF)`:'Pulsating DC',
-      m1: VpeakOut.toFixed(2)+' V', m2: Vdc.toFixed(2)+' V', m3: (cap>0?ripple.toFixed(2)+' Vpp':'Unfiltered'), iMa: Vdc/10
+      dmm1: Idc_mA.toFixed(2), dmm1U: 'mA', dmm2: Vdc.toFixed(2), dmm2U: 'V',
+      dmm2Sub: cap > 0 ? `RL=${RL}Ω, C=${cap}µF` : `RL=${RL}Ω (Unfiltered)`,
+      m1: Vdc.toFixed(2) + ' V (Vdc)', m2: 'r = ' + rFactor.toFixed(3),
+      m3: cap > 0 ? ripplePP.toFixed(2) + ' Vpp rip' : (state.mode==='half'?'η ≈ 40.6%':'η ≈ 81.2%'),
+      iMa: Idc_mA
     };
   }
   if (state.labId === '05') {
@@ -957,10 +995,17 @@ function drawBreadboard(phys) {
   function draw1N4002(x1,y1,x2,y2,isRev) {
     bbCtx.save();
     const cx = (x1+x2)/2, cy = (y1+y2)/2;
+    const angle = Math.atan2(y2-y1, x2-x1);
     bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.4;
     bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(x2,y2); bbCtx.stroke();
-    bbCtx.fillStyle = '#1e293b'; bbCtx.beginPath(); bbCtx.roundRect(cx-17, cy-6, 34, 12, 2); bbCtx.fill();
-    bbCtx.fillStyle = '#cbd5e1'; bbCtx.fillRect(isRev?cx-14:cx+9, cy-6, 5, 12);
+    bbCtx.translate(cx, cy);
+    bbCtx.rotate(angle);
+    // Drop shadow
+    bbCtx.fillStyle = 'rgba(0,0,0,0.28)'; bbCtx.beginPath(); bbCtx.roundRect(-16, -4, 34, 12, 2); bbCtx.fill();
+    // Black DO-41 1N4002 body
+    bbCtx.fillStyle = '#1e293b'; bbCtx.beginPath(); bbCtx.roundRect(-17, -6, 34, 12, 2); bbCtx.fill();
+    // Silver cathode stripe at cathode end (+x if !isRev, -x if isRev)
+    bbCtx.fillStyle = '#e2e8f0'; bbCtx.fillRect(isRev?-14:9, -6, 5, 12);
     bbCtx.restore();
   }
 
@@ -1057,12 +1102,14 @@ function drawScope(phys) {
       const phase = (x / w) * Math.PI * 4;
       let vout = 0;
       if (state.labId === '04') {
-        const drop = state.mode === 'half' ? 0.7 : 1.4;
+        const RL = parseFloat(state.loadRes || '500');
+        const drop = state.mode === 'bridge' ? 1.4 : 0.7;
         const raw = state.mode === 'half' ? Math.max(0, Vp*Math.sin(phase)-drop) : Math.max(0, Math.abs(Vp*Math.sin(phase))-drop);
         if (cap > 0) {
           const Vpk = Math.max(0, Vp - drop);
-          const rip = Math.min(Vpk*0.45, Vpk / ((state.mode==='half'?50:100)*10000*cap*1e-6));
-          vout = Math.max(raw, Vpk - rip * (0.5 + 0.5*Math.sin(phase - 0.5)));
+          const fOut = state.mode === 'half' ? 50 : 100;
+          const rip = Math.min(Vpk * 0.85, Vpk / (fOut * RL * cap * 1e-6));
+          vout = Math.max(raw, Vpk - rip * (0.5 + 0.5 * Math.sin(phase - 0.5)));
         } else vout = raw;
       } else if (state.labId === '05') {
         const vin = Vp * Math.sin(phase);
