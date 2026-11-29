@@ -493,19 +493,22 @@ const LABS = {
       { title: 'R3 · 4 kΩ Branch 2', desc: 'Insert 4 kΩ branch 2 at E11 ↔ F11.', holes: ['E11','F11'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
       { title: 'R4 · 4 kΩ Branch 3', desc: 'Insert 4 kΩ branch 3 at E14 ↔ F14.', holes: ['E14','F14'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
       { title: 'R5 · 4 kΩ Branch 4', desc: 'Insert 4 kΩ branch 4 at E17 ↔ F17.', holes: ['E17','F17'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
-      { title: 'Top Bus Jumpers', desc: 'Link branch top nodes A8 ↔ A11 (auto-links bus).', holes: ['A8','A11'], type: 'jumper', col: '#0ea5e9' },
-      { title: 'Top Bus Jumpers 2', desc: 'Link branch top nodes C11 ↔ A14 and C14 ↔ A17.', holes: ['C14','A17'], type: 'jumper', col: '#0ea5e9' },
-      { title: 'Bottom Bus Jumpers', desc: 'Link branch bottom nodes J8 ↔ J17.', holes: ['J8','J17'], type: 'jumper', col: '#64748b' },
+      { title: 'Top Bus Jumper 1', desc: 'Link Col 8 to Col 11 at A8 ↔ A11.', holes: ['A8','A11'], type: 'jumper', col: '#0ea5e9' },
+      { title: 'Top Bus Jumper 2', desc: 'Link Col 11 to Col 14 at B11 ↔ B14.', holes: ['B11','B14'], type: 'jumper', col: '#0ea5e9' },
+      { title: 'Top Bus Jumper 3', desc: 'Link Col 14 to Col 17 at A14 ↔ A17.', holes: ['A14','A17'], type: 'jumper', col: '#0ea5e9' },
+      { title: 'Bot Bus Jumper 1', desc: 'Link Col 8 to Col 11 at J8 ↔ J11.', holes: ['J8','J11'], type: 'jumper', col: '#64748b' },
+      { title: 'Bot Bus Jumper 2', desc: 'Link Col 11 to Col 14 at I11 ↔ I14.', holes: ['I11','I14'], type: 'jumper', col: '#64748b' },
+      { title: 'Bot Bus Jumper 3', desc: 'Link Col 14 to Col 17 at J14 ↔ J17.', holes: ['J14','J17'], type: 'jumper', col: '#64748b' },
       { title: 'DC Supply (+) Red', desc: 'Connect PS+ to C3.', holes: ['C3'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS+' },
       { title: 'DC Supply (−) Black', desc: 'Connect PS− to H8.', holes: ['H8'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'PS−', bot: true },
-      { title: 'DMM Probe (+)', desc: 'Connect VΩ probe to B8.', holes: ['B8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
-      { title: 'DMM COM (−)', desc: 'Connect COM probe to G8.', holes: ['G8'], type: 'wire', px: 525, py: 18, col: '#7c3aed', lbl: 'COM' }
+      { title: 'DMM Probe (+)', desc: 'Connect VΩ probe to C8.', holes: ['C8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
+      { title: 'DMM COM (−)', desc: 'Connect COM probe to G8.', holes: ['G8'], type: 'wire', px: 525, py: 312, col: '#7c3aed', lbl: 'COM', bot: true }
     ] : [
       { title: '100 Ω Power Load', desc: 'Insert 100 Ω resistor (Brown-Black-Brown) at E8 ↔ F8.', holes: ['E8','F8'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#5c2d0c','#eab308'] },
       { title: 'DC Supply (+) Red', desc: 'Connect PS+ to C8.', holes: ['C8'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS +' },
       { title: 'DC Supply (−) Black', desc: 'Connect PS− to H8.', holes: ['H8'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'PS −', bot: true },
       { title: 'DMM VΩ Probe', desc: 'Connect VΩ to B8.', holes: ['B8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
-      { title: 'DMM COM Probe', desc: 'Connect COM to G8.', holes: ['G8'], type: 'wire', px: 525, py: 18, col: '#7c3aed', lbl: 'COM' }
+      { title: 'DMM COM Probe', desc: 'Connect COM to G8.', holes: ['G8'], type: 'wire', px: 525, py: 312, col: '#7c3aed', lbl: 'COM', bot: true }
     ]
   },
   '04': {
@@ -555,27 +558,59 @@ const LABS = {
     ])
   },
   '05': {
-    title: 'Lab 05: Diode Clipping Circuits',
+    title: 'Lab 05: Study of Clipping Circuits (10 Vpp, 1 kHz)',
     scopeType: 'wave',
-    sourceName: 'FUNC GEN (Vpeak)', unit: 'Vp', min: 2, max: 12, step: 0.5, def: 6,
+    sourceName: 'FUNC GEN (Vpeak)', unit: 'Vp', min: 2, max: 10, step: 0.5, def: 5,
     modes: [
-      { id: 'series', label: 'Series Clipper' },
-      { id: 'shunt', label: 'Shunt Clipper' },
-      { id: 'biasedShunt', label: 'Biased Shunt Clipper' }
+      { id: 'posSeries', label: '1. Positive Series' },
+      { id: 'negShunt', label: '2. Negative Shunt' },
+      { id: 'biasedSeriesNeg', label: '3. Biased Series Neg.' },
+      { id: 'biasedShuntPos', label: '4. Biased Shunt Pos.' }
     ],
-    secSlider: { label: 'DC Bias Vdc:', min: -4, max: 4, step: 0.2, def: 2.0 },
-    getSteps: (m) => [
-      { title: '1N4002 Diode', desc: m==='series'?'Series: Anode D13, Cathode D4.':'Shunt: Anode I13, Cathode D13.', holes: m==='series'?['D13','D4']:['I13','D13'], type: 'diode1n', rev: m==='series' },
-      { title: '10 kΩ Resistor', desc: m==='series'?'Load R = 10 kΩ at E13 ↔ F13.':'Series R = 10 kΩ at E4 ↔ E13.', holes: m==='series'?['E13','F13']:['E4','E13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
-      { title: 'Func Gen HI (CH1)', desc: 'Connect BNC HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'FG HI' },
-      { title: 'Func Gen LO', desc: 'Connect BNC LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'FG LO', bot: true },
-      { title: 'Scope CH1 Input', desc: 'Connect CH1 tip to B4.', holes: ['B4'], type: 'wire', px: 280, py: 18, col: '#eab308', lbl: 'CH1' },
-      { title: 'Scope CH2 Output', desc: 'Connect CH2 tip to B13.', holes: ['B13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
-      { title: 'Scope GND Clip', desc: 'Connect common ground clip to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
-    ]
+    secSlider: { label: 'DC Bias E:', min: 0, max: 5, step: 0.5, def: 3.0, unit: 'V' },
+    getSteps: (m) => {
+      if (m === 'posSeries') return [
+        { title: '1N4002 (K D4 ← A D13)', desc: 'Positive Series: Anode at D13, Cathode (band) at D4.', holes: ['D13','D4'], type: 'diode1n', rev: false },
+        { title: '10 kΩ Load RL', desc: 'Insert RL = 10 kΩ at E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+        { title: 'Func Gen HI (CH1)', desc: 'Connect BNC HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'FG HI' },
+        { title: 'Func Gen LO', desc: 'Connect BNC LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'FG LO', bot: true },
+        { title: 'Scope CH1 (Input)', desc: 'Connect CH1 tip to B4.', holes: ['B4'], type: 'wire', px: 280, py: 18, col: '#eab308', lbl: 'CH1' },
+        { title: 'Scope CH2 (Output)', desc: 'Connect CH2 tip to B13.', holes: ['B13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+        { title: 'Scope GND Clip', desc: 'Connect GND clip to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+      ];
+      if (m === 'negShunt') return [
+        { title: '10 kΩ Series R', desc: 'Insert RS = 10 kΩ at E4 ↔ E13.', holes: ['E4','E13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+        { title: '1N4002 (A I13 → K D13)', desc: 'Negative Shunt: Anode at GND (I13), Cathode at Output (D13).', holes: ['I13','D13'], type: 'diode1n', rev: false },
+        { title: 'Func Gen HI (CH1)', desc: 'Connect BNC HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'FG HI' },
+        { title: 'Func Gen LO', desc: 'Connect BNC LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'FG LO', bot: true },
+        { title: 'Scope CH1 (Input)', desc: 'Connect CH1 tip to B4.', holes: ['B4'], type: 'wire', px: 280, py: 18, col: '#eab308', lbl: 'CH1' },
+        { title: 'Scope CH2 (Output)', desc: 'Connect CH2 tip to B13.', holes: ['B13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+        { title: 'Scope GND Clip', desc: 'Connect GND clip to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+      ];
+      if (m === 'biasedSeriesNeg') return [
+        { title: '1N4002 (A D8 → K D13)', desc: 'Biased Series: Anode at D8, Cathode at D13.', holes: ['D8','D13'], type: 'diode1n', rev: false },
+        { title: '10 kΩ Load RL', desc: 'Insert RL = 10 kΩ at E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+        { title: 'Func Gen HI (CH1)', desc: 'Connect BNC HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'FG HI' },
+        { title: 'Func Gen LO', desc: 'Connect BNC LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'FG LO', bot: true },
+        { title: 'DC Bias (+E)', desc: 'Connect DC Bias (+) to C4.', holes: ['C4'], type: 'wire', px: 215, py: 18, col: '#dc2626', lbl: 'DC+' },
+        { title: 'DC Bias (−E)', desc: 'Connect DC Bias (−) to A8 (Anode).', holes: ['A8'], type: 'wire', px: 295, py: 18, col: '#64748b', lbl: 'DC−' },
+        { title: 'Scope CH2 (Output)', desc: 'Connect CH2 tip to B13.', holes: ['B13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+        { title: 'Scope GND Clip', desc: 'Connect GND clip to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+      ];
+      return [
+        { title: '10 kΩ Series R', desc: 'Insert RS = 10 kΩ at E4 ↔ E13.', holes: ['E4','E13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+        { title: '1N4002 (A D13 → K D8)', desc: 'Biased Shunt: Anode at Output (D13), Cathode at D8.', holes: ['D13','D8'], type: 'diode1n', rev: false },
+        { title: 'Func Gen HI (CH1)', desc: 'Connect BNC HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'FG HI' },
+        { title: 'Func Gen LO', desc: 'Connect BNC LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'FG LO', bot: true },
+        { title: 'DC Bias (+E)', desc: 'Connect DC Bias (+) to A8 (Cathode).', holes: ['A8'], type: 'wire', px: 215, py: 18, col: '#dc2626', lbl: 'DC+' },
+        { title: 'DC Bias (−E)', desc: 'Connect DC Bias (−) to GND (I13).', holes: ['I13'], type: 'wire', px: 295, py: 312, col: '#64748b', lbl: 'DC−', bot: true },
+        { title: 'Scope CH2 (Output)', desc: 'Connect CH2 tip to B13.', holes: ['B13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+        { title: 'Scope GND Clip', desc: 'Connect GND clip to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+      ];
+    }
   },
   '06': {
-    title: 'Lab 06: Diode Clamping Circuits',
+    title: 'Lab 06: Diode Clamping Circuits (11.2 Vpp, 1 kHz Square)',
     scopeType: 'wave',
     sourceName: 'SQUARE WAVE (Vpeak)', unit: 'Vp', min: 2, max: 10, step: 0.2, def: 5.6,
     modes: [
@@ -584,10 +619,12 @@ const LABS = {
     ],
     getSteps: (m) => [
       { title: '1 µF Coupling Capacitor', desc: 'Insert C = 1 µF capacitor across C4 ↔ C12.', holes: ['C4','C12'], type: 'cap' },
-      { title: m==='negClamp'?'1N4002 (Negative Clamp)':'1N4002 (Positive Clamp)', desc: m==='negClamp'?'Anode D12, Cathode D18 (Ground).':'Cathode D12, Anode D18 (Ground).', holes: ['D12','D18'], type: 'diode1n', rev: m==='posClamp' },
+      { title: m==='negClamp'?'1N4002 (A D12 → K D18)':'1N4002 (A D18 → K D12)', desc: m==='negClamp'?'Negative Clamp: Anode D12 → Cathode D18.':'Positive Clamp: Anode D18 → Cathode D12.', holes: m==='negClamp'?['D12','D18']:['D18','D12'], type: 'diode1n', rev: false },
       { title: '100 kΩ Load Resistor', desc: 'Insert R = 100 kΩ (Brown-Black-Yellow) at E12 ↔ F12.', holes: ['E12','F12'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#eab308','#eab308'] },
+      { title: 'Diode-to-GND Jumper', desc: 'Link Col 18 top to bottom GND bus at E18 ↔ F18.', holes: ['E18','F18'], type: 'jumper', col: '#475569' },
+      { title: 'Load-to-GND Jumper', desc: 'Link R bottom (J12) to GND bus (H18).', holes: ['J12','H18'], type: 'jumper', col: '#475569' },
       { title: 'Func Gen HI (1 kHz)', desc: 'Connect Square Wave HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'SQ HI' },
-      { title: 'Func Gen LO', desc: 'Connect LO to H18.', holes: ['H18'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'LO', bot: true },
+      { title: 'Func Gen LO', desc: 'Connect LO to I18.', holes: ['I18'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'LO', bot: true },
       { title: 'Scope CH1 (Input)', desc: 'Connect CH1 tip to B4.', holes: ['B4'], type: 'wire', px: 280, py: 18, col: '#eab308', lbl: 'CH1' },
       { title: 'Scope CH2 (Clamped)', desc: 'Connect CH2 tip to A12.', holes: ['A12'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
       { title: 'Scope GND Clip', desc: 'Connect GND clip to G18.', holes: ['G18'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
@@ -596,20 +633,20 @@ const LABS = {
   '07': {
     title: 'Lab 07: BJT Common-Emitter (2N2222) Characteristics',
     scopeType: 'iv',
-    sourceName: 'COLLECTOR Vcc', unit: 'V', min: 0, max: 12, step: 0.2, def: 6,
+    sourceName: 'COLLECTOR Vcc / Vbb', unit: 'V', min: 0, max: 12, step: 0.2, def: 6,
     modes: [
       { id: 'output', label: 'Output Curve (Ic vs Vce)' },
       { id: 'input', label: 'Input Curve (Ib vs Vbe)' }
     ],
     secSlider: { label: 'Base Current Ib:', min: 10, max: 50, step: 10, def: 30, unit: 'µA' },
     getSteps: (m) => [
-      { title: '2N2222 NPN Transistor', desc: 'Insert TO-92 Transistor: C at D10, B at D11, E at D12.', holes: ['D10','D12'], type: 'bjt' },
+      { title: '2N2222 NPN (C=D10, B=D11, E=D12)', desc: 'Click all 3 pins: D10 (Collector), D11 (Base), D12 (Emitter).', holes: ['D10','D11','D12'], type: 'bjt' },
       { title: 'Base Resistor RB (100 kΩ)', desc: 'Insert RB = 100 kΩ at C5 ↔ C11.', holes: ['C5','C11'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#eab308','#eab308'] },
       { title: 'Collector Resistor RC (1 kΩ)', desc: 'Insert RC = 1 kΩ at C10 ↔ C16.', holes: ['C10','C16'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#dc2626','#eab308'] },
       { title: 'Base Supply VBB (+)', desc: 'Connect VBB to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#f59e0b', lbl: 'VBB+' },
       { title: 'Collector Supply VCC (+)', desc: 'Connect VCC to A16.', holes: ['A16'], type: 'wire', px: 280, py: 18, col: '#dc2626', lbl: 'VCC+' },
       { title: 'Emitter Ground (−)', desc: 'Connect common GND to E12.', holes: ['E12'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'GND', bot: true },
-      { title: 'DMM Vce / Vbe Probe', desc: 'Connect DMM VΩ probe to B10.', holes: ['B10'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' }
+      { title: 'DMM Probe (+)', desc: m==='output'?'Connect VΩ to B10 (Vce).':'Connect VΩ to B11 (Vbe).', holes: [m==='output'?'B10':'B11'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' }
     ]
   }
 };
@@ -788,12 +825,16 @@ function computeLabPhysics() {
     };
   }
   if (state.labId === '05') {
-    const Vdc = state.mode === 'biasedShunt' ? state.secVal : 0;
-    const Vclip = Vdc + 0.7;
+    const E = state.secVal;
+    let clipLvl = '0.00 V', vPeakPos = V, vPeakNeg = -V;
+    if (state.mode === 'posSeries') { vPeakPos = 0; vPeakNeg = Math.min(0, -V + 0.7); clipLvl = 'Vt = -0.70 V'; }
+    else if (state.mode === 'negShunt') { vPeakPos = V; vPeakNeg = -0.70; clipLvl = 'Clamp -0.70 V'; }
+    else if (state.mode === 'biasedSeriesNeg') { vPeakPos = Math.max(0, V - (E + 0.7)); vPeakNeg = 0; clipLvl = 'Vt = +' + (E+0.7).toFixed(2) + ' V'; }
+    else { vPeakPos = Math.min(V, E + 0.7); vPeakNeg = -V; clipLvl = 'Clamp +' + (E+0.7).toFixed(2) + ' V'; }
     return {
-      dmm1: (V/10).toFixed(2), dmm1U: 'mA', dmm2: Vclip.toFixed(2), dmm2U: 'V',
-      dmm2Sub: `Clip Limit = ${Vclip.toFixed(2)}V`,
-      m1: V.toFixed(1)+' Vp', m2: Vclip.toFixed(2)+' V', m3: (-V).toFixed(1)+' V', iMa: V/10
+      dmm1: (V/10).toFixed(2), dmm1U: 'mA', dmm2: vPeakPos.toFixed(2), dmm2U: 'V',
+      dmm2Sub: clipLvl,
+      m1: '+' + vPeakPos.toFixed(2) + ' V (Max)', m2: vPeakNeg.toFixed(2) + ' V (Min)', m3: clipLvl, iMa: V/10
     };
   }
   if (state.labId === '06') {
@@ -808,14 +849,24 @@ function computeLabPhysics() {
     };
   }
   if (state.labId === '07') {
-    const Ib = state.secVal; // uA
-    const beta = 100;
-    const Ic = V < 0.2 ? (beta * (Ib/1000) * (V/0.2)) : (beta * (Ib/1000) * (1 + V/100));
-    return {
-      dmm1: Ic.toFixed(2), dmm1U: 'mA', dmm2: V.toFixed(2), dmm2U: 'V',
-      dmm2Sub: V<0.2?'Saturation':'Active (β≈100)',
-      m1: Ib+' µA', m2: Ic.toFixed(2)+' mA', m3: 'β ≈ 100', iMa: Ic
-    };
+    if (state.mode === 'output') {
+      const Ib = state.secVal; // uA
+      const Ic = V < 0.2 ? (100 * (Ib/1000) * (V/0.2)) : (100 * (Ib/1000) * (1 + V/100));
+      return {
+        dmm1: Ic.toFixed(2), dmm1U: 'mA', dmm2: V.toFixed(2), dmm2U: 'V',
+        dmm2Sub: V<0.2?'Saturation':'Active (β≈100)',
+        m1: Ib+' µA (Ib)', m2: Ic.toFixed(2)+' mA (Ic)', m3: 'β ≈ 100', iMa: Ic
+      };
+    } else {
+      // Input characteristics: Vbb sweep -> Vbe & Ib
+      const Vbe = V > 0.7 ? (0.65 + 0.015 * (V - 0.7)) : V;
+      const Ib_uA = V > 0.65 ? ((V - Vbe) / 100000) * 1e6 : 0;
+      return {
+        dmm1: Ib_uA.toFixed(1), dmm1U: 'µA', dmm2: Vbe.toFixed(2), dmm2U: 'V',
+        dmm2Sub: Vbe>=0.65?'Base-Emitter ON':'Cut-off',
+        m1: Vbe.toFixed(2)+' V (Vbe)', m2: Ib_uA.toFixed(1)+' µA (Ib)', m3: 'RB = 100 kΩ', iMa: Ib_uA/100
+      };
+    }
   }
 }
 
@@ -959,7 +1010,7 @@ function drawBreadboard(phys) {
     else if (st.type === 'zener') drawZener(p1.x, p1.y, p2.x, p2.y, st.rev);
     else if (st.type === 'diode1n') draw1N4002(p1.x, p1.y, p2.x, p2.y, st.rev);
     else if (st.type === 'cap') drawCapacitor(p1.x, p1.y, p2.x, p2.y);
-    else if (st.type === 'bjt') drawTransistor(p1.x, p1.y, p2.x, p2.y);
+    else if (st.type === 'bjt') { const p3 = st.holes[2]?getHoleCoords(st.holes[2]):p2; drawTransistor(p1.x, p1.y, p3.x, p3.y); }
     else if (st.type === 'jumper') drawWire(p1.x, p1.y, p2.x, p2.y, st.col, phys.iMa);
     else if (st.type === 'wire') drawWire(st.px, st.py, p1.x, p1.y, st.col, phys.iMa);
   }
@@ -1113,9 +1164,11 @@ function drawScope(phys) {
         } else vout = raw;
       } else if (state.labId === '05') {
         const vin = Vp * Math.sin(phase);
-        if (state.mode === 'series') vout = vin > 0.7 ? (vin - 0.7) : 0;
-        else if (state.mode === 'shunt') vout = Math.min(0.7, vin);
-        else vout = Math.min(state.secVal + 0.7, vin);
+        const E = state.secVal;
+        if (state.mode === 'posSeries') vout = vin > -0.7 ? 0 : (vin + 0.7);
+        else if (state.mode === 'negShunt') vout = vin < -0.7 ? -0.7 : vin;
+        else if (state.mode === 'biasedSeriesNeg') vout = vin > (E + 0.7) ? (vin - E - 0.7) : 0;
+        else vout = vin > (E + 0.7) ? (E + 0.7) : vin;
       } else if (state.labId === '06') {
         const sq = Math.sin(phase) >= 0 ? Vp : -Vp;
         const Vc = Math.max(0, Vp - 0.7);
@@ -1154,17 +1207,29 @@ function drawScope(phys) {
         if (v===0) scopeCtx.moveTo(px, py); else scopeCtx.lineTo(px, py);
       }
     } else if (state.labId === '07') {
-      // Family of BJT curves
-      [10,20,30,40,50].forEach(ib => {
+      if (state.mode === 'output') {
+        [10,20,30,40,50].forEach(ib => {
+          scopeCtx.beginPath();
+          for (let vce=0; vce<=12; vce+=0.2) {
+            const ic = vce < 0.2 ? (100*(ib/1000)*(vce/0.2)) : (100*(ib/1000)*(1+vce/100));
+            const px = ox + vce*sv, py = oy - ic*si*2;
+            if (vce===0) scopeCtx.moveTo(px, py); else scopeCtx.lineTo(px, py);
+          }
+          scopeCtx.strokeStyle = ib===state.secVal ? '#ffb703' : 'rgba(5,213,158,0.35)';
+          scopeCtx.stroke();
+        });
+      } else {
+        // Input Curve: Ib (uA) vs Vbe (V)
+        const svIn = (w-80)/1.2, siIn = (h-65)/100;
         scopeCtx.beginPath();
-        for (let vce=0; vce<=12; vce+=0.2) {
-          const ic = vce < 0.2 ? (100*(ib/1000)*(vce/0.2)) : (100*(ib/1000)*(1+vce/100));
-          const px = ox + vce*sv, py = oy - ic*si*2;
-          if (vce===0) scopeCtx.moveTo(px, py); else scopeCtx.lineTo(px, py);
+        for (let vbe=0; vbe<=1.0; vbe+=0.02) {
+          const ib = vbe < 0.55 ? 0 : Math.min(95, 2 * Math.exp((vbe-0.6)/0.045));
+          const px = ox + vbe*svIn, py = oy - ib*siIn;
+          if (vbe===0) scopeCtx.moveTo(px, py); else scopeCtx.lineTo(px, py);
         }
-        scopeCtx.strokeStyle = ib===state.secVal ? '#ffb703' : 'rgba(5,213,158,0.35)';
+        scopeCtx.strokeStyle = '#00f2fe';
         scopeCtx.stroke();
-      });
+      }
     }
     if (state.labId !== '07') scopeCtx.stroke();
     scopeCtx.restore();
