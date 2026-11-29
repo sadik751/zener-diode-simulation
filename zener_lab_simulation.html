@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EEE 1302 · Hyper-Realistic Zener Diode Lab Bench</title>
+<title>EEE 1302 · Complete Interactive Electronics Lab Bench (Labs 02–07)</title>
 <style>
   :root {
-    --bg-dark: #090d14;
-    --panel-bg: #121a26;
-    --panel-border: #223044;
+    --bg-dark: #070b12;
+    --panel-bg: #111926;
+    --panel-border: #213044;
     --accent-cyan: #00f2fe;
     --accent-mint: #05d59e;
     --accent-amber: #ffb703;
@@ -23,207 +23,169 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: radial-gradient(circle at 20% 10%, #152235 0%, #070b12 100%);
+    background: radial-gradient(circle at 20% 10%, #152235 0%, #060a10 100%);
     color: var(--text-primary);
     font-family: var(--font-ui);
     min-height: 100vh;
-    padding: 14px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-  }
-
-  header {
-    background: linear-gradient(180deg, #162030 0%, #101723 100%);
-    border: 1px solid var(--panel-border);
-    border-radius: 12px;
-    padding: 12px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
-    flex-wrap: wrap;
     gap: 12px;
   }
 
+  /* Lab Switcher Header */
+  header {
+    background: linear-gradient(180deg, #162132 0%, #0f1724 100%);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
   .header-titles h1 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em;
     background: linear-gradient(90deg, #fff, #7dd3fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .header-titles p {
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-  }
+  .header-titles p { font-size: 0.75rem; color: var(--text-secondary); font-family: var(--font-mono); }
 
-  .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-  .mode-switch {
-    display: flex; background: #070b12; padding: 3px; border-radius: 8px; border: 1px solid var(--panel-border);
+  .lab-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
   }
+  @media (max-width: 950px) { .lab-tabs { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 550px) { .lab-tabs { grid-template-columns: repeat(2, 1fr); } }
+
+  .lab-tab {
+    background: #09101a; border: 1px solid #1e2d42; border-radius: 8px;
+    padding: 8px 10px; text-align: left; cursor: pointer; transition: all 0.2s ease; color: var(--text-secondary);
+  }
+  .lab-tab:hover { border-color: var(--accent-cyan); color: #fff; }
+  .lab-tab.active {
+    background: linear-gradient(145deg, rgba(0,242,254,0.14), rgba(5,213,158,0.08));
+    border-color: var(--accent-cyan); color: #fff; box-shadow: 0 0 14px rgba(0,242,254,0.18);
+  }
+  .lab-tab .tab-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-cyan); font-weight: 700; display: block; }
+  .lab-tab .tab-name { font-size: 0.78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+  .sub-toolbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: #0b111c; border: 1px solid var(--panel-border); border-radius: 10px; padding: 8px 14px;
+  }
+  .mode-switch { display: flex; background: #060a10; padding: 3px; border-radius: 7px; border: 1px solid var(--panel-border); flex-wrap: wrap; gap: 2px; }
   .mode-btn {
-    padding: 6px 14px; font-size: 0.8rem; font-weight: 600; border: none; border-radius: 6px;
+    padding: 5px 12px; font-size: 0.76rem; font-weight: 600; border: none; border-radius: 5px;
     background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease;
   }
-  .mode-btn.active { background: var(--accent-cyan); color: #03101c; box-shadow: 0 0 12px rgba(0,242,254,0.35); }
-  .mode-btn.active.rev { background: var(--accent-amber); color: #1a0e00; box-shadow: 0 0 12px rgba(255,183,3,0.35); }
+  .mode-btn.active { background: var(--accent-cyan); color: #03101c; box-shadow: 0 0 10px rgba(0,242,254,0.3); }
 
-  select {
-    background: #070b12; color: var(--accent-cyan); border: 1px solid var(--panel-border);
-    padding: 6px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.78rem; outline: none; cursor: pointer;
-  }
-
-  .top-bench-grid { display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 14px; }
-  .bottom-lab-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
+  /* Grid Layout */
+  .top-bench-grid { display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 12px; }
+  .bottom-lab-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 12px; }
   @media (max-width: 1100px) { .top-bench-grid, .bottom-lab-grid { grid-template-columns: 1fr; } }
 
   .card {
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-border);
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 12px;
+    padding: 13px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
   }
-
   .card-header {
     display: flex; align-items: center; justify-content: space-between;
     border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 8px; flex-wrap: wrap; gap: 8px;
   }
-  .card-title { font-size: 0.92rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
-  .tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-weight: 600; }
+  .card-title { font-size: 0.9rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); font-weight: 600; }
   .tag.blue { background: rgba(76,201,240,0.15); color: var(--accent-blue); border: 1px solid rgba(76,201,240,0.3); }
   .tag.green { background: rgba(5,213,158,0.15); color: var(--accent-mint); border: 1px solid rgba(5,213,158,0.3); }
   .tag.amber { background: rgba(255,183,3,0.15); color: var(--accent-amber); border: 1px solid rgba(255,183,3,0.3); }
 
-  /* ESD Lab Mat Canvas Wrap */
   .esd-mat-wrap {
-    position: relative;
-    background: radial-gradient(ellipse at center, #1f2a38 0%, #121924 100%);
-    border: 2px solid #2a394f;
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: inset 0 2px 15px rgba(0,0,0,0.7);
+    position: relative; background: radial-gradient(ellipse at center, #1e2938 0%, #101722 100%);
+    border: 2px solid #2a394f; border-radius: 10px; overflow: hidden;
+    display: flex; justify-content: center; align-items: center; box-shadow: inset 0 2px 15px rgba(0,0,0,0.7);
   }
   canvas#breadboardCanvas { cursor: crosshair; max-width: 100%; height: auto; display: block; }
   canvas#scopeCanvas { max-width: 100%; height: auto; display: block; }
 
   .board-toast {
     background: #142235; border: 1px solid var(--accent-amber); color: #ffe8a3;
-    padding: 8px 12px; border-radius: 8px; font-size: 0.8rem;
+    padding: 7px 12px; border-radius: 8px; font-size: 0.78rem;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .board-toast.complete { background: #082e24; border-color: var(--accent-mint); color: #9fffe3; }
   .board-toast.error { background: #38101c; border-color: var(--accent-red); color: #ffb3c4; }
 
-  /* Guided Steps */
+  /* Steps Panel */
   .progress-bar-bg { width: 100%; height: 7px; background: #070c14; border-radius: 4px; overflow: hidden; }
   .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-amber), var(--accent-mint)); transition: width 0.3s ease; }
 
   .active-step-box {
     background: #0a121d; border: 1px solid #243954; border-radius: 10px;
-    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    padding: 11px; display: flex; flex-direction: column; gap: 7px;
   }
   .step-badge {
-    display: inline-block; font-size: 0.68rem; font-family: var(--font-mono); font-weight: 700;
+    display: inline-block; font-size: 0.66rem; font-family: var(--font-mono); font-weight: 700;
     color: #06101a; background: var(--accent-amber); padding: 2px 7px; border-radius: 4px; width: fit-content;
   }
   .step-badge.done { background: var(--accent-mint); }
-  .step-title { font-size: 0.98rem; font-weight: 700; color: #fff; }
-  .step-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
-  .hole-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .step-title { font-size: 0.94rem; font-weight: 700; color: #fff; }
+  .step-desc { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.4; }
+  .hole-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .hole-pill {
-    font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 9px;
-    border-radius: 5px; background: rgba(255,183,3,0.14); border: 1px solid var(--accent-amber); color: var(--accent-amber);
+    font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 4px; background: rgba(255,183,3,0.14); border: 1px solid var(--accent-amber); color: var(--accent-amber);
   }
   .hole-pill.placed { background: rgba(5,213,158,0.14); border-color: var(--accent-mint); color: var(--accent-mint); }
 
-  .step-list { display: flex; flex-direction: column; gap: 5px; max-height: 195px; overflow-y: auto; padding-right: 4px; }
+  .step-list { display: flex; flex-direction: column; gap: 4px; max-height: 185px; overflow-y: auto; padding-right: 4px; }
   .step-item {
-    display: flex; align-items: center; justify-content: space-between; padding: 6px 10px;
-    border-radius: 6px; background: #080d15; border: 1px solid #162233; font-size: 0.75rem; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: space-between; padding: 5px 9px;
+    border-radius: 6px; background: #080d15; border: 1px solid #162233; font-size: 0.73rem; color: var(--text-muted);
   }
   .step-item.current { border-color: var(--accent-amber); color: #fff; background: #141e2e; }
   .step-item.done { border-color: rgba(5,213,158,0.35); color: var(--accent-mint); background: rgba(5,213,158,0.06); }
 
-  /* Realistic Hardware Instruments */
+  /* Instruments */
   .instruments-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 10px; }
   @media (max-width: 768px) { .instruments-grid { grid-template-columns: 1fr; } }
 
-  /* Benchtop DC Power Supply Chassis */
   .psu-chassis {
     background: linear-gradient(160deg, #1d2633 0%, #111722 100%);
-    border: 2px solid #2e3b4e;
-    border-radius: 10px;
-    padding: 11px;
-    display: flex; flex-direction: column; gap: 8px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 12px rgba(0,0,0,0.4);
+    border: 2px solid #2e3b4e; border-radius: 10px; padding: 10px;
+    display: flex; flex-direction: column; gap: 7px;
   }
   .psu-screen {
     background: #050a0f; border: 2px solid #1a2636; border-radius: 6px;
-    padding: 7px 10px; font-family: var(--font-mono); text-align: right;
-    box-shadow: inset 0 2px 8px rgba(0,0,0,0.9);
+    padding: 6px 9px; font-family: var(--font-mono); text-align: right;
   }
-  .psu-val { font-size: 1.5rem; font-weight: 700; color: #38bdf8; text-shadow: 0 0 10px rgba(56,189,248,0.6); }
+  .psu-val { font-size: 1.38rem; font-weight: 700; color: #38bdf8; text-shadow: 0 0 8px rgba(56,189,248,0.5); }
 
-  /* Fluke-style Yellow Holster DMM */
   .dmm-chassis {
-    background: linear-gradient(170deg, #eab308 0%, #ca8a04 100%); /* Classic yellow holster */
-    border-radius: 11px;
-    padding: 6px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.4);
-    display: flex; flex-direction: column;
+    background: linear-gradient(170deg, #eab308 0%, #ca8a04 100%);
+    border-radius: 10px; padding: 5px; display: flex; flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }
   .dmm-inner {
-    background: #1b222c;
-    border-radius: 7px;
-    padding: 9px;
-    display: flex; flex-direction: column; gap: 7px;
-    height: 100%;
+    background: #1b222c; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; height: 100%;
   }
   .dmm-lcd {
-    background: #8fa382; /* Authentic backlit LCD olive-green */
-    border: 2px solid #0e131a;
-    border-radius: 4px;
-    padding: 6px 8px;
-    font-family: var(--font-mono);
-    text-align: right;
-    color: #0f1c11;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.35);
+    background: #8fa382; border: 2px solid #0e131a; border-radius: 4px;
+    padding: 5px 7px; font-family: var(--font-mono); text-align: right; color: #0f1c11;
   }
-  .dmm-lcd-val { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.03em; }
-  .dmm-lcd-unit { font-size: 0.72rem; font-weight: 700; margin-left: 2px; }
-  .dmm-dial-row {
-    display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: #94a3b8;
-  }
-  .dmm-dial {
-    width: 26px; height: 26px; border-radius: 50%; background: #0f151e; border: 2px solid #475569;
-    position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-  }
-  .dmm-dial::after {
-    content: ''; position: absolute; width: 3px; height: 12px; background: #eab308;
-    top: 2px; left: 50%; transform: translateX(-50%) rotate(-25deg); transform-origin: bottom center;
-  }
+  .dmm-lcd-val { font-size: 1.32rem; font-weight: 800; }
 
-  .inst-title {
-    font-size: 0.68rem; font-weight: 700; color: #cbd5e1;
-    display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: 0.04em;
-  }
+  .inst-title { font-size: 0.66rem; font-weight: 700; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }
   .led-indicator { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
   .led-indicator.active { background: #10b981; box-shadow: 0 0 10px #10b981; }
 
   .btn {
     background: #172436; border: 1px solid #293c57; color: var(--text-primary);
-    padding: 6px 11px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    padding: 5px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.2s ease;
   }
   .btn:hover:not(:disabled) { background: #21344d; border-color: var(--accent-cyan); }
@@ -235,74 +197,89 @@
   .btn-sweep.running { background: #4c1d3d; border-color: #db2777; color: #fbcfe8; }
 
   .power-btn {
-    background: #1e293b; border: 1px solid #334155; color: #fff; padding: 6px 10px;
-    border-radius: 6px; font-weight: 700; font-size: 0.75rem; cursor: pointer;
+    background: #1e293b; border: 1px solid #334155; color: #fff; padding: 5px 9px;
+    border-radius: 6px; font-weight: 700; font-size: 0.73rem; cursor: pointer;
   }
   .power-btn.on { background: #064e3b; border-color: #10b981; color: #6ee7b7; box-shadow: 0 0 10px rgba(16,185,129,0.3); }
   .power-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  .range-row { display: flex; align-items: center; gap: 6px; }
+  .range-row { display: flex; align-items: center; gap: 5px; }
   input[type="range"] { flex: 1; accent-color: #38bdf8; cursor: pointer; }
-  .stepper-btn {
-    background: #1e293b; border: 1px solid #334155; color: #fff; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-weight: bold;
+  select {
+    background: #070b12; color: var(--accent-cyan); border: 1px solid var(--panel-border);
+    padding: 5px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.75rem; outline: none;
   }
 
-  .power-bar-bg { width: 100%; height: 6px; background: #090d14; border-radius: 3px; overflow: hidden; }
-  .power-bar-fill { height: 100%; width: 0%; background: var(--accent-mint); transition: width 0.15s ease; }
-
-  .table-wrap { max-height: 170px; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: 6px; background: #060a10; }
-  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.73rem; text-align: right; }
+  .table-wrap { max-height: 155px; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: 6px; background: #060a10; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.72rem; text-align: right; }
   th, td { padding: 5px 8px; border-bottom: 1px solid #142030; }
   th { background: #0b1420; color: var(--text-secondary); position: sticky; top: 0; }
 
   .math-calc-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    background: #070c14; border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px;
+    background: #070c14; border: 1px solid var(--panel-border); border-radius: 8px; padding: 9px;
   }
-  .math-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; display: block; }
-  .math-val { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: var(--accent-mint); }
-
-  .chip {
-    background: #111e2e; border: 1px solid #22354c; color: var(--text-primary);
-    padding: 2px 7px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.7rem;
-  }
-  .chip:hover:not(:disabled) { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-  .chip:disabled { opacity: 0.35; cursor: not-allowed; }
+  .math-label { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; display: block; }
+  .math-val { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--accent-mint); }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-titles">
-    <h1>EEE 1302 · Hyper-Realistic Zener Diode Practice Lab (Lab 02)</h1>
-    <p>White ABS MB-102 Breadboard · Fluke-Style DMMs · Real-Time Shockley & Avalanche Physics</p>
-  </div>
-  <div class="header-controls">
-    <button id="soundBtn" class="btn" onclick="toggleSound()">🔊 Sound: ON</button>
-    <div class="mode-switch">
-      <button id="fwdBtn" class="mode-btn active" onclick="setMode('fwd')">Forward Bias</button>
-      <button id="revBtn" class="mode-btn" onclick="setMode('rev')">Reverse Bias (Breakdown)</button>
+  <div class="header-top">
+    <div class="header-titles">
+      <h1>EEE 1302 · Complete Interactive Electronics Lab Suite (Labs 02–07)</h1>
+      <p>Hyper-Realistic MB-102 Breadboard · Dual-Channel GDS-1102B Oscilloscope & CRT Curve Tracer</p>
     </div>
-    <select id="diodeModel" onchange="changeModel()">
-      <option value="5.2">ULAB Bench Sample (5.2 V, 12.5 Ω)</option>
-      <option value="6.2" selected>Manual 1N4735A (6.2 V, 10 Ω)</option>
-      <option value="5.1">1N4733A Zener (5.1 V, 7.2 Ω)</option>
-    </select>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="soundBtn" class="btn" onclick="toggleSound()">🔊 Sound: ON</button>
+    </div>
+  </div>
+
+  <!-- 6-Lab Navigation Tabs -->
+  <div class="lab-tabs" id="labTabs">
+    <button class="lab-tab active" onclick="selectLab('02')">
+      <span class="tab-num">LAB 02</span>
+      <span class="tab-name">Zener Diode</span>
+    </button>
+    <button class="lab-tab" onclick="selectLab('03')">
+      <span class="tab-num">LAB 03</span>
+      <span class="tab-name">DC Circuits</span>
+    </button>
+    <button class="lab-tab" onclick="selectLab('04')">
+      <span class="tab-num">LAB 04</span>
+      <span class="tab-name">Rectifiers</span>
+    </button>
+    <button class="lab-tab" onclick="selectLab('05')">
+      <span class="tab-num">LAB 05</span>
+      <span class="tab-name">Clipping Circuits</span>
+    </button>
+    <button class="lab-tab" onclick="selectLab('06')">
+      <span class="tab-num">LAB 06</span>
+      <span class="tab-name">Clamping Circuits</span>
+    </button>
+    <button class="lab-tab" onclick="selectLab('07')">
+      <span class="tab-num">LAB 07</span>
+      <span class="tab-name">BJT CE Output</span>
+    </button>
   </div>
 </header>
 
-<div class="top-bench-grid">
+<!-- Sub-Mode & Option Toolbar -->
+<div class="sub-toolbar">
+  <div class="mode-switch" id="subModeSwitch"></div>
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;" id="labSpecificOptions"></div>
+</div>
 
-  <!-- Left: ESD Anti-Static Mat & Realistic White Breadboard -->
+<!-- TOP ROW: White Breadboard + Hands-on Guided Steps -->
+<div class="top-bench-grid">
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>ESD Lab Mat & MB-102 Solderless Breadboard</span>
-        <span class="tag amber" id="wiringBadge">0 / 8 Parts Placed</span>
+        <span id="boardHeaderTitle">MB-102 Solderless Breadboard</span>
+        <span class="tag amber" id="wiringBadge">0 / 8 Placed</span>
       </div>
-      <div style="font-size:0.74rem; color:var(--text-secondary);">
-        Hover & click the <strong style="color:var(--accent-amber);">glowing yellow holes</strong> to snap components in place
-      </div>
+      <span style="font-size:0.73rem; color:var(--text-secondary);">Click glowing yellow hole(s) to place parts step-by-step</span>
     </div>
 
     <div class="esd-mat-wrap">
@@ -310,35 +287,32 @@
     </div>
 
     <div id="boardToast" class="board-toast">
-      <span id="toastMsg">Step 1: Click glowing hole C6, then C11 to snap the 1 kΩ Resistor.</span>
-      <span style="font-family:var(--font-mono); font-size:0.75rem;" id="hoverHoleLabel">Hole: —</span>
+      <span id="toastMsg">Click glowing yellow hole to start wiring.</span>
+      <span style="font-family:var(--font-mono); font-size:0.74rem;" id="hoverHoleLabel">Hole: —</span>
     </div>
   </div>
 
-  <!-- Right: Hands-On Step Flow -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>Hands-On Wiring Guide</span>
-        <span class="tag blue" id="flowModeTag">Forward Flow</span>
+        <span>Hands-On Practice Flow</span>
+        <span class="tag blue" id="flowModeTag">Mode</span>
       </div>
       <button class="btn" onclick="resetBoard()">↺ Reset</button>
     </div>
 
     <div>
-      <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:4px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.73rem; color:var(--text-secondary); margin-bottom:4px;">
         <span id="progressLabel">0 of 8 parts placed</span>
         <span id="progressPct" style="font-family:var(--font-mono); color:var(--accent-mint);">0%</span>
       </div>
-      <div class="progress-bar-bg">
-        <div id="progressFill" class="progress-bar-fill"></div>
-      </div>
+      <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
     </div>
 
     <div class="active-step-box">
-      <span id="stepBadge" class="step-badge">STEP 01 · RESISTOR</span>
-      <div id="stepTitle" class="step-title">1 kΩ Resistor</div>
-      <div id="stepDesc" class="step-desc">Click holes C6 and C11 on the white breadboard.</div>
+      <span id="stepBadge" class="step-badge">STEP 01</span>
+      <div id="stepTitle" class="step-title">Component</div>
+      <div id="stepDesc" class="step-desc">Description</div>
       <div id="holePills" class="hole-pills"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
         <button id="prevStepBtn" class="btn" onclick="prevStep()" disabled>← Back</button>
@@ -349,86 +323,66 @@
 
     <div id="stepList" class="step-list"></div>
   </div>
-
 </div>
 
+<!-- BOTTOM ROW: Bench Instruments + Oscilloscope / Curve Tracer -->
 <div class="bottom-lab-grid">
-
-  <!-- Left: Realistic Hardware Instruments + Table -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>Hardware Bench Instruments</span>
-        <span class="tag amber" id="powerLockTag">🔒 Complete Wiring to Unlock</span>
-      </div>
-      <div style="display:flex; gap:4px; flex-wrap:wrap;">
-        <button class="chip preset-chip" onclick="setVoltage(0)" disabled>0V</button>
-        <button class="chip preset-chip" onclick="setVoltage(0.7)" disabled>0.7V</button>
-        <button class="chip preset-chip" onclick="setVoltage(2.0)" disabled>2V</button>
-        <button class="chip preset-chip" onclick="setVoltage(5.0)" disabled>5V</button>
-        <button class="chip preset-chip" onclick="setVoltage(7.0)" disabled>7V</button>
-        <button class="chip preset-chip" onclick="setVoltage(10.0)" disabled>10V</button>
-        <button class="chip preset-chip" onclick="setVoltage(15.0)" disabled>15V</button>
+        <span id="instHeaderTitle">Hardware Instruments</span>
+        <span class="tag amber" id="powerLockTag">🔒 Wire Circuit First</span>
       </div>
     </div>
 
     <div class="instruments-grid">
-      <!-- Brushed Metal DC Supply -->
+      <!-- Primary Source (DC PSU or Function Generator) -->
       <div class="psu-chassis">
         <div class="inst-title">
-          <span>DC POWER SUPPLY</span>
+          <span id="sourceTitle">DC POWER SUPPLY</span>
           <div id="psLed" class="led-indicator"></div>
         </div>
         <div class="psu-screen">
-          <span class="psu-val" id="dispSupply">0.00</span><span style="font-size:0.75rem; color:#64748b; margin-left:3px;">V</span>
+          <span class="psu-val" id="dispSource">0.00</span><span id="sourceUnit" style="font-size:0.74rem; color:#64748b; margin-left:3px;">V</span>
         </div>
         <button id="pwrBtn" class="power-btn" onclick="togglePower()" disabled>LOCKED</button>
         <div class="range-row">
-          <button class="stepper-btn" id="stepMinusBtn" onclick="stepVoltage(-0.5)" disabled>-</button>
-          <input type="range" id="supplySlider" min="0" max="25" step="0.05" value="0" oninput="onSliderInput(this.value)" disabled>
-          <button class="stepper-btn" id="stepPlusBtn" onclick="stepVoltage(0.5)" disabled>+</button>
+          <input type="range" id="sourceSlider" min="0" max="25" step="0.1" value="0" oninput="onSliderInput(this.value)" disabled>
+        </div>
+        <div id="secondarySliderWrap" style="display:none; flex-direction:column; gap:3px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:#94a3b8;">
+            <span id="secLabel">Bias / Base:</span><span id="secVal" style="font-family:var(--font-mono); color:var(--accent-amber);">0.0 V</span>
+          </div>
+          <input type="range" id="secSlider" min="-5" max="5" step="0.1" value="0" oninput="onSecSlider(this.value)" disabled>
         </div>
       </div>
 
-      <!-- Fluke DMM #1 (Ammeter) -->
+      <!-- Fluke DMM #1 -->
       <div class="dmm-chassis">
         <div class="dmm-inner">
-          <div class="inst-title"><span>DMM #1</span><span style="color:#10b981;">mA DC</span></div>
+          <div class="inst-title"><span>DMM #1</span><span id="dmm1Tag" style="color:#10b981;">mA DC</span></div>
           <div class="dmm-lcd">
-            <span class="dmm-lcd-val" id="dispCurrent">0.00</span><span class="dmm-lcd-unit">mA</span>
+            <span class="dmm-lcd-val" id="dispDmm1">0.00</span><span id="dmm1Unit" style="font-size:0.7rem; font-weight:700; margin-left:2px;">mA</span>
           </div>
-          <div class="dmm-dial-row">
-            <span>RANGE: 40mA</span>
-            <div class="dmm-dial"></div>
-          </div>
-          <div style="font-size:0.66rem; color:#94a3b8;">
-            Power: <span id="dispPowerMw" style="color:#fff; font-family:var(--font-mono);">0.0 mW</span>
-          </div>
-          <div class="power-bar-bg"><div id="pwrBarFill" class="power-bar-fill"></div></div>
+          <div style="font-size:0.66rem; color:#94a3b8;" id="dmm1Sub">Series Current</div>
         </div>
       </div>
 
-      <!-- Fluke DMM #2 (Voltmeter) -->
+      <!-- Fluke DMM #2 -->
       <div class="dmm-chassis">
         <div class="dmm-inner">
-          <div class="inst-title"><span>DMM #2</span><span style="color:#ffb703;">V DC</span></div>
+          <div class="inst-title"><span>DMM #2</span><span id="dmm2Tag" style="color:#ffb703;">V DC</span></div>
           <div class="dmm-lcd">
-            <span class="dmm-lcd-val" id="dispVoltage">0.00</span><span class="dmm-lcd-unit">V</span>
+            <span class="dmm-lcd-val" id="dispDmm2">0.00</span><span id="dmm2Unit" style="font-size:0.7rem; font-weight:700; margin-left:2px;">V</span>
           </div>
-          <div class="dmm-dial-row">
-            <span>RANGE: 20V</span>
-            <div class="dmm-dial"></div>
-          </div>
-          <div style="font-size:0.68rem; color:var(--accent-mint); font-family:var(--font-mono);" id="diodeStateText">
-            Incomplete
-          </div>
+          <div style="font-size:0.66rem; color:var(--accent-mint); font-family:var(--font-mono);" id="dmm2Sub">Ready</div>
         </div>
       </div>
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
-      <span style="font-size:0.84rem; font-weight:600;">Observation Log <span id="logCountLabel" style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.74rem;">(0)</span></span>
-      <div style="display:flex; gap:6px;">
+      <span style="font-size:0.82rem; font-weight:600;">Observation Log <span id="logCountLabel" style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.72rem;">(0)</span></span>
+      <div style="display:flex; gap:5px;">
         <button id="logBtn" class="btn btn-primary" onclick="logCurrentPoint()" disabled>📌 Log</button>
         <button class="btn" onclick="exportCSV()">📥 CSV</button>
         <button class="btn" onclick="clearTable()">🗑 Clear</button>
@@ -438,218 +392,397 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>#</th><th>Mode</th><th>Vs (V)</th><th>VD (V)</th><th>ID (mA)</th><th>Power (mW)</th><th>State</th></tr>
+          <tr><th>#</th><th>Lab / Mode</th><th>Source</th><th>Ch1 / V1</th><th>Ch2 / I</th><th>Metric</th></tr>
         </thead>
         <tbody id="obsTableBody"></tbody>
       </table>
     </div>
   </div>
 
-  <!-- Right: Tektronix/GW Instek CRT Curve Tracer -->
+  <!-- Right: Dual-Mode Scope / Curve Tracer -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>CRT Oscilloscope V–I Curve Tracer</span>
-        <span class="tag blue" id="curveModeTag">Quadrant I: Forward</span>
+        <span id="scopeHeaderTitle">CRT V–I Curve Tracer</span>
+        <span class="tag blue" id="scopeModeTag">Real-Time</span>
       </div>
       <button id="autoSweepBtn" class="btn btn-sweep" onclick="toggleAutoSweep()" disabled>▶ Auto Sweep</button>
     </div>
 
-    <div class="esd-mat-wrap" style="background:#02060a;">
-      <canvas id="scopeCanvas" width="540" height="295"></canvas>
+    <div class="esd-mat-wrap" style="background:#02060b;">
+      <canvas id="scopeCanvas" width="540" height="290"></canvas>
     </div>
 
     <div class="math-calc-grid">
-      <div>
-        <span class="math-label">Breakdown Vz</span>
-        <span class="math-val" id="resVz">6.20 V</span>
-      </div>
-      <div>
-        <span class="math-label">Dynamic rz (ΔV/ΔI)</span>
-        <span class="math-val" id="resRz">10.0 Ω</span>
-      </div>
-      <div>
-        <span class="math-label">Static RZ (V/I)</span>
-        <span class="math-val" id="resStaticRz">—</span>
-      </div>
+      <div><span class="math-label" id="m1Lbl">Param 1</span><span class="math-val" id="m1Val">—</span></div>
+      <div><span class="math-label" id="m2Lbl">Param 2</span><span class="math-val" id="m2Val">—</span></div>
+      <div><span class="math-label" id="m3Lbl">Param 3</span><span class="math-val" id="m3Val">—</span></div>
     </div>
   </div>
-
 </div>
 
 <script>
 /* ============================================================
-   WEB AUDIO SYNTHESIZER FOR TACTILE SNAP & SWITCH SOUNDS
+   WEB AUDIO SYNTHESIZER
 ============================================================ */
-let soundEnabled = true;
-let audioCtx = null;
-
+let soundEnabled = true, audioCtx = null;
 function playSound(type) {
   if (!soundEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
     const now = audioCtx.currentTime;
-
     if (type === 'snap') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(620, now);
-      osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.start(now); osc.stop(now + 0.05);
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(160, now+0.045);
+      gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now+0.05);
+      osc.start(now); osc.stop(now+0.05);
     } else if (type === 'error') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(150, now);
-      osc.frequency.linearRampToValueAtTime(110, now + 0.12);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-      osc.start(now); osc.stop(now + 0.13);
-    } else if (type === 'switch') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + 0.04);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.start(now); osc.stop(now + 0.05);
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(150, now); osc.frequency.linearRampToValueAtTime(110, now+0.12);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now+0.13);
+      osc.start(now); osc.stop(now+0.13);
+    } else {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(860, now+0.04);
+      gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now+0.05);
+      osc.start(now); osc.stop(now+0.05);
     }
-  } catch (e) {}
+  } catch(e){}
 }
-
 function toggleSound() {
   soundEnabled = !soundEnabled;
   document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
 }
 
 /* ============================================================
-   STEP DEFINITIONS
+   LABS 02-07 COMPLETE CONFIGURATION
 ============================================================ */
-function getStepsForMode(mode) {
-  const isRev = (mode === 'rev');
-  return [
-    { id: 0, badge: 'STEP 01 · RESISTOR', title: '1 kΩ Resistor', desc: 'Click glowing holes C6 and C11 to insert the 1 kΩ ceramic resistor.', holes: ['C6', 'C11'], type: 'resistor' },
-    { id: 1, badge: 'STEP 02 · ZENER DIODE', title: isRev ? 'Zener Diode (Reverse)' : 'Zener Diode (Forward)', desc: isRev ? 'Reverse: Click D11 (Cathode K band) and D16 (Anode A).' : 'Forward: Click D11 (Anode A) and D16 (Cathode K band).', holes: ['D11', 'D16'], type: 'zener' },
-    { id: 2, badge: 'STEP 03 · SUPPLY +', title: 'DC Supply (+) Red Lead', desc: 'Plug red banana lead from PS+ port into hole A3.', holes: ['A3'], type: 'wire', portX: 115, portY: 18, color: '#dc2626', portLabel: 'PS +' },
-    { id: 3, badge: 'STEP 04 · AMMETER +', title: 'DMM #1 mA Red Probe', desc: 'Connect DMM #1 mA port to hole B3 (series with PS+).', holes: ['B3'], type: 'wire', portX: 215, portY: 18, color: '#059669', portLabel: 'mA' },
-    { id: 4, badge: 'STEP 05 · AMMETER −', title: 'DMM #1 COM Black Probe', desc: 'Connect DMM #1 COM port to hole B6 (into 1 kΩ resistor).', holes: ['B6'], type: 'wire', portX: 295, portY: 18, color: '#d97706', portLabel: 'A COM' },
-    { id: 5, badge: 'STEP 06 · SUPPLY −', title: 'DC Supply (−) Return Lead', desc: 'Plug black ground return lead from PS− port into hole E16.', holes: ['E16'], type: 'wire', portX: 115, portY: 312, color: '#334155', portLabel: 'PS −', bottomPort: true },
-    { id: 6, badge: 'STEP 07 · VOLTMETER +', title: 'DMM #2 VΩ Red Probe', desc: 'Connect DMM #2 VΩ probe to hole A11 across the diode.', holes: ['A11'], type: 'wire', portX: 430, portY: 18, color: '#0284c7', portLabel: 'VΩ' },
-    { id: 7, badge: 'STEP 08 · VOLTMETER −', title: 'DMM #2 COM Black Probe', desc: 'Connect DMM #2 COM probe to hole A16 to close measurement loop.', holes: ['A16'], type: 'wire', portX: 525, portY: 18, color: '#7c3aed', portLabel: 'V COM' }
-  ];
-}
+const LABS = {
+  '02': {
+    title: 'Lab 02: Zener Diode Characteristics',
+    scopeType: 'iv',
+    sourceName: 'DC BENCH SUPPLY', unit: 'V', min: 0, max: 25, step: 0.1, def: 10,
+    modes: [
+      { id: 'fwd', label: 'Forward Bias' },
+      { id: 'rev', label: 'Reverse Bias (Breakdown)' }
+    ],
+    options: [
+      { id: 'zenerModel', label: 'Zener:', choices: [['5.2','Bench 5.2V'],['6.2','1N4735A 6.2V'],['5.1','1N4733A 5.1V']] }
+    ],
+    getSteps: (m) => [
+      { title: '1 kΩ Resistor', desc: 'Insert 1 kΩ resistor (Brown-Black-Red) at C6 ↔ C11.', holes: ['C6','C11'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#dc2626','#eab308'] },
+      { title: m==='rev'?'Zener Diode (Reverse)':'Zener Diode (Forward)', desc: m==='rev'?'Reverse: K band at D11, Anode at D16.':'Forward: Anode at D11, K band at D16.', holes: ['D11','D16'], type: 'zener', rev: m==='rev' },
+      { title: 'DC Supply (+) Red', desc: 'Connect PS+ to A3.', holes: ['A3'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS +' },
+      { title: 'DMM #1 mA Probe', desc: 'Connect mA probe to B3.', holes: ['B3'], type: 'wire', px: 215, py: 18, col: '#059669', lbl: 'mA' },
+      { title: 'DMM #1 COM Probe', desc: 'Connect COM probe to B6.', holes: ['B6'], type: 'wire', px: 295, py: 18, col: '#d97706', lbl: 'A COM' },
+      { title: 'DC Supply (−) Black', desc: 'Connect PS− return to E16.', holes: ['E16'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'PS −', bot: true },
+      { title: 'DMM #2 VΩ Probe', desc: 'Connect VΩ probe to A11.', holes: ['A11'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
+      { title: 'DMM #2 COM Probe', desc: 'Connect V COM probe to A16.', holes: ['A16'], type: 'wire', px: 525, py: 18, col: '#7c3aed', lbl: 'V COM' }
+    ]
+  },
+  '03': {
+    title: 'Lab 03: DC Circuits (Bias Point & DC Sweep)',
+    scopeType: 'iv',
+    sourceName: 'DC BENCH SUPPLY', unit: 'V', min: 0, max: 12, step: 0.1, def: 10,
+    modes: [
+      { id: 'bias', label: 'Current Divider (4×4 kΩ)' },
+      { id: 'sweep', label: 'DC Sweep (100 Ω Load)' }
+    ],
+    getSteps: (m) => m === 'bias' ? [
+      { title: 'R1 · 1 kΩ Series', desc: 'Insert 1 kΩ series resistor at D3 ↔ D8.', holes: ['D3','D8'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#dc2626','#eab308'] },
+      { title: 'R2 · 4 kΩ Branch 1', desc: 'Insert first 4 kΩ branch resistor at E8 ↔ F8.', holes: ['E8','F8'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
+      { title: 'R3 · 4 kΩ Branch 2', desc: 'Insert second 4 kΩ branch resistor at E11 ↔ F11.', holes: ['E11','F11'], type: 'resistor', bands: ['#eab308','#0f172a','#dc2626','#eab308'] },
+      { title: 'Top Bus Jumper (8–11)', desc: 'Link branch top nodes A8 ↔ A11.', holes: ['A8','A11'], type: 'jumper', col: '#0ea5e9' },
+      { title: 'Bot Bus Jumper (8–11)', desc: 'Link branch bottom nodes J8 ↔ J11.', holes: ['J8','J11'], type: 'jumper', col: '#64748b' },
+      { title: 'DC Supply (+) & (−)', desc: 'Connect PS+ to C3 and PS− to H8.', holes: ['C3','H8'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS+' },
+      { title: 'DMM Probe (+)', desc: 'Connect VΩ probe to B8 (node voltage).', holes: ['B8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
+      { title: 'DMM COM (−)', desc: 'Connect COM probe to G8.', holes: ['G8'], type: 'wire', px: 525, py: 18, col: '#7c3aed', lbl: 'COM' }
+    ] : [
+      { title: '100 Ω Power Load', desc: 'Insert 100 Ω resistor (Brown-Black-Brown) at E8 ↔ F8.', holes: ['E8','F8'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#5c2d0c','#eab308'] },
+      { title: 'DC Supply (+) Red', desc: 'Connect PS+ to C8.', holes: ['C8'], type: 'wire', px: 115, py: 18, col: '#dc2626', lbl: 'PS +' },
+      { title: 'DC Supply (−) Black', desc: 'Connect PS− to H8.', holes: ['H8'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'PS −', bot: true },
+      { title: 'DMM VΩ Probe', desc: 'Connect VΩ to B8.', holes: ['B8'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' },
+      { title: 'DMM COM Probe', desc: 'Connect COM to G8.', holes: ['G8'], type: 'wire', px: 525, py: 18, col: '#7c3aed', lbl: 'COM' }
+    ]
+  },
+  '04': {
+    title: 'Lab 04: Half-Wave & Full-Wave Bridge Rectifiers',
+    scopeType: 'wave',
+    sourceName: 'AC SOURCE (Vpeak)', unit: 'Vp', min: 2, max: 15, step: 0.5, def: 10,
+    modes: [
+      { id: 'half', label: 'Half-Wave Rectifier' },
+      { id: 'bridge', label: 'Full-Wave Bridge' }
+    ],
+    options: [
+      { id: 'filterCap', label: 'Filter C:', choices: [['0','No Filter (Unfiltered)'],['22','22 µF Cap'],['470','470 µF Cap']] }
+    ],
+    getSteps: (m) => m === 'half' ? [
+      { title: '1N4002 Rectifier Diode', desc: 'Insert 1N4002 diode: Anode D5, Cathode (silver band) D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
+      { title: '10 kΩ Load Resistor', desc: 'Insert RL = 10 kΩ across E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+      { title: 'Filter Capacitor', desc: 'Insert electrolytic cap (+ at C13, − at C16).', holes: ['C13','C16'], type: 'cap' },
+      { title: 'Cap Ground Jumper', desc: 'Connect J13 ↔ A16 to ground filter negative.', holes: ['J13','A16'], type: 'jumper', col: '#475569' },
+      { title: 'AC Source HI (CH1)', desc: 'Connect Function Gen HI to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC HI' },
+      { title: 'AC Return LO', desc: 'Connect Function Gen LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'AC LO', bot: true },
+      { title: 'Scope CH2 Output', desc: 'Connect GDS-1102B CH2 tip to A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+      { title: 'Scope Ground Clip', desc: 'Connect Scope GND clip to I13.', holes: ['I13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+    ] : [
+      { title: 'Bridge D1 (D5→D13)', desc: 'Insert D1: Anode D5, Cathode D13.', holes: ['D5','D13'], type: 'diode1n', rev: false },
+      { title: 'Bridge D2 (H13→E9)', desc: 'Insert D2: Anode H13, Cathode E9.', holes: ['H13','E9'], type: 'diode1n', rev: true },
+      { title: 'Bridge D3 (I13→E5)', desc: 'Insert D3: Anode I13, Cathode E5.', holes: ['I13','E5'], type: 'diode1n', rev: true },
+      { title: 'Bridge D4 (C9→B13)', desc: 'Insert D4: Anode C9, Cathode B13.', holes: ['C9','B13'], type: 'diode1n', rev: false },
+      { title: '10 kΩ Load RL', desc: 'Insert RL = 10 kΩ at E13 ↔ F13.', holes: ['E13','F13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+      { title: 'Filter Capacitor', desc: 'Insert filter capacitor at C13 ↔ C16.', holes: ['C13','C16'], type: 'cap' },
+      { title: 'Transformer AC1 & AC2', desc: 'Connect AC1 to A5 and AC2 to A9.', holes: ['A5','A9'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'AC1/2' },
+      { title: 'Scope CH2 Output', desc: 'Connect Scope CH2 across load at A13.', holes: ['A13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2+' }
+    ]
+  },
+  '05': {
+    title: 'Lab 05: Diode Clipping Circuits',
+    scopeType: 'wave',
+    sourceName: 'FUNC GEN (Vpeak)', unit: 'Vp', min: 2, max: 12, step: 0.5, def: 6,
+    modes: [
+      { id: 'series', label: 'Series Clipper' },
+      { id: 'shunt', label: 'Shunt Clipper' },
+      { id: 'biasedShunt', label: 'Biased Shunt Clipper' }
+    ],
+    secSlider: { label: 'DC Bias Vdc:', min: -4, max: 4, step: 0.2, def: 2.0 },
+    getSteps: (m) => [
+      { title: '1N4002 Diode', desc: m==='series'?'Series: Anode D13, Cathode D4.':'Shunt: Anode I13, Cathode D13.', holes: m==='series'?['D13','D4']:['I13','D13'], type: 'diode1n', rev: m==='series' },
+      { title: '10 kΩ Resistor', desc: m==='series'?'Load R = 10 kΩ at E13 ↔ F13.':'Series R = 10 kΩ at E4 ↔ E13.', holes: m==='series'?['E13','F13']:['E4','E13'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#f97316','#eab308'] },
+      { title: 'Func Gen HI (CH1)', desc: 'Connect BNC HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'FG HI' },
+      { title: 'Func Gen LO', desc: 'Connect BNC LO to H13.', holes: ['H13'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'FG LO', bot: true },
+      { title: 'Scope CH1 Input', desc: 'Connect CH1 tip to B4.', holes: ['B4'], type: 'wire', px: 280, py: 18, col: '#eab308', lbl: 'CH1' },
+      { title: 'Scope CH2 Output', desc: 'Connect CH2 tip to B13.', holes: ['B13'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+      { title: 'Scope GND Clip', desc: 'Connect common ground clip to G13.', holes: ['G13'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+    ]
+  },
+  '06': {
+    title: 'Lab 06: Diode Clamping Circuits',
+    scopeType: 'wave',
+    sourceName: 'SQUARE WAVE (Vpeak)', unit: 'Vp', min: 2, max: 10, step: 0.2, def: 5.6,
+    modes: [
+      { id: 'negClamp', label: 'Negative Clamper' },
+      { id: 'posClamp', label: 'Positive Clamper' }
+    ],
+    getSteps: (m) => [
+      { title: '1 µF Coupling Capacitor', desc: 'Insert C = 1 µF capacitor across C4 ↔ C12.', holes: ['C4','C12'], type: 'cap' },
+      { title: m==='negClamp'?'1N4002 (Negative Clamp)':'1N4002 (Positive Clamp)', desc: m==='negClamp'?'Anode D12, Cathode D18 (Ground).':'Cathode D12, Anode D18 (Ground).', holes: ['D12','D18'], type: 'diode1n', rev: m==='posClamp' },
+      { title: '100 kΩ Load Resistor', desc: 'Insert R = 100 kΩ (Brown-Black-Yellow) at E12 ↔ F12.', holes: ['E12','F12'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#eab308','#eab308'] },
+      { title: 'Func Gen HI (1 kHz)', desc: 'Connect Square Wave HI to A4.', holes: ['A4'], type: 'wire', px: 115, py: 18, col: '#eab308', lbl: 'SQ HI' },
+      { title: 'Func Gen LO', desc: 'Connect LO to H18.', holes: ['H18'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'LO', bot: true },
+      { title: 'Scope CH1 (Input)', desc: 'Connect CH1 tip to B4.', holes: ['B4'], type: 'wire', px: 280, py: 18, col: '#eab308', lbl: 'CH1' },
+      { title: 'Scope CH2 (Clamped)', desc: 'Connect CH2 tip to A12.', holes: ['A12'], type: 'wire', px: 430, py: 18, col: '#00f2fe', lbl: 'CH2' },
+      { title: 'Scope GND Clip', desc: 'Connect GND clip to G18.', holes: ['G18'], type: 'wire', px: 525, py: 312, col: '#475569', lbl: 'GND', bot: true }
+    ]
+  },
+  '07': {
+    title: 'Lab 07: BJT Common-Emitter (2N2222) Characteristics',
+    scopeType: 'iv',
+    sourceName: 'COLLECTOR Vcc', unit: 'V', min: 0, max: 12, step: 0.2, def: 6,
+    modes: [
+      { id: 'output', label: 'Output Curve (Ic vs Vce)' },
+      { id: 'input', label: 'Input Curve (Ib vs Vbe)' }
+    ],
+    secSlider: { label: 'Base Current Ib:', min: 10, max: 50, step: 10, def: 30, unit: 'µA' },
+    getSteps: (m) => [
+      { title: '2N2222 NPN Transistor', desc: 'Insert TO-92 Transistor: C at D10, B at D11, E at D12.', holes: ['D10','D12'], type: 'bjt' },
+      { title: 'Base Resistor RB (100 kΩ)', desc: 'Insert RB = 100 kΩ at C5 ↔ C11.', holes: ['C5','C11'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#eab308','#eab308'] },
+      { title: 'Collector Resistor RC (1 kΩ)', desc: 'Insert RC = 1 kΩ at C10 ↔ C16.', holes: ['C10','C16'], type: 'resistor', bands: ['#5c2d0c','#0f172a','#dc2626','#eab308'] },
+      { title: 'Base Supply VBB (+)', desc: 'Connect VBB to A5.', holes: ['A5'], type: 'wire', px: 115, py: 18, col: '#f59e0b', lbl: 'VBB+' },
+      { title: 'Collector Supply VCC (+)', desc: 'Connect VCC to A16.', holes: ['A16'], type: 'wire', px: 280, py: 18, col: '#dc2626', lbl: 'VCC+' },
+      { title: 'Emitter Ground (−)', desc: 'Connect common GND to E12.', holes: ['E12'], type: 'wire', px: 115, py: 312, col: '#334155', lbl: 'GND', bot: true },
+      { title: 'DMM Vce / Vbe Probe', desc: 'Connect DMM VΩ probe to B10.', holes: ['B10'], type: 'wire', px: 430, py: 18, col: '#0284c7', lbl: 'VΩ' }
+    ]
+  }
+};
 
 /* ============================================================
-   STATE & PHYSICS ENGINE
+   GLOBAL STATE
 ============================================================ */
 let state = {
-  mode: 'fwd', currentStep: 0, placedHolesInStep: [], powerOn: false,
-  supplyVoltage: 0.0, resistorR: 1000.0, zenerVzNominal: 6.2, zenerRz: 10.0,
-  sweepActive: false, sweepDir: 1, loggedPoints: [], hoveredHole: null
+  labId: '02',
+  mode: 'fwd',
+  currentStep: 0,
+  placedHolesInStep: [],
+  powerOn: false,
+  sourceVal: 10.0,
+  secVal: 2.0,
+  zenerModel: '6.2',
+  filterCap: '0',
+  sweepActive: false,
+  sweepDir: 1,
+  loggedPoints: [],
+  hoveredHole: null
 };
 
-const DIODE_MODELS = {
-  '5.2': { Vz: 5.20, rz: 12.5 },
-  '6.2': { Vz: 6.20, rz: 10.0 },
-  '5.1': { Vz: 5.10, rz: 7.2 }
-};
+function selectLab(id) {
+  if (state.powerOn) state.powerOn = false;
+  if (state.sweepActive) toggleAutoSweep();
+  state.labId = id;
+  const cfg = LABS[id];
+  state.mode = cfg.modes[0].id;
+  state.currentStep = 0;
+  state.placedHolesInStep = [];
+  state.sourceVal = cfg.def;
+  state.secVal = cfg.secSlider ? cfg.secSlider.def : 0;
 
-function isCircuitComplete() { return state.currentStep >= 8; }
-function changeModel() {
-  const m = DIODE_MODELS[document.getElementById('diodeModel').value];
-  state.zenerVzNominal = m.Vz; state.zenerRz = m.rz; updateAll();
-}
+  // Update active tab UI
+  document.querySelectorAll('.lab-tab').forEach((btn, idx) => {
+    btn.classList.toggle('active', ['02','03','04','05','06','07'][idx] === id);
+  });
 
-function solveCircuit(Vs, mode) {
-  if (!isCircuitComplete() || !state.powerOn || Vs <= 0) {
-    return { V_D: 0.0, I_mA: 0.0, P_mW: 0.0, stateDesc: isCircuitComplete() ? 'Zero Bias' : 'Incomplete' };
-  }
-  const R = state.resistorR;
-  if (mode === 'fwd') {
-    const Vt = 0.026, n = 1.75, Is = 1e-9;
-    let Vd = Math.min(Vs, 0.7);
-    for (let i = 0; i < 25; i++) {
-      const expTerm = Math.exp(Vd / (n * Vt));
-      const Id = Is * (expTerm - 1);
-      const dV = (Vs - Vd - Id * R) / (-1 - (Is * R / (n * Vt)) * expTerm);
-      Vd -= dV; if (Math.abs(dV) < 1e-6) break;
-    }
-    const I_mA = Math.max(0, (Vs - Vd) / R) * 1000.0;
-    return { V_D: Vd, I_mA, P_mW: Vd * I_mA, stateDesc: Vd < 0.6 ? 'Cut-off' : (Vd < 0.75 ? 'Knee' : 'Conduction') };
+  // Render sub-modes
+  const sm = document.getElementById('subModeSwitch');
+  sm.innerHTML = cfg.modes.map(m => `<button class="mode-btn ${m.id===state.mode?'active':''}" onclick="setSubMode('${m.id}')">${m.label}</button>`).join('');
+
+  // Render lab-specific options
+  const optEl = document.getElementById('labSpecificOptions');
+  if (cfg.options) {
+    optEl.innerHTML = cfg.options.map(o => `
+      <span style="font-size:0.75rem; color:var(--text-secondary);">${o.label}</span>
+      <select id="${o.id}" onchange="onOptionChange('${o.id}', this.value)">
+        ${o.choices.map(c => `<option value="${c[0]}" ${c[0]===state[o.id]?'selected':''}>${c[1]}</option>`).join('')}
+      </select>
+    `).join('');
   } else {
-    const Vz = state.zenerVzNominal, rz = state.zenerRz, kneeW = 0.18;
-    let low = 0.0, high = Vs, Vz_d = 0.0;
-    for (let iter = 0; iter < 40; iter++) {
-      const mid = (low + high) / 2.0;
-      const Iz = mid < Vz - kneeW ? 5e-7 * (mid / Vz) : (0.0005 * Math.exp((mid - Vz) / kneeW) + (mid > Vz ? (mid - Vz) / rz : 0));
-      if (Iz * R + mid < Vs) low = mid; else high = mid;
-      Vz_d = mid;
-    }
-    const I_mA = Math.max(0, (Vs - Vz_d) / R) * 1000.0;
-    const desc = Vz_d < Vz - kneeW ? 'Blocking' : (Vz_d < Vz + 0.02 ? 'Knee' : 'Breakdown');
-    return { V_D: Vz_d, I_mA, P_mW: Vz_d * I_mA, stateDesc: desc };
+    optEl.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">${cfg.title}</span>`;
   }
+
+  // Configure sliders
+  const sl = document.getElementById('sourceSlider');
+  sl.min = cfg.min; sl.max = cfg.max; sl.step = cfg.step; sl.value = cfg.def;
+  document.getElementById('sourceTitle').textContent = cfg.sourceName;
+  document.getElementById('sourceUnit').textContent = cfg.unit;
+
+  const secWrap = document.getElementById('secondarySliderWrap');
+  if (cfg.secSlider) {
+    secWrap.style.display = 'flex';
+    const ss = document.getElementById('secSlider');
+    ss.min = cfg.secSlider.min; ss.max = cfg.secSlider.max; ss.step = cfg.secSlider.step; ss.value = cfg.secSlider.def;
+    document.getElementById('secLabel').textContent = cfg.secSlider.label;
+    document.getElementById('secVal').textContent = cfg.secSlider.def + (cfg.secSlider.unit||'V');
+  } else {
+    secWrap.style.display = 'none';
+  }
+
+  document.getElementById('scopeHeaderTitle').textContent = cfg.scopeType === 'wave' ? 'GW Instek GDS-1102B Dual-Channel Scope' : 'CRT V–I Curve Tracer';
+  playSound('switch');
+  showToast(`Loaded ${cfg.title}. Click glowing yellow hole(s) to wire.`, 'normal');
+  updateAll();
 }
 
-/* ============================================================
-   INTERACTION HANDLERS
-============================================================ */
-function setMode(newMode) {
+function setSubMode(mId) {
   if (state.powerOn) togglePower();
-  state.mode = newMode;
-  document.getElementById('fwdBtn').className = 'mode-btn' + (newMode === 'fwd' ? ' active' : '');
-  document.getElementById('revBtn').className = 'mode-btn' + (newMode === 'rev' ? ' active rev' : '');
-  document.getElementById('flowModeTag').textContent = newMode === 'fwd' ? 'Forward Flow' : 'Reverse Flow';
-  document.getElementById('curveModeTag').textContent = newMode === 'fwd' ? 'Quadrant I: Forward' : 'Quadrant III: Reverse';
-  if (state.currentStep > 1) {
-    state.currentStep = 1; state.placedHolesInStep = [];
-    showToast('Mode switched! Flip Zener Diode polarity at Step 02 (D11 ↔ D16).', 'normal');
-  }
+  state.mode = mId;
+  state.currentStep = 0;
+  state.placedHolesInStep = [];
+  document.querySelectorAll('#subModeSwitch .mode-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('onclick').includes(`'${mId}'`));
+  });
   playSound('switch');
   updateAll();
 }
 
-function resetBoard() {
-  if (state.powerOn) togglePower();
-  state.currentStep = 0; state.placedHolesInStep = []; state.supplyVoltage = 0;
-  document.getElementById('supplySlider').value = 0;
-  showToast('Board cleared. Click glowing hole C6, then C11.', 'normal');
-  playSound('switch'); updateAll();
-}
-
-function prevStep() {
-  if (state.powerOn) togglePower();
-  if (state.placedHolesInStep.length > 0) state.placedHolesInStep = [];
-  else if (state.currentStep > 0) state.currentStep--;
-  playSound('switch'); updateAll();
-}
-
-function placeCurrentStep() {
-  const steps = getStepsForMode(state.mode);
-  if (state.currentStep >= steps.length) return;
-  state.placedHolesInStep = []; state.currentStep++;
-  playSound('snap');
-  if (isCircuitComplete()) showToast('✓ Circuit 8/8 Complete! Power Supply unlocked.', 'complete');
-  else showToast(`Step ${state.currentStep + 1}: Click hole ${steps[state.currentStep].holes.join(' then ')}.`, 'normal');
+function onOptionChange(id, val) {
+  state[id] = val;
   updateAll();
 }
 
-function autoWireAll() {
-  state.placedHolesInStep = []; state.currentStep = 8;
-  playSound('snap');
-  showToast('✓ All 8 parts auto-wired! Power Supply unlocked.', 'complete');
-  updateAll();
-}
-
-function showToast(msg, type) {
-  document.getElementById('boardToast').className = 'board-toast' + (type === 'complete' ? ' complete' : (type === 'error' ? ' error' : ''));
-  document.getElementById('toastMsg').textContent = msg;
+function isCircuitComplete() {
+  return state.currentStep >= LABS[state.labId].getSteps(state.mode).length;
 }
 
 /* ============================================================
-   BREADBOARD CANVAS HIT-TESTING & HYPER-REALISTIC RENDERER
+   PHYSICS SIMULATION FOR ALL 6 LABS
+============================================================ */
+function computeLabPhysics() {
+  const active = isCircuitComplete() && state.powerOn;
+  const V = state.sourceVal;
+  if (!active) return { dmm1: '0.00', dmm1U: 'mA', dmm2: '0.00', dmm2U: 'V', dmm2Sub: isCircuitComplete()?'Standby':'Incomplete', m1:'—', m2:'—', m3:'—', iMa: 0 };
+
+  if (state.labId === '02') {
+    const Vz = parseFloat(state.zenerModel || '6.2');
+    const rz = Vz === 5.2 ? 12.5 : (Vz === 5.1 ? 7.2 : 10.0);
+    const R = 1000;
+    let Vd = 0, I = 0;
+    if (state.mode === 'fwd') {
+      Vd = V > 0.7 ? 0.70 + 0.015 * (V - 0.7) : V;
+      I = Math.max(0, (V - Vd) / R) * 1000;
+    } else {
+      Vd = V < Vz ? V : Vz + ((V - Vz) / (R + rz)) * rz;
+      I = V < Vz ? 0.01 : ((V - Vd) / R) * 1000;
+    }
+    return {
+      dmm1: I.toFixed(2), dmm1U: 'mA', dmm2: Vd.toFixed(2), dmm2U: 'V',
+      dmm2Sub: state.mode==='rev'?(Vd>=Vz?'Breakdown':'Blocking'):'Conduction',
+      m1: Vz.toFixed(2)+' V', m2: rz.toFixed(1)+' Ω', m3: (Vd*I).toFixed(1)+' mW', iMa: I
+    };
+  }
+  if (state.labId === '03') {
+    if (state.mode === 'bias') {
+      const Req = 2000; // 1k + (4k||4k||4k||4k = 1k) = 2k
+      const Itot = (V / Req) * 1000;
+      const Vnode = V * 0.5;
+      return {
+        dmm1: Itot.toFixed(2), dmm1U: 'mA', dmm2: Vnode.toFixed(2), dmm2U: 'V',
+        dmm2Sub: `I_branch = ${(Itot/4).toFixed(2)} mA`,
+        m1: Itot.toFixed(2)+' mA', m2: Vnode.toFixed(2)+' V', m3: (V*Itot).toFixed(1)+' mW', iMa: Itot
+      };
+    } else {
+      const I = (V / 100) * 1000;
+      return {
+        dmm1: I.toFixed(1), dmm1U: 'mA', dmm2: V.toFixed(2), dmm2U: 'V',
+        dmm2Sub: 'Ohmic Linear R=100Ω',
+        m1: '100 Ω', m2: I.toFixed(1)+' mA', m3: ((V*V/100)*1000).toFixed(0)+' mW', iMa: I
+      };
+    }
+  }
+  if (state.labId === '04') {
+    const cap = parseFloat(state.filterCap || '0');
+    const drop = state.mode === 'half' ? 0.7 : 1.4;
+    const VpeakOut = Math.max(0, V - drop);
+    const freq = state.mode === 'half' ? 50 : 100;
+    const ripple = cap > 0 ? Math.min(VpeakOut*0.5, VpeakOut / (freq * 10000 * cap * 1e-6)) : VpeakOut;
+    const Vdc = cap > 0 ? (VpeakOut - ripple/2) : (state.mode==='half' ? VpeakOut/Math.PI : (2*VpeakOut)/Math.PI);
+    return {
+      dmm1: (Vdc/10).toFixed(2), dmm1U: 'mA', dmm2: Vdc.toFixed(2), dmm2U: 'V',
+      dmm2Sub: cap>0?`Filtered (${cap}µF)`:'Pulsating DC',
+      m1: VpeakOut.toFixed(2)+' V', m2: Vdc.toFixed(2)+' V', m3: (cap>0?ripple.toFixed(2)+' Vpp':'Unfiltered'), iMa: Vdc/10
+    };
+  }
+  if (state.labId === '05') {
+    const Vdc = state.mode === 'biasedShunt' ? state.secVal : 0;
+    const Vclip = Vdc + 0.7;
+    return {
+      dmm1: (V/10).toFixed(2), dmm1U: 'mA', dmm2: Vclip.toFixed(2), dmm2U: 'V',
+      dmm2Sub: `Clip Limit = ${Vclip.toFixed(2)}V`,
+      m1: V.toFixed(1)+' Vp', m2: Vclip.toFixed(2)+' V', m3: (-V).toFixed(1)+' V', iMa: V/10
+    };
+  }
+  if (state.labId === '06') {
+    const Vc = Math.max(0, V - 0.7);
+    const Vhi = state.mode === 'negClamp' ? 0.70 : (V + Vc);
+    const Vlo = state.mode === 'negClamp' ? (-V - Vc) : -0.70;
+    const Vmean = (Vhi + Vlo) / 2;
+    return {
+      dmm1: '0.11', dmm1U: 'mA', dmm2: Vmean.toFixed(2), dmm2U: 'V',
+      dmm2Sub: 'τ = RC = 100 ms >> T/2',
+      m1: Vhi.toFixed(2)+' V', m2: Vlo.toFixed(2)+' V', m3: Vmean.toFixed(2)+' V', iMa: 0.11
+    };
+  }
+  if (state.labId === '07') {
+    const Ib = state.secVal; // uA
+    const beta = 100;
+    const Ic = V < 0.2 ? (beta * (Ib/1000) * (V/0.2)) : (beta * (Ib/1000) * (1 + V/100));
+    return {
+      dmm1: Ic.toFixed(2), dmm1U: 'mA', dmm2: V.toFixed(2), dmm2U: 'V',
+      dmm2Sub: V<0.2?'Saturation':'Active (β≈100)',
+      m1: Ib+' µA', m2: Ic.toFixed(2)+' mA', m3: 'β ≈ 100', iMa: Ic
+    };
+  }
+}
+
+/* ============================================================
+   BREADBOARD CANVAS & CLICK HANDLER
 ============================================================ */
 const bbCanvas = document.getElementById('breadboardCanvas');
 const bbCtx = bbCanvas.getContext('2d');
@@ -659,9 +792,7 @@ const START_X = 95, STEP_X = 28, STEP_Y = 19, TOTAL_COLS = 22;
 function getHoleCoords(holeName) {
   const rIdx = ROW_LETTERS.indexOf(holeName[0]);
   const col = parseInt(holeName.slice(1));
-  const x = START_X + (col - 1) * STEP_X;
-  const y = rIdx < 5 ? (72 + rIdx * STEP_Y) : (182 + (rIdx - 5) * STEP_Y);
-  return { x, y, name: holeName };
+  return { x: START_X + (col - 1) * STEP_X, y: rIdx < 5 ? (72 + rIdx * STEP_Y) : (182 + (rIdx - 5) * STEP_Y), name: holeName };
 }
 
 function findNearestHole(mx, my) {
@@ -678,9 +809,7 @@ function findNearestHole(mx, my) {
 
 bbCanvas.addEventListener('mousemove', (e) => {
   const rect = bbCanvas.getBoundingClientRect();
-  const mx = (e.clientX - rect.left) * (bbCanvas.width / rect.width);
-  const my = (e.clientY - rect.top) * (bbCanvas.height / rect.height);
-  const hit = findNearestHole(mx, my);
+  const hit = findNearestHole((e.clientX-rect.left)*(bbCanvas.width/rect.width), (e.clientY-rect.top)*(bbCanvas.height/rect.height));
   state.hoveredHole = hit ? hit.name : null;
   document.getElementById('hoverHoleLabel').textContent = hit ? `Hole: ${hit.name}` : 'Hole: —';
 });
@@ -688,492 +817,427 @@ bbCanvas.addEventListener('mousemove', (e) => {
 bbCanvas.addEventListener('click', (e) => {
   if (isCircuitComplete()) return;
   const rect = bbCanvas.getBoundingClientRect();
-  const mx = (e.clientX - rect.left) * (bbCanvas.width / rect.width);
-  const my = (e.clientY - rect.top) * (bbCanvas.height / rect.height);
-  const hit = findNearestHole(mx, my);
+  const hit = findNearestHole((e.clientX-rect.left)*(bbCanvas.width/rect.width), (e.clientY-rect.top)*(bbCanvas.height/rect.height));
   if (!hit) return;
-
-  const steps = getStepsForMode(state.mode);
-  const activeStep = steps[state.currentStep];
-  const remaining = activeStep.holes.filter(h => !state.placedHolesInStep.includes(h));
-
-  if (remaining.includes(hit.name)) {
+  const steps = LABS[state.labId].getSteps(state.mode);
+  const active = steps[state.currentStep];
+  const rem = active.holes.filter(h => !state.placedHolesInStep.includes(h));
+  if (rem.includes(hit.name)) {
     playSound('snap');
     state.placedHolesInStep.push(hit.name);
-    if (state.placedHolesInStep.length === activeStep.holes.length) {
+    if (state.placedHolesInStep.length === active.holes.length) {
       state.placedHolesInStep = []; state.currentStep++;
-      if (isCircuitComplete()) showToast('✓ Circuit 8/8 Complete! Power Supply unlocked.', 'complete');
-      else showToast(`Great! Next -> Click hole ${steps[state.currentStep].holes.join(' then ')}.`, 'normal');
+      if (isCircuitComplete()) showToast('✓ Circuit Complete! Power / Signal Source Unlocked.', 'complete');
+      else showToast(`Next -> Click ${steps[state.currentStep].holes.join(' then ')}.`, 'normal');
     } else {
-      const rem = activeStep.holes.filter(h => !state.placedHolesInStep.includes(h));
-      showToast(`Pin 1 snapped into ${hit.name}! Now click ${rem[0]}.`, 'normal');
+      const r2 = active.holes.filter(h => !state.placedHolesInStep.includes(h));
+      showToast(`Pin 1 placed at ${hit.name}! Now click ${r2[0]}.`, 'normal');
     }
     updateAll();
   } else {
     playSound('error');
-    showToast(`Wrong hole (${hit.name})! Click glowing yellow hole: ${remaining.join(' or ')}.`, 'error');
+    showToast(`Wrong hole (${hit.name})! Click glowing yellow hole: ${rem.join(' or ')}.`, 'error');
   }
 });
 
-function drawBreadboard(res) {
+function showToast(msg, type) {
+  document.getElementById('boardToast').className = 'board-toast' + (type==='complete'?' complete':(type==='error'?' error':''));
+  document.getElementById('toastMsg').textContent = msg;
+}
+
+function drawBreadboard(phys) {
   const w = bbCanvas.width, h = bbCanvas.height;
   bbCtx.clearRect(0, 0, w, h);
+  const steps = LABS[state.labId].getSteps(state.mode);
 
-  // 1. Instrument Binding Posts along Top & Bottom Bezel
-  const steps = getStepsForMode(state.mode);
+  // Top/Bottom Binding Posts
   steps.forEach(st => {
     if (st.type === 'wire') {
       bbCtx.save();
-      // Port metallic ring
-      bbCtx.fillStyle = '#334155';
-      bbCtx.beginPath(); bbCtx.arc(st.portX, st.portY, 9, 0, Math.PI * 2); bbCtx.fill();
-      bbCtx.fillStyle = st.color;
-      bbCtx.beginPath(); bbCtx.arc(st.portX, st.portY, 5.5, 0, Math.PI * 2); bbCtx.fill();
-      bbCtx.fillStyle = '#cbd5e1'; bbCtx.font = 'bold 9.5px monospace'; bbCtx.textAlign = 'center';
-      bbCtx.fillText(st.portLabel, st.portX, st.bottomPort ? st.portY - 12 : st.portY + 18);
+      bbCtx.fillStyle = '#334155'; bbCtx.beginPath(); bbCtx.arc(st.px, st.py, 8.5, 0, Math.PI*2); bbCtx.fill();
+      bbCtx.fillStyle = st.col; bbCtx.beginPath(); bbCtx.arc(st.px, st.py, 5, 0, Math.PI*2); bbCtx.fill();
+      bbCtx.fillStyle = '#cbd5e1'; bbCtx.font = 'bold 9px monospace'; bbCtx.textAlign = 'center';
+      bbCtx.fillText(st.lbl, st.px, st.bot ? st.py - 12 : st.py + 17);
       bbCtx.restore();
     }
   });
 
-  // 2. White ABS Plastic MB-102 Breadboard Shadow & Body
+  // White ABS MB-102 Body
   bbCtx.save();
-  bbCtx.shadowColor = 'rgba(0,0,0,0.65)';
-  bbCtx.shadowBlur = 18;
-  bbCtx.shadowOffsetY = 8;
-  const bbGrad = bbCtx.createLinearGradient(0, 42, 0, 288);
-  bbGrad.addColorStop(0, '#f8f6f0');
-  bbGrad.addColorStop(1, '#e8e4da');
-  bbCtx.fillStyle = bbGrad;
-  bbCtx.beginPath();
-  bbCtx.roundRect(52, 42, w - 104, 246, 8);
-  bbCtx.fill();
+  bbCtx.shadowColor = 'rgba(0,0,0,0.65)'; bbCtx.shadowBlur = 18; bbCtx.shadowOffsetY = 8;
+  const g = bbCtx.createLinearGradient(0, 42, 0, 288);
+  g.addColorStop(0, '#f8f6f0'); g.addColorStop(1, '#e8e4da');
+  bbCtx.fillStyle = g; bbCtx.beginPath(); bbCtx.roundRect(52, 42, w-104, 246, 8); bbCtx.fill();
   bbCtx.restore();
+  bbCtx.strokeStyle = '#c9c3b4'; bbCtx.lineWidth = 2;
+  bbCtx.beginPath(); bbCtx.roundRect(52, 42, w-104, 246, 8); bbCtx.stroke();
 
-  // Outer plastic bevel border
-  bbCtx.strokeStyle = '#c9c3b4';
-  bbCtx.lineWidth = 2;
-  bbCtx.beginPath();
-  bbCtx.roundRect(52, 42, w - 104, 246, 8);
-  bbCtx.stroke();
-
-  // Power rail stripes (Red + and Blue -)
   bbCtx.strokeStyle = '#dc2626'; bbCtx.lineWidth = 2;
-  bbCtx.beginPath(); bbCtx.moveTo(70, 52); bbCtx.lineTo(w - 70, 52); bbCtx.stroke();
+  bbCtx.beginPath(); bbCtx.moveTo(70, 52); bbCtx.lineTo(w-70, 52); bbCtx.stroke();
   bbCtx.strokeStyle = '#2563eb';
-  bbCtx.beginPath(); bbCtx.moveTo(70, 278); bbCtx.lineTo(w - 70, 278); bbCtx.stroke();
+  bbCtx.beginPath(); bbCtx.moveTo(70, 278); bbCtx.lineTo(w-70, 278); bbCtx.stroke();
 
-  // Central DIP Channel Groove (3D recessed)
-  const grooveGrad = bbCtx.createLinearGradient(0, 158, 0, 172);
-  grooveGrad.addColorStop(0, '#cbc5b6');
-  grooveGrad.addColorStop(0.5, '#e0dcd0');
-  grooveGrad.addColorStop(1, '#f2efe7');
-  bbCtx.fillStyle = grooveGrad;
-  bbCtx.fillRect(62, 158, w - 124, 14);
+  bbCtx.fillStyle = '#d5d0c3'; bbCtx.fillRect(62, 158, w-124, 14);
 
-  // Column Numbers (1-22) & Square Recessed Contact Sockets
-  bbCtx.font = 'bold 9.5px monospace';
-  bbCtx.textAlign = 'center';
-
+  bbCtx.font = 'bold 9.5px monospace'; bbCtx.textAlign = 'center';
   for (let c = 1; c <= TOTAL_COLS; c++) {
-    const x = START_X + (c - 1) * STEP_X;
-    bbCtx.fillStyle = '#334155';
-    bbCtx.fillText(c, x, 64);
-
+    const x = START_X + (c-1)*STEP_X;
+    bbCtx.fillStyle = '#334155'; bbCtx.fillText(c, x, 64);
     for (let r = 0; r < 10; r++) {
-      const pt = getHoleCoords(ROW_LETTERS[r] + c);
-      // Plastic chamfered rim
-      bbCtx.fillStyle = '#d1cbbd';
-      bbCtx.fillRect(pt.x - 4.5, pt.y - 4.5, 9, 9);
-      // Dark interior contact socket
-      bbCtx.fillStyle = '#1e242b';
-      bbCtx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
-      // Tiny bronze/silver contact gleam
-      bbCtx.fillStyle = '#64748b';
-      bbCtx.fillRect(pt.x - 1.5, pt.y - 1.5, 3, 1.5);
-
+      const pt = getHoleCoords(ROW_LETTERS[r]+c);
+      bbCtx.fillStyle = '#d1cbbd'; bbCtx.fillRect(pt.x-4.5, pt.y-4.5, 9, 9);
+      bbCtx.fillStyle = '#1e242b'; bbCtx.fillRect(pt.x-3, pt.y-3, 6, 6);
       if (state.hoveredHole === pt.name) {
-        bbCtx.strokeStyle = '#0284c7';
-        bbCtx.lineWidth = 1.5;
-        bbCtx.strokeRect(pt.x - 5.5, pt.y - 5.5, 11, 11);
+        bbCtx.strokeStyle = '#0284c7'; bbCtx.lineWidth = 1.5; bbCtx.strokeRect(pt.x-5.5, pt.y-5.5, 11, 11);
       }
     }
   }
-
-  // Row Letters A-J silkscreen
   bbCtx.fillStyle = '#334155';
-  for (let r = 0; r < 10; r++) {
-    const pt = getHoleCoords(ROW_LETTERS[r] + '1');
-    bbCtx.fillText(ROW_LETTERS[r], 72, pt.y + 3);
-  }
+  for (let r = 0; r < 10; r++) bbCtx.fillText(ROW_LETTERS[r], 72, getHoleCoords(ROW_LETTERS[r]+'1').y+3);
 
-  // Glowing Target Holes + Ghost Hover Preview
+  // Target Glow
   if (!isCircuitComplete()) {
     const active = steps[state.currentStep];
-    const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 200);
-    active.holes.forEach(hName => {
-      const pt = getHoleCoords(hName);
-      const isPlaced = state.placedHolesInStep.includes(hName);
+    const pulse = 0.5 + 0.5 * Math.sin(Date.now()/200);
+    active.holes.forEach(hn => {
+      const pt = getHoleCoords(hn);
       bbCtx.save();
-      if (isPlaced) {
-        bbCtx.fillStyle = '#10b981';
-        bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2); bbCtx.fill();
+      if (state.placedHolesInStep.includes(hn)) {
+        bbCtx.fillStyle = '#10b981'; bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 5.5, 0, Math.PI*2); bbCtx.fill();
       } else {
-        bbCtx.strokeStyle = `rgba(245, 158, 11, ${pulse})`;
-        bbCtx.fillStyle = `rgba(245, 158, 11, ${0.45 * pulse})`;
-        bbCtx.lineWidth = 2.5;
-        bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 9.5, 0, Math.PI * 2); bbCtx.fill(); bbCtx.stroke();
+        bbCtx.strokeStyle = `rgba(245,158,11,${pulse})`; bbCtx.fillStyle = `rgba(245,158,11,${0.45*pulse})`;
+        bbCtx.lineWidth = 2.5; bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 9.5, 0, Math.PI*2); bbCtx.fill(); bbCtx.stroke();
       }
       bbCtx.restore();
     });
   }
 
-  // Render Completed Components (0 up to currentStep - 1)
+  // Render Placed Parts
   for (let i = 0; i < state.currentStep; i++) {
     const st = steps[i];
-    if (st.type === 'resistor') {
-      const p1 = getHoleCoords(st.holes[0]), p2 = getHoleCoords(st.holes[1]);
-      drawRealisticResistor(p1.x, p1.y, p2.x, p2.y);
-    } else if (st.type === 'zener') {
-      const p1 = getHoleCoords(st.holes[0]), p2 = getHoleCoords(st.holes[1]);
-      drawRealisticZener(p1.x, p1.y, p2.x, p2.y, state.mode === 'rev', res.P_mW);
-    } else if (st.type === 'wire') {
-      const p1 = getHoleCoords(st.holes[0]);
-      drawRealisticWire(st.portX, st.portY, p1.x, p1.y, st.color, res);
-    }
+    const p1 = getHoleCoords(st.holes[0]);
+    const p2 = st.holes[1] ? getHoleCoords(st.holes[1]) : null;
+    if (st.type === 'resistor') drawResistor(p1.x, p1.y, p2.x, p2.y, st.bands);
+    else if (st.type === 'zener') drawZener(p1.x, p1.y, p2.x, p2.y, st.rev);
+    else if (st.type === 'diode1n') draw1N4002(p1.x, p1.y, p2.x, p2.y, st.rev);
+    else if (st.type === 'cap') drawCapacitor(p1.x, p1.y, p2.x, p2.y);
+    else if (st.type === 'bjt') drawTransistor(p1.x, p1.y, p2.x, p2.y);
+    else if (st.type === 'jumper') drawWire(p1.x, p1.y, p2.x, p2.y, st.col, phys.iMa);
+    else if (st.type === 'wire') drawWire(st.px, st.py, p1.x, p1.y, st.col, phys.iMa);
   }
 
-  function drawRealisticResistor(x1, y1, x2, y2) {
+  function drawResistor(x1,y1,x2,y2,bands) {
     bbCtx.save();
-    const cy = y1 - 12, cx = (x1 + x2) / 2;
-    // Drop shadow on white breadboard
-    bbCtx.strokeStyle = 'rgba(0,0,0,0.22)'; bbCtx.lineWidth = 5;
-    bbCtx.beginPath(); bbCtx.moveTo(x1 + 3, y1 + 3); bbCtx.lineTo(x1 + 3, cy + 5); bbCtx.lineTo(x2 + 3, cy + 5); bbCtx.lineTo(x2 + 3, y2 + 3); bbCtx.stroke();
-
-    // Tinned copper metallic leads
-    const leadGrad = bbCtx.createLinearGradient(x1, cy, x2, cy);
-    leadGrad.addColorStop(0, '#94a3b8'); leadGrad.addColorStop(0.5, '#e2e8f0'); leadGrad.addColorStop(1, '#64748b');
-    bbCtx.strokeStyle = leadGrad; bbCtx.lineWidth = 2.6;
-    bbCtx.beginPath(); bbCtx.moveTo(x1, y1); bbCtx.lineTo(x1, cy); bbCtx.lineTo(x2, cy); bbCtx.lineTo(x2, y2); bbCtx.stroke();
-
-    // Peanut ceramic body with 3D cylindrical shading
-    const len = 48, rad = 7;
-    const bodyGrad = bbCtx.createLinearGradient(0, cy - rad, 0, cy + rad);
-    bodyGrad.addColorStop(0, '#f3dcb3');
-    bodyGrad.addColorStop(0.3, '#e6c690');
-    bodyGrad.addColorStop(0.85, '#b8945e');
-    bodyGrad.addColorStop(1, '#8c6d40');
-    bbCtx.fillStyle = bodyGrad;
-    bbCtx.beginPath(); bbCtx.roundRect(cx - len / 2, cy - rad, len, rad * 2, 5); bbCtx.fill();
-
-    // Color bands (Brown, Black, Red, Gold)
-    ['#5c2d0c', '#0f172a', '#dc2626', '#eab308'].forEach((col, idx) => {
-      bbCtx.fillStyle = col;
-      bbCtx.fillRect(cx - 16 + idx * 9, cy - rad, 4, rad * 2);
-    });
-    // Specular shine strip
-    bbCtx.fillStyle = 'rgba(255,255,255,0.35)';
-    bbCtx.fillRect(cx - len / 2 + 4, cy - rad + 1.5, len - 8, 2);
+    const vertical = Math.abs(x1-x2) < 5;
+    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.4;
+    if (vertical) {
+      const cy = (y1+y2)/2;
+      bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(x2,y2); bbCtx.stroke();
+      bbCtx.fillStyle = '#e6c690'; bbCtx.beginPath(); bbCtx.roundRect(x1-6, cy-16, 12, 32, 4); bbCtx.fill();
+      bands.forEach((b,idx)=>{ bbCtx.fillStyle=b; bbCtx.fillRect(x1-6, cy-11+idx*6, 12, 3); });
+    } else {
+      const cy = y1-11, cx = (x1+x2)/2;
+      bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(x1,cy); bbCtx.lineTo(x2,cy); bbCtx.lineTo(x2,y2); bbCtx.stroke();
+      bbCtx.fillStyle = '#e6c690'; bbCtx.beginPath(); bbCtx.roundRect(cx-22, cy-6.5, 44, 13, 4); bbCtx.fill();
+      bands.forEach((b,idx)=>{ bbCtx.fillStyle=b; bbCtx.fillRect(cx-15+idx*9, cy-6.5, 3.8, 13); });
+    }
     bbCtx.restore();
   }
 
-  function drawRealisticZener(x1, y1, x2, y2, isRev, pMw) {
+  function drawZener(x1,y1,x2,y2,isRev) {
     bbCtx.save();
-    const cy = y1 + 14, cx = (x1 + x2) / 2;
-
-    // Thermal glow if > 350 mW
-    if (state.powerOn && pMw > 350) {
-      bbCtx.shadowColor = 'rgba(239, 68, 68, 0.9)';
-      bbCtx.shadowBlur = 18;
-    }
-
-    // Cast shadow
-    bbCtx.strokeStyle = 'rgba(0,0,0,0.22)'; bbCtx.lineWidth = 5;
-    bbCtx.beginPath(); bbCtx.moveTo(x1 + 3, y1 + 3); bbCtx.lineTo(x1 + 3, cy + 5); bbCtx.lineTo(x2 + 3, cy + 5); bbCtx.lineTo(x2 + 3, y2 + 3); bbCtx.stroke();
-
-    // Metallic leads
-    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.6;
-    bbCtx.beginPath(); bbCtx.moveTo(x1, y1); bbCtx.lineTo(x1, cy); bbCtx.lineTo(x2, cy); bbCtx.lineTo(x2, y2); bbCtx.stroke();
-
-    // DO-35 Glass Encapsulation
-    const len = 40, rad = 6.5;
-    const glassGrad = bbCtx.createLinearGradient(0, cy - rad, 0, cy + rad);
-    glassGrad.addColorStop(0, '#fca5a5');
-    glassGrad.addColorStop(0.35, '#ef4444');
-    glassGrad.addColorStop(0.85, '#991b1b');
-    glassGrad.addColorStop(1, '#450a0a');
-    bbCtx.fillStyle = glassGrad;
-    bbCtx.beginPath(); bbCtx.roundRect(cx - len / 2, cy - rad, len, rad * 2, 3.5); bbCtx.fill();
-
-    // Black Cathode Band
-    bbCtx.fillStyle = '#090d14';
-    if (!isRev) bbCtx.fillRect(cx + len / 2 - 8, cy - rad, 5.5, rad * 2);
-    else bbCtx.fillRect(cx - len / 2 + 2.5, cy - rad, 5.5, rad * 2);
-
-    // Glossy glass highlight
-    bbCtx.fillStyle = 'rgba(255,255,255,0.5)';
-    bbCtx.fillRect(cx - len / 2 + 3, cy - rad + 1.5, len - 6, 1.8);
-
-    // Polarity silkscreen helper
-    bbCtx.fillStyle = '#1e293b'; bbCtx.font = 'bold 8.5px monospace'; bbCtx.textAlign = 'center';
-    bbCtx.fillText(isRev ? 'K ◀── A' : 'A ──▶ K', cx, cy + 17);
+    const cy = y1+13, cx = (x1+x2)/2;
+    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.4;
+    bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(x1,cy); bbCtx.lineTo(x2,cy); bbCtx.lineTo(x2,y2); bbCtx.stroke();
+    bbCtx.fillStyle = '#ef4444'; bbCtx.beginPath(); bbCtx.roundRect(cx-19, cy-6, 38, 12, 3); bbCtx.fill();
+    bbCtx.fillStyle = '#090d14'; bbCtx.fillRect(isRev?cx-16:cx+11, cy-6, 5, 12);
     bbCtx.restore();
   }
 
-  function drawRealisticWire(x1, y1, x2, y2, color, resObj) {
+  function draw1N4002(x1,y1,x2,y2,isRev) {
     bbCtx.save();
-    const midX = (x1 + x2) / 2, midY = (y1 + y2) / 2 + 22;
+    const cx = (x1+x2)/2, cy = (y1+y2)/2;
+    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.4;
+    bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(x2,y2); bbCtx.stroke();
+    bbCtx.fillStyle = '#1e293b'; bbCtx.beginPath(); bbCtx.roundRect(cx-17, cy-6, 34, 12, 2); bbCtx.fill();
+    bbCtx.fillStyle = '#cbd5e1'; bbCtx.fillRect(isRev?cx-14:cx+9, cy-6, 5, 12);
+    bbCtx.restore();
+  }
 
-    // Soft drop shadow on breadboard
-    bbCtx.strokeStyle = 'rgba(0,0,0,0.28)'; bbCtx.lineWidth = 4.5;
-    bbCtx.beginPath(); bbCtx.moveTo(x1 + 4, y1 + 5); bbCtx.quadraticCurveTo(midX + 4, midY + 5, x2 + 4, y2 + 5); bbCtx.stroke();
+  function drawCapacitor(x1,y1,x2,y2) {
+    bbCtx.save();
+    const cx = (x1+x2)/2, cy = y1-14;
+    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.4;
+    bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(x1,cy); bbCtx.lineTo(x2,cy); bbCtx.lineTo(x2,y2); bbCtx.stroke();
+    bbCtx.fillStyle = '#1d4ed8'; bbCtx.beginPath(); bbCtx.roundRect(cx-14, cy-11, 28, 22, 4); bbCtx.fill();
+    bbCtx.fillStyle = '#e2e8f0'; bbCtx.fillRect(cx+6, cy-11, 5, 22);
+    bbCtx.fillStyle = '#fff'; bbCtx.font='bold 8px monospace'; bbCtx.fillText('µF', cx-4, cy+3);
+    bbCtx.restore();
+  }
 
-    // Insulated PVC Wire
-    bbCtx.strokeStyle = color; bbCtx.lineWidth = 3.5; bbCtx.lineCap = 'round';
-    bbCtx.beginPath(); bbCtx.moveTo(x1, y1); bbCtx.quadraticCurveTo(midX, midY, x2, y2); bbCtx.stroke();
+  function drawTransistor(x1,y1,x2,y2) {
+    bbCtx.save();
+    const cx = (x1+x2)/2, cy = y1-16;
+    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.2;
+    bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.lineTo(cx-6,cy); bbCtx.moveTo(cx,y1); bbCtx.lineTo(cx,cy); bbCtx.moveTo(x2,y2); bbCtx.lineTo(cx+6,cy); bbCtx.stroke();
+    bbCtx.fillStyle = '#0f172a'; bbCtx.beginPath(); bbCtx.arc(cx, cy, 12, Math.PI, 0); bbCtx.fill();
+    bbCtx.fillRect(cx-12, cy, 24, 6);
+    bbCtx.fillStyle = '#cbd5e1'; bbCtx.font='7px monospace'; bbCtx.fillText('2N2222', cx, cy-2);
+    bbCtx.restore();
+  }
 
-    // Specular highlight along PVC insulation
-    bbCtx.strokeStyle = 'rgba(255,255,255,0.28)'; bbCtx.lineWidth = 1;
-    bbCtx.beginPath(); bbCtx.moveTo(x1, y1 - 0.8); bbCtx.quadraticCurveTo(midX, midY - 0.8, x2, y2 - 0.8); bbCtx.stroke();
-
-    // Black/colored plastic pin boot entering breadboard hole
-    bbCtx.fillStyle = '#1e293b';
-    bbCtx.beginPath(); bbCtx.arc(x2, y2, 4.8, 0, Math.PI * 2); bbCtx.fill();
-    bbCtx.fillStyle = color;
-    bbCtx.beginPath(); bbCtx.arc(x2, y2, 2.5, 0, Math.PI * 2); bbCtx.fill();
-
-    // Animated current flow pulses
-    if (isCircuitComplete() && state.powerOn && resObj.I_mA > 0.05) {
-      const t = (Date.now() % 1300) / 1300;
-      const px = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
-      const py = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * midY + t * t * y2;
-      bbCtx.fillStyle = '#fff'; bbCtx.shadowColor = '#fff'; bbCtx.shadowBlur = 6;
-      bbCtx.beginPath(); bbCtx.arc(px, py, 2.6, 0, Math.PI * 2); bbCtx.fill();
+  function drawWire(x1,y1,x2,y2,col,iMa) {
+    bbCtx.save();
+    const mx = (x1+x2)/2, my = (y1+y2)/2 + 18;
+    bbCtx.strokeStyle = 'rgba(0,0,0,0.25)'; bbCtx.lineWidth = 4;
+    bbCtx.beginPath(); bbCtx.moveTo(x1+3,y1+4); bbCtx.quadraticCurveTo(mx+3,my+4,x2+3,y2+4); bbCtx.stroke();
+    bbCtx.strokeStyle = col; bbCtx.lineWidth = 3.2; bbCtx.lineCap = 'round';
+    bbCtx.beginPath(); bbCtx.moveTo(x1,y1); bbCtx.quadraticCurveTo(mx,my,x2,y2); bbCtx.stroke();
+    bbCtx.fillStyle = '#1e293b'; bbCtx.beginPath(); bbCtx.arc(x2,y2,4.2,0,Math.PI*2); bbCtx.fill();
+    if (isCircuitComplete() && state.powerOn && iMa > 0.05) {
+      const t = (Date.now()%1300)/1300;
+      const px = (1-t)*(1-t)*x1 + 2*(1-t)*t*mx + t*t*x2;
+      const py = (1-t)*(1-t)*y1 + 2*(1-t)*t*my + t*t*y2;
+      bbCtx.fillStyle = '#fff'; bbCtx.beginPath(); bbCtx.arc(px,py,2.5,0,Math.PI*2); bbCtx.fill();
     }
     bbCtx.restore();
   }
 }
 
 /* ============================================================
-   CRT OSCILLOSCOPE CURVE TRACER
+   DUAL-MODE SCOPE & CURVE TRACER RENDERER
 ============================================================ */
 const scopeCanvas = document.getElementById('scopeCanvas');
 const scopeCtx = scopeCanvas.getContext('2d');
 
-function drawScope(res) {
+function drawScope(phys) {
   const w = scopeCanvas.width, h = scopeCanvas.height;
   scopeCtx.clearRect(0, 0, w, h);
   scopeCtx.fillStyle = '#02060b'; scopeCtx.fillRect(0, 0, w, h);
 
   scopeCtx.strokeStyle = '#0d2230'; scopeCtx.lineWidth = 1;
-  for (let i = 0; i <= 10; i++) { scopeCtx.beginPath(); scopeCtx.moveTo(i*(w/10), 0); scopeCtx.lineTo(i*(w/10), h); scopeCtx.stroke(); }
-  for (let j = 0; j <= 8; j++) { scopeCtx.beginPath(); scopeCtx.moveTo(0, j*(h/8)); scopeCtx.lineTo(w, j*(h/8)); scopeCtx.stroke(); }
+  for (let i=0;i<=10;i++) { scopeCtx.beginPath(); scopeCtx.moveTo(i*(w/10),0); scopeCtx.lineTo(i*(w/10),h); scopeCtx.stroke(); }
+  for (let j=0;j<=8;j++) { scopeCtx.beginPath(); scopeCtx.moveTo(0,j*(h/8)); scopeCtx.lineTo(w,j*(h/8)); scopeCtx.stroke(); }
 
-  let ox, oy, sv, si;
-  if (state.mode === 'fwd') { ox = 50; oy = h - 38; sv = (w - 80)/1.2; si = (h - 65)/15.0; }
-  else { ox = w - 50; oy = 38; sv = (w - 90)/10.0; si = (h - 65)/15.0; }
-
-  scopeCtx.strokeStyle = '#22d3ee'; scopeCtx.lineWidth = 1.5;
-  scopeCtx.beginPath(); scopeCtx.moveTo(ox, 0); scopeCtx.lineTo(ox, h); scopeCtx.moveTo(0, oy); scopeCtx.lineTo(w, oy); scopeCtx.stroke();
-
-  scopeCtx.fillStyle = '#67e8f9'; scopeCtx.font = '10px monospace';
-  if (state.mode === 'fwd') {
-    scopeCtx.fillText('0 V', ox+3, oy+13); scopeCtx.fillText('0.7 V', ox+0.7*sv-10, oy+13);
-    scopeCtx.fillText('VD (V) ➔', w-65, oy-6); scopeCtx.fillText('▲ ID (mA)', ox+6, 18);
-  } else {
-    scopeCtx.fillText('0 V', ox-20, oy-8); scopeCtx.fillText('-5 V', ox-5*sv-12, oy-8);
-    scopeCtx.fillText('⮜ -Vz (V)', 16, oy-8); scopeCtx.fillText('▼ -Iz (mA)', ox-68, h-12);
-  }
-
+  const cfg = LABS[state.labId];
   if (!isCircuitComplete()) {
     scopeCtx.fillStyle = 'rgba(255,183,3,0.75)'; scopeCtx.font = '13px sans-serif'; scopeCtx.textAlign = 'center';
-    scopeCtx.fillText('Wire 8/8 Parts on Breadboard to Activate Scope', w/2, h/2);
+    scopeCtx.fillText('Complete Breadboard Wiring to Activate Display', w/2, h/2);
     scopeCtx.textAlign = 'left'; return;
   }
 
-  scopeCtx.save();
-  scopeCtx.strokeStyle = state.mode === 'fwd' ? '#05d59e' : '#ffb703';
-  scopeCtx.lineWidth = 2.5; scopeCtx.shadowColor = scopeCtx.strokeStyle; scopeCtx.shadowBlur = 8;
-  scopeCtx.beginPath();
-  const maxS = state.mode === 'fwd' ? 1.2 : 25.0;
-  let first = true;
-  for (let sV = 0; sV <= maxS; sV += 0.05) {
-    const pt = solveCircuit(sV, state.mode);
-    const px = state.mode === 'fwd' ? ox + pt.V_D*sv : ox - pt.V_D*sv;
-    const py = state.mode === 'fwd' ? oy - pt.I_mA*si : oy + pt.I_mA*si;
-    if (first) { scopeCtx.moveTo(px, py); first = false; } else scopeCtx.lineTo(px, py);
-  }
-  scopeCtx.stroke(); scopeCtx.restore();
+  if (cfg.scopeType === 'wave') {
+    // GDS-1102B Dual-Channel Waveform Scope
+    const cy = h / 2;
+    scopeCtx.strokeStyle = '#1e3a52'; scopeCtx.lineWidth = 1.5;
+    scopeCtx.beginPath(); scopeCtx.moveTo(0, cy); scopeCtx.lineTo(w, cy); scopeCtx.stroke();
 
-  if (state.powerOn) {
-    const qx = state.mode === 'fwd' ? ox + res.V_D*sv : ox - res.V_D*sv;
-    const qy = state.mode === 'fwd' ? oy - res.I_mA*si : oy + res.I_mA*si;
+    if (!state.powerOn) return;
+    const Vp = state.sourceVal;
+    const scaleY = (h * 0.36) / Math.max(10, Vp * 1.4);
+
+    // CH1: Yellow Input Waveform
     scopeCtx.save();
-    scopeCtx.fillStyle = '#fff'; scopeCtx.shadowColor = '#00f2fe'; scopeCtx.shadowBlur = 12;
-    scopeCtx.beginPath(); scopeCtx.arc(qx, qy, 5, 0, Math.PI*2); scopeCtx.fill();
-    scopeCtx.strokeStyle = 'rgba(0,242,254,0.4)'; scopeCtx.setLineDash([3,3]);
-    scopeCtx.beginPath(); scopeCtx.moveTo(ox, qy); scopeCtx.lineTo(qx, qy); scopeCtx.lineTo(qx, oy); scopeCtx.stroke();
-    const txt = `(${res.V_D.toFixed(2)}V, ${res.I_mA.toFixed(2)}mA)`;
-    scopeCtx.fillStyle = '#08121f'; scopeCtx.strokeStyle = '#00f2fe'; scopeCtx.setLineDash([]);
-    scopeCtx.fillRect(qx+8, qy-22, 108, 18); scopeCtx.strokeRect(qx+8, qy-22, 108, 18);
-    scopeCtx.fillStyle = '#00f2fe'; scopeCtx.fillText(txt, qx+12, qy-9);
+    scopeCtx.strokeStyle = '#facc15'; scopeCtx.lineWidth = 2;
+    scopeCtx.beginPath();
+    for (let x = 0; x <= w; x += 2) {
+      const phase = (x / w) * Math.PI * 4;
+      const vin = state.labId === '06' ? (Math.sin(phase) >= 0 ? Vp : -Vp) : (Vp * Math.sin(phase));
+      const y = cy - vin * scaleY;
+      if (x === 0) scopeCtx.moveTo(x, y); else scopeCtx.lineTo(x, y);
+    }
+    scopeCtx.stroke();
+
+    // CH2: Cyan Output Waveform
+    scopeCtx.strokeStyle = '#00f2fe'; scopeCtx.lineWidth = 2.6;
+    scopeCtx.shadowColor = 'rgba(0,242,254,0.6)'; scopeCtx.shadowBlur = 6;
+    scopeCtx.beginPath();
+    const cap = parseFloat(state.filterCap || '0');
+    for (let x = 0; x <= w; x += 2) {
+      const phase = (x / w) * Math.PI * 4;
+      let vout = 0;
+      if (state.labId === '04') {
+        const drop = state.mode === 'half' ? 0.7 : 1.4;
+        const raw = state.mode === 'half' ? Math.max(0, Vp*Math.sin(phase)-drop) : Math.max(0, Math.abs(Vp*Math.sin(phase))-drop);
+        if (cap > 0) {
+          const Vpk = Math.max(0, Vp - drop);
+          const rip = Math.min(Vpk*0.45, Vpk / ((state.mode==='half'?50:100)*10000*cap*1e-6));
+          vout = Math.max(raw, Vpk - rip * (0.5 + 0.5*Math.sin(phase - 0.5)));
+        } else vout = raw;
+      } else if (state.labId === '05') {
+        const vin = Vp * Math.sin(phase);
+        if (state.mode === 'series') vout = vin > 0.7 ? (vin - 0.7) : 0;
+        else if (state.mode === 'shunt') vout = Math.min(0.7, vin);
+        else vout = Math.min(state.secVal + 0.7, vin);
+      } else if (state.labId === '06') {
+        const sq = Math.sin(phase) >= 0 ? Vp : -Vp;
+        const Vc = Math.max(0, Vp - 0.7);
+        vout = state.mode === 'negClamp' ? (sq - Vc) : (sq + Vc);
+      }
+      const y = cy - vout * scaleY;
+      if (x === 0) scopeCtx.moveTo(x, y); else scopeCtx.lineTo(x, y);
+    }
+    scopeCtx.stroke(); scopeCtx.restore();
+
+    scopeCtx.fillStyle = '#facc15'; scopeCtx.font = '10px monospace'; scopeCtx.fillText('CH1: Input', 12, 18);
+    scopeCtx.fillStyle = '#00f2fe'; scopeCtx.fillText('CH2: Output', 95, 18);
+  } else {
+    // CRT V-I Curve Tracer (Labs 02, 03, 07)
+    let ox = 50, oy = h - 38, sv = (w-80)/12, si = (h-65)/15;
+    if (state.labId === '02' && state.mode === 'rev') { ox = w - 50; oy = 38; sv = (w-90)/10; }
+    else if (state.labId === '02' && state.mode === 'fwd') { sv = (w-80)/1.2; }
+
+    scopeCtx.strokeStyle = '#22d3ee'; scopeCtx.lineWidth = 1.5;
+    scopeCtx.beginPath(); scopeCtx.moveTo(ox,0); scopeCtx.lineTo(ox,h); scopeCtx.moveTo(0,oy); scopeCtx.lineTo(w,oy); scopeCtx.stroke();
+
+    scopeCtx.save();
+    scopeCtx.strokeStyle = '#05d59e'; scopeCtx.lineWidth = 2.5;
+    scopeCtx.beginPath();
+    if (state.labId === '02') {
+      const Vz = parseFloat(state.zenerModel||'6.2');
+      for (let i=0; i<=15; i+=0.2) {
+        const px = state.mode==='fwd' ? ox + (0.65 + 0.015*i)*sv : ox - Math.min(Vz+0.2, i<0.2?4:Vz+i*0.01)*sv;
+        const py = state.mode==='fwd' ? oy - i*si : oy + i*si;
+        if (i===0) scopeCtx.moveTo(ox, oy); else scopeCtx.lineTo(px, py);
+      }
+    } else if (state.labId === '03') {
+      for (let v=0; v<=12; v+=0.5) {
+        const i = (v / (state.mode==='bias'?2000:100))*1000;
+        const px = ox + v*sv, py = oy - Math.min(14, i)*si;
+        if (v===0) scopeCtx.moveTo(px, py); else scopeCtx.lineTo(px, py);
+      }
+    } else if (state.labId === '07') {
+      // Family of BJT curves
+      [10,20,30,40,50].forEach(ib => {
+        scopeCtx.beginPath();
+        for (let vce=0; vce<=12; vce+=0.2) {
+          const ic = vce < 0.2 ? (100*(ib/1000)*(vce/0.2)) : (100*(ib/1000)*(1+vce/100));
+          const px = ox + vce*sv, py = oy - ic*si*2;
+          if (vce===0) scopeCtx.moveTo(px, py); else scopeCtx.lineTo(px, py);
+        }
+        scopeCtx.strokeStyle = ib===state.secVal ? '#ffb703' : 'rgba(5,213,158,0.35)';
+        scopeCtx.stroke();
+      });
+    }
+    if (state.labId !== '07') scopeCtx.stroke();
     scopeCtx.restore();
   }
 }
 
 /* ============================================================
-   INSTRUMENTS & LOGGER SYNC
+   CONTROLS & SYNC
 ============================================================ */
-function togglePower() {
-  if (!isCircuitComplete()) return;
-  state.powerOn = !state.powerOn;
-  playSound('switch');
-  if (!state.powerOn && state.sweepActive) toggleAutoSweep();
+function prevStep() { if (state.placedHolesInStep.length) state.placedHolesInStep=[]; else if(state.currentStep>0) state.currentStep--; playSound('switch'); updateAll(); }
+function resetBoard() { state.powerOn=false; state.currentStep=0; state.placedHolesInStep=[]; playSound('switch'); updateAll(); }
+function placeCurrentStep() {
+  const steps = LABS[state.labId].getSteps(state.mode);
+  if (state.currentStep < steps.length) { state.placedHolesInStep=[]; state.currentStep++; playSound('snap'); }
+  if (isCircuitComplete()) showToast('✓ Circuit Complete! Source Unlocked.', 'complete');
   updateAll();
 }
-
-function setVoltage(v) {
-  if (!isCircuitComplete()) return;
-  state.supplyVoltage = parseFloat(v);
-  document.getElementById('supplySlider').value = v;
-  if (!state.powerOn) state.powerOn = true;
-  updateAll();
-}
-
-function stepVoltage(d) { setVoltage(Math.min(25, Math.max(0, state.supplyVoltage + d))); }
-function onSliderInput(val) { state.supplyVoltage = parseFloat(val); updateAll(); }
+function autoWireAll() { state.placedHolesInStep=[]; state.currentStep=LABS[state.labId].getSteps(state.mode).length; playSound('snap'); showToast('✓ Auto-wired! Power Unlocked.', 'complete'); updateAll(); }
+function togglePower() { if(!isCircuitComplete())return; state.powerOn=!state.powerOn; playSound('switch'); if(!state.powerOn&&state.sweepActive)toggleAutoSweep(); updateAll(); }
+function onSliderInput(v) { state.sourceVal=parseFloat(v); updateAll(); }
+function onSecSlider(v) { state.secVal=parseFloat(v); document.getElementById('secVal').textContent=v+(LABS[state.labId].secSlider.unit||'V'); updateAll(); }
 
 function updateAll() {
-  const steps = getStepsForMode(state.mode), doneCount = state.currentStep, complete = isCircuitComplete();
-  document.getElementById('wiringBadge').textContent = `${doneCount} / 8 Parts Placed`;
-  document.getElementById('wiringBadge').className = 'tag ' + (complete ? 'green' : 'amber');
-  document.getElementById('progressLabel').textContent = `${doneCount} of 8 parts placed`;
-  document.getElementById('progressPct').textContent = Math.round((doneCount/8)*100) + '%';
-  document.getElementById('progressFill').style.width = ((doneCount/8)*100) + '%';
+  const cfg = LABS[state.labId], steps = cfg.getSteps(state.mode), done = state.currentStep, tot = steps.length, comp = isCircuitComplete();
+  document.getElementById('wiringBadge').textContent = `${done} / ${tot} Placed`;
+  document.getElementById('wiringBadge').className = 'tag ' + (comp?'green':'amber');
+  document.getElementById('progressLabel').textContent = `${done} of ${tot} parts placed`;
+  document.getElementById('progressPct').textContent = Math.round((done/tot)*100)+'%';
+  document.getElementById('progressFill').style.width = ((done/tot)*100)+'%';
+  document.getElementById('flowModeTag').textContent = cfg.modes.find(m=>m.id===state.mode).label;
 
-  document.getElementById('prevStepBtn').disabled = (doneCount === 0 && state.placedHolesInStep.length === 0);
-  document.getElementById('placeStepBtn').disabled = complete;
-  document.getElementById('autoWireBtn').disabled = complete;
+  document.getElementById('prevStepBtn').disabled = (done===0 && !state.placedHolesInStep.length);
+  document.getElementById('placeStepBtn').disabled = comp;
+  document.getElementById('autoWireBtn').disabled = comp;
 
-  const badge = document.getElementById('stepBadge'), title = document.getElementById('stepTitle');
-  const desc = document.getElementById('stepDesc'), pills = document.getElementById('holePills');
-
-  if (complete) {
-    badge.textContent = '✓ COMPLETE (8/8)'; badge.className = 'step-badge done';
-    title.textContent = 'Circuit Assembly Verified!';
-    desc.textContent = 'Turn POWER ON below to sweep DC voltage and trace the real-time V–I curve.';
-    pills.innerHTML = '';
+  const badge = document.getElementById('stepBadge'), title = document.getElementById('stepTitle'), desc = document.getElementById('stepDesc'), pills = document.getElementById('holePills');
+  if (comp) {
+    badge.textContent=`✓ COMPLETE (${tot}/${tot})`; badge.className='step-badge done';
+    title.textContent='Circuit Ready!'; desc.textContent='Turn POWER ON below to run live measurements and view waveforms/curves.'; pills.innerHTML='';
   } else {
-    const s = steps[doneCount];
-    badge.textContent = s.badge; badge.className = 'step-badge';
-    title.textContent = s.title; desc.textContent = s.desc;
-    pills.innerHTML = s.holes.map(h => {
-      const p = state.placedHolesInStep.includes(h);
-      return `<span class="hole-pill ${p?'placed':''}">${p?'✓ ':''}${h}</span>`;
-    }).join('');
+    const s = steps[done];
+    badge.textContent=`STEP 0${done+1}`; badge.className='step-badge';
+    title.textContent=s.title; desc.textContent=s.desc;
+    pills.innerHTML=s.holes.map(h=>`<span class="hole-pill ${state.placedHolesInStep.includes(h)?'placed':''}">${h}</span>`).join('');
   }
 
   document.getElementById('stepList').innerHTML = steps.map((s, idx) => {
-    const cls = idx < doneCount ? 'step-item done' : (idx === doneCount ? 'step-item current' : 'step-item');
-    return `<div class="${cls}"><span>${idx<doneCount?'✓':(idx===doneCount?'▶':'○')} 0${idx+1}. ${s.title}</span><span style="font-family:var(--font-mono);">${s.holes.join('↔')}</span></div>`;
+    const cls = idx<done?'step-item done':(idx===done?'step-item current':'step-item');
+    return `<div class="${cls}"><span>${idx<done?'✓':(idx===done?'▶':'○')} 0${idx+1}. ${s.title}</span><span style="font-family:var(--font-mono);">${s.holes.join('↔')}</span></div>`;
   }).join('');
 
-  const lockTag = document.getElementById('powerLockTag'), pwrBtn = document.getElementById('pwrBtn'), psLed = document.getElementById('psLed');
-  lockTag.textContent = complete ? '🔓 Unlocked' : '🔒 Complete Wiring to Unlock';
-  lockTag.className = 'tag ' + (complete ? 'green' : 'amber');
-  pwrBtn.disabled = !complete;
-  document.getElementById('supplySlider').disabled = !complete;
-  document.getElementById('stepMinusBtn').disabled = !complete;
-  document.getElementById('stepPlusBtn').disabled = !complete;
-  document.getElementById('autoSweepBtn').disabled = !complete;
-  document.getElementById('logBtn').disabled = !complete || !state.powerOn;
-  document.querySelectorAll('.preset-chip').forEach(c => c.disabled = !complete);
+  document.getElementById('powerLockTag').textContent = comp?'🔓 Unlocked':'🔒 Wire Circuit First';
+  document.getElementById('powerLockTag').className = 'tag '+(comp?'green':'amber');
+  const pBtn = document.getElementById('pwrBtn');
+  pBtn.disabled = !comp; pBtn.textContent = !comp?'LOCKED':(state.powerOn?'POWER ON':'POWER OFF');
+  pBtn.className = 'power-btn'+(comp&&state.powerOn?' on':'');
+  document.getElementById('psLed').className = 'led-indicator'+(comp&&state.powerOn?' active':'');
+  document.getElementById('sourceSlider').disabled = !comp;
+  document.getElementById('secSlider').disabled = !comp;
+  document.getElementById('autoSweepBtn').disabled = !comp;
+  document.getElementById('logBtn').disabled = !comp || !state.powerOn;
 
-  if (!complete) { pwrBtn.textContent = 'LOCKED'; pwrBtn.className = 'power-btn'; psLed.className = 'led-indicator'; }
-  else if (state.powerOn) { pwrBtn.textContent = 'POWER ON'; pwrBtn.className = 'power-btn on'; psLed.className = 'led-indicator active'; }
-  else { pwrBtn.textContent = 'POWER OFF'; pwrBtn.className = 'power-btn'; psLed.className = 'led-indicator'; }
+  const phys = computeLabPhysics();
+  document.getElementById('dispSource').textContent = (comp&&state.powerOn)?state.sourceVal.toFixed(2):'0.00';
+  document.getElementById('dispDmm1').textContent = phys.dmm1;
+  document.getElementById('dmm1Unit').textContent = phys.dmm1U;
+  document.getElementById('dispDmm2').textContent = phys.dmm2;
+  document.getElementById('dmm2Unit').textContent = phys.dmm2U;
+  document.getElementById('dmm2Sub').textContent = phys.dmm2Sub;
 
-  const res = solveCircuit(state.supplyVoltage, state.mode);
-  document.getElementById('dispSupply').textContent = (complete && state.powerOn) ? state.supplyVoltage.toFixed(2) : '0.00';
-  document.getElementById('dispCurrent').textContent = res.I_mA.toFixed(2);
-  document.getElementById('dispVoltage').textContent = res.V_D.toFixed(2);
-  document.getElementById('dispPowerMw').textContent = res.P_mW.toFixed(1) + ' mW';
-  document.getElementById('diodeStateText').textContent = res.stateDesc;
+  document.getElementById('m1Val').textContent = phys.m1;
+  document.getElementById('m2Val').textContent = phys.m2;
+  document.getElementById('m3Val').textContent = phys.m3;
 
-  const pct = Math.min(100, (res.P_mW/500)*100);
-  const fill = document.getElementById('pwrBarFill');
-  fill.style.width = pct + '%';
-  fill.style.background = pct > 80 ? 'var(--accent-red)' : (pct > 50 ? 'var(--accent-amber)' : 'var(--accent-mint)');
-
-  document.getElementById('resVz').textContent = state.zenerVzNominal.toFixed(2) + ' V';
-  document.getElementById('resRz').textContent = state.zenerRz.toFixed(1) + ' Ω';
-  document.getElementById('resStaticRz').textContent = res.I_mA > 0.1 ? ((res.V_D/(res.I_mA/1000)).toFixed(0)+' Ω') : '—';
-
-  drawBreadboard(res);
-  drawScope(res);
+  drawBreadboard(phys);
+  drawScope(phys);
 }
 
 function logCurrentPoint() {
-  if (!isCircuitComplete() || !state.powerOn) return;
-  const res = solveCircuit(state.supplyVoltage, state.mode);
+  const phys = computeLabPhysics();
   state.loggedPoints.push({
-    id: state.loggedPoints.length+1, mode: state.mode.toUpperCase(),
-    Vs: state.supplyVoltage.toFixed(2),
-    Vd: (state.mode==='rev'?'-':'') + res.V_D.toFixed(2),
-    Id: (state.mode==='rev'?'-':'') + res.I_mA.toFixed(2),
-    Pw: res.P_mW.toFixed(1), state: res.stateDesc
+    id: state.loggedPoints.length+1, lab: `L${state.labId}-${state.mode}`,
+    src: state.sourceVal.toFixed(2), d1: phys.dmm1+phys.dmm1U, d2: phys.dmm2+phys.dmm2U, m: phys.m3
   });
   playSound('snap');
-  renderTable();
-}
-
-function renderTable() {
   document.getElementById('logCountLabel').textContent = `(${state.loggedPoints.length})`;
-  document.getElementById('obsTableBody').innerHTML = state.loggedPoints.map(p => `
-    <tr><td>${p.id}</td><td><span class="tag ${p.mode==='FWD'?'green':'blue'}">${p.mode}</span></td>
-    <td>${p.Vs}</td><td>${p.Vd}</td><td>${p.Id}</td><td>${p.Pw}</td><td>${p.state}</td></tr>
-  `).join('');
+  document.getElementById('obsTableBody').innerHTML = state.loggedPoints.map(p =>
+    `<tr><td>${p.id}</td><td>${p.lab}</td><td>${p.src}</td><td>${p.d2}</td><td>${p.d1}</td><td>${p.m}</td></tr>`
+  ).join('');
 }
-function clearTable() { state.loggedPoints = []; renderTable(); }
+function clearTable() { state.loggedPoints=[]; document.getElementById('obsTableBody').innerHTML=''; document.getElementById('logCountLabel').textContent='(0)'; }
 function exportCSV() {
-  if (!state.loggedPoints.length) return alert('No data logged yet!');
-  let csv = 'Sample,Mode,Supply_Vs(V),Diode_VD(V),Current_ID(mA),Power_PD(mW),State\n';
-  state.loggedPoints.forEach(p => csv += `${p.id},${p.mode},${p.Vs},${p.Vd},${p.Id},${p.Pw},${p.state}\n`);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
-  a.download = 'EEE1302_Lab02_Data.csv'; a.click();
+  if(!state.loggedPoints.length) return alert('Log points first!');
+  let csv='Sample,Lab_Mode,Source,V_Reading,I_Reading,Metric\n';
+  state.loggedPoints.forEach(p=>csv+=`${p.id},${p.lab},${p.src},${p.d2},${p.d1},${p.m}\n`);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='EEE1302_Lab_Data.csv'; a.click();
 }
 
 let sweepTimer = null;
 function toggleAutoSweep() {
-  if (!isCircuitComplete()) return;
+  if(!isCircuitComplete())return;
   state.sweepActive = !state.sweepActive;
   const btn = document.getElementById('autoSweepBtn');
-  if (state.sweepActive) {
-    if (!state.powerOn) state.powerOn = true;
-    btn.textContent = '⏸ Pause'; btn.className = 'btn btn-sweep running'; runSweepStep();
-  } else {
-    btn.textContent = '▶ Auto Sweep'; btn.className = 'btn btn-sweep';
-    if (sweepTimer) cancelAnimationFrame(sweepTimer);
-  }
+  if (state.sweepActive) { if(!state.powerOn) state.powerOn=true; btn.textContent='⏸ Pause'; btn.className='btn btn-sweep running'; runSweep(); }
+  else { btn.textContent='▶ Auto Sweep'; btn.className='btn btn-sweep'; if(sweepTimer)cancelAnimationFrame(sweepTimer); }
 }
-
-function runSweepStep() {
-  if (!state.sweepActive) return;
-  const maxV = state.mode === 'fwd' ? 6.0 : 18.0;
-  state.supplyVoltage += 0.08 * state.sweepDir;
-  if (state.supplyVoltage >= maxV) { state.supplyVoltage = maxV; state.sweepDir = -1; }
-  else if (state.supplyVoltage <= 0) { state.supplyVoltage = 0; state.sweepDir = 1; }
-  document.getElementById('supplySlider').value = state.supplyVoltage;
+function runSweep() {
+  if(!state.sweepActive) return;
+  const cfg = LABS[state.labId];
+  state.sourceVal += (cfg.max-cfg.min)/120 * state.sweepDir;
+  if(state.sourceVal >= cfg.max) { state.sourceVal=cfg.max; state.sweepDir=-1; }
+  else if(state.sourceVal <= cfg.min) { state.sourceVal=cfg.min; state.sweepDir=1; }
+  document.getElementById('sourceSlider').value = state.sourceVal;
   updateAll();
-  sweepTimer = requestAnimationFrame(runSweepStep);
+  sweepTimer = requestAnimationFrame(runSweep);
 }
 
 window.onload = () => {
-  updateAll();
-  setInterval(() => {
-    const res = solveCircuit(state.supplyVoltage, state.mode);
-    drawBreadboard(res);
-  }, 45);
+  selectLab('02');
+  setInterval(() => { drawBreadboard(computeLabPhysics()); }, 50);
 };
 </script>
 </body>
