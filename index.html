@@ -3,27 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EEE 1302 · Interactive Zener Diode Practice Bench (Lab 02)</title>
+<title>EEE 1302 · Hyper-Realistic Zener Diode Lab Bench</title>
 <style>
   :root {
-    --bg-dark: #070c14;
-    --panel-bg: #101824;
-    --panel-border: #1e2d42;
+    --bg-dark: #090d14;
+    --panel-bg: #121a26;
+    --panel-border: #223044;
     --accent-cyan: #00f2fe;
     --accent-mint: #05d59e;
     --accent-amber: #ffb703;
     --accent-red: #ff3860;
     --accent-blue: #4cc9f0;
-    --text-primary: #e6f1ff;
+    --text-primary: #eef4ff;
     --text-secondary: #94a3b8;
-    --text-muted: #5b6b84;
+    --text-muted: #64748b;
     --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
     --font-ui: "Inter", system-ui, -apple-system, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: radial-gradient(circle at 15% 15%, #122136 0%, #060a11 100%);
+    background: radial-gradient(circle at 20% 10%, #152235 0%, #070b12 100%);
     color: var(--text-primary);
     font-family: var(--font-ui);
     min-height: 100vh;
@@ -34,14 +34,14 @@
   }
 
   header {
-    background: var(--panel-bg);
+    background: linear-gradient(180deg, #162030 0%, #101723 100%);
     border: 1px solid var(--panel-border);
     border-radius: 12px;
     padding: 12px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
     flex-wrap: wrap;
     gap: 12px;
   }
@@ -50,78 +50,36 @@
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #fff, var(--accent-cyan));
+    background: linear-gradient(90deg, #fff, #7dd3fc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .header-titles p {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--text-secondary);
     font-family: var(--font-mono);
   }
 
-  .header-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
+  .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
   .mode-switch {
-    display: flex;
-    background: #080d14;
-    padding: 3px;
-    border-radius: 8px;
-    border: 1px solid var(--panel-border);
+    display: flex; background: #070b12; padding: 3px; border-radius: 8px; border: 1px solid var(--panel-border);
   }
   .mode-btn {
-    padding: 6px 14px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
+    padding: 6px 14px; font-size: 0.8rem; font-weight: 600; border: none; border-radius: 6px;
+    background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease;
   }
-  .mode-btn.active {
-    background: var(--accent-cyan);
-    color: #03101c;
-    box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
-  }
-  .mode-btn.active.rev {
-    background: var(--accent-amber);
-    color: #1a0e00;
-    box-shadow: 0 0 12px rgba(255, 183, 3, 0.4);
-  }
+  .mode-btn.active { background: var(--accent-cyan); color: #03101c; box-shadow: 0 0 12px rgba(0,242,254,0.35); }
+  .mode-btn.active.rev { background: var(--accent-amber); color: #1a0e00; box-shadow: 0 0 12px rgba(255,183,3,0.35); }
 
   select {
-    background: #080d14;
-    color: var(--accent-cyan);
-    border: 1px solid var(--panel-border);
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    outline: none;
-    cursor: pointer;
+    background: #070b12; color: var(--accent-cyan); border: 1px solid var(--panel-border);
+    padding: 6px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.78rem; outline: none; cursor: pointer;
   }
 
-  /* Main Layout */
-  .top-bench-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 14px;
-  }
-  .bottom-lab-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  @media (max-width: 1100px) {
-    .top-bench-grid, .bottom-lab-grid { grid-template-columns: 1fr; }
-  }
+  .top-bench-grid { display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 14px; }
+  .bottom-lab-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
+  @media (max-width: 1100px) { .top-bench-grid, .bottom-lab-grid { grid-template-columns: 1fr; } }
 
   .card {
     background: var(--panel-bg);
@@ -130,326 +88,176 @@
     padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    gap: 11px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
   }
 
   .card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding-bottom: 8px;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 8px; flex-wrap: wrap; gap: 8px;
   }
-  .card-title {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .tag {
-    font-size: 0.7rem;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-weight: 600;
-  }
+  .card-title { font-size: 0.92rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-weight: 600; }
   .tag.blue { background: rgba(76,201,240,0.15); color: var(--accent-blue); border: 1px solid rgba(76,201,240,0.3); }
   .tag.green { background: rgba(5,213,158,0.15); color: var(--accent-mint); border: 1px solid rgba(5,213,158,0.3); }
   .tag.amber { background: rgba(255,183,3,0.15); color: var(--accent-amber); border: 1px solid rgba(255,183,3,0.3); }
 
-  /* Canvas Wrappers */
-  .canvas-wrap {
+  /* ESD Lab Mat Canvas Wrap */
+  .esd-mat-wrap {
     position: relative;
-    background: #060a10;
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px;
+    background: radial-gradient(ellipse at center, #1f2a38 0%, #121924 100%);
+    border: 2px solid #2a394f;
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: inset 0 2px 15px rgba(0,0,0,0.7);
   }
-  canvas#breadboardCanvas {
-    cursor: crosshair;
-    max-width: 100%;
-    height: auto;
-  }
-  canvas#scopeCanvas {
-    max-width: 100%;
-    height: auto;
-  }
+  canvas#breadboardCanvas { cursor: crosshair; max-width: 100%; height: auto; display: block; }
+  canvas#scopeCanvas { max-width: 100%; height: auto; display: block; }
 
-  /* Toast hint on canvas */
   .board-toast {
-    background: #142235;
-    border: 1px solid var(--accent-amber);
-    color: #ffe8a3;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    background: #142235; border: 1px solid var(--accent-amber); color: #ffe8a3;
+    padding: 8px 12px; border-radius: 8px; font-size: 0.8rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .board-toast.complete {
-    background: #082e24;
-    border-color: var(--accent-mint);
-    color: #9fffe3;
-  }
-  .board-toast.error {
-    background: #38101c;
-    border-color: var(--accent-red);
-    color: #ffb3c4;
-  }
+  .board-toast.complete { background: #082e24; border-color: var(--accent-mint); color: #9fffe3; }
+  .board-toast.error { background: #38101c; border-color: var(--accent-red); color: #ffb3c4; }
 
-  /* Step-by-Step Guide Panel */
-  .flow-progress {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .progress-bar-bg {
-    width: 100%;
-    height: 7px;
-    background: #070c14;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent-amber), var(--accent-mint));
-    transition: width 0.3s ease;
-  }
+  /* Guided Steps */
+  .progress-bar-bg { width: 100%; height: 7px; background: #070c14; border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-amber), var(--accent-mint)); transition: width 0.3s ease; }
 
   .active-step-box {
-    background: #09111c;
-    border: 1px solid #233852;
-    border-radius: 10px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    background: #0a121d; border: 1px solid #243954; border-radius: 10px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
   }
   .step-badge {
-    display: inline-block;
-    font-size: 0.68rem;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    color: #06101a;
-    background: var(--accent-amber);
-    padding: 2px 7px;
-    border-radius: 4px;
-    width: fit-content;
+    display: inline-block; font-size: 0.68rem; font-family: var(--font-mono); font-weight: 700;
+    color: #06101a; background: var(--accent-amber); padding: 2px 7px; border-radius: 4px; width: fit-content;
   }
-  .step-badge.done {
-    background: var(--accent-mint);
-  }
-  .step-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #fff;
-  }
-  .step-desc {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-  .hole-pills {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin: 2px 0;
-  }
+  .step-badge.done { background: var(--accent-mint); }
+  .step-title { font-size: 0.98rem; font-weight: 700; color: #fff; }
+  .step-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
+  .hole-pills { display: flex; gap: 6px; flex-wrap: wrap; }
   .hole-pill {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 5px;
-    background: rgba(255, 183, 3, 0.14);
-    border: 1px solid var(--accent-amber);
-    color: var(--accent-amber);
+    font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 3px 9px;
+    border-radius: 5px; background: rgba(255,183,3,0.14); border: 1px solid var(--accent-amber); color: var(--accent-amber);
   }
-  .hole-pill.placed {
-    background: rgba(5, 213, 158, 0.14);
-    border-color: var(--accent-mint);
-    color: var(--accent-mint);
-  }
+  .hole-pill.placed { background: rgba(5,213,158,0.14); border-color: var(--accent-mint); color: var(--accent-mint); }
 
-  .step-actions {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-
-  .step-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-height: 185px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
+  .step-list { display: flex; flex-direction: column; gap: 5px; max-height: 195px; overflow-y: auto; padding-right: 4px; }
   .step-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 10px;
-    border-radius: 6px;
-    background: #080d15;
-    border: 1px solid #162233;
-    font-size: 0.76rem;
-    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: space-between; padding: 6px 10px;
+    border-radius: 6px; background: #080d15; border: 1px solid #162233; font-size: 0.75rem; color: var(--text-muted);
   }
-  .step-item.current {
-    border-color: var(--accent-amber);
-    color: #fff;
-    background: #131c2b;
-  }
-  .step-item.done {
-    border-color: rgba(5,213,158,0.35);
-    color: var(--accent-mint);
-    background: rgba(5,213,158,0.06);
-  }
+  .step-item.current { border-color: var(--accent-amber); color: #fff; background: #141e2e; }
+  .step-item.done { border-color: rgba(5,213,158,0.35); color: var(--accent-mint); background: rgba(5,213,158,0.06); }
 
-  /* Bench Instruments Grid */
-  .instruments-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: 10px;
-  }
-  @media (max-width: 768px) {
-    .instruments-grid { grid-template-columns: 1fr; }
-  }
+  /* Realistic Hardware Instruments */
+  .instruments-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 768px) { .instruments-grid { grid-template-columns: 1fr; } }
 
-  .instrument-box {
-    background: #080d15;
-    border: 1px solid var(--panel-border);
+  /* Benchtop DC Power Supply Chassis */
+  .psu-chassis {
+    background: linear-gradient(160deg, #1d2633 0%, #111722 100%);
+    border: 2px solid #2e3b4e;
     border-radius: 10px;
     padding: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: flex; flex-direction: column; gap: 8px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 12px rgba(0,0,0,0.4);
   }
-  .inst-title {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    text-transform: uppercase;
+  .psu-screen {
+    background: #050a0f; border: 2px solid #1a2636; border-radius: 6px;
+    padding: 7px 10px; font-family: var(--font-mono); text-align: right;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.9);
   }
-  .led-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #444;
-  }
-  .led-indicator.active {
-    background: var(--accent-mint);
-    box-shadow: 0 0 10px var(--accent-mint);
-  }
+  .psu-val { font-size: 1.5rem; font-weight: 700; color: #38bdf8; text-shadow: 0 0 10px rgba(56,189,248,0.6); }
 
-  .digital-display {
-    background: #03060a;
-    border: 1px solid #142030;
-    border-radius: 6px;
-    padding: 7px 10px;
+  /* Fluke-style Yellow Holster DMM */
+  .dmm-chassis {
+    background: linear-gradient(170deg, #eab308 0%, #ca8a04 100%); /* Classic yellow holster */
+    border-radius: 11px;
+    padding: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.4);
+    display: flex; flex-direction: column;
+  }
+  .dmm-inner {
+    background: #1b222c;
+    border-radius: 7px;
+    padding: 9px;
+    display: flex; flex-direction: column; gap: 7px;
+    height: 100%;
+  }
+  .dmm-lcd {
+    background: #8fa382; /* Authentic backlit LCD olive-green */
+    border: 2px solid #0e131a;
+    border-radius: 4px;
+    padding: 6px 8px;
     font-family: var(--font-mono);
     text-align: right;
+    color: #0f1c11;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.35);
   }
-  .digital-value { font-size: 1.45rem; font-weight: 700; }
-  .digital-unit { font-size: 0.72rem; color: var(--text-muted); margin-left: 3px; }
-  .disp-cyan .digital-value { color: var(--accent-cyan); text-shadow: 0 0 8px rgba(0,242,254,0.4); }
-  .disp-green .digital-value { color: var(--accent-mint); text-shadow: 0 0 8px rgba(5,213,158,0.4); }
-  .disp-amber .digital-value { color: var(--accent-amber); text-shadow: 0 0 8px rgba(255,183,3,0.4); }
+  .dmm-lcd-val { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.03em; }
+  .dmm-lcd-unit { font-size: 0.72rem; font-weight: 700; margin-left: 2px; }
+  .dmm-dial-row {
+    display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: #94a3b8;
+  }
+  .dmm-dial {
+    width: 26px; height: 26px; border-radius: 50%; background: #0f151e; border: 2px solid #475569;
+    position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  }
+  .dmm-dial::after {
+    content: ''; position: absolute; width: 3px; height: 12px; background: #eab308;
+    top: 2px; left: 50%; transform: translateX(-50%) rotate(-25deg); transform-origin: bottom center;
+  }
+
+  .inst-title {
+    font-size: 0.68rem; font-weight: 700; color: #cbd5e1;
+    display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .led-indicator { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+  .led-indicator.active { background: #10b981; box-shadow: 0 0 10px #10b981; }
 
   .btn {
-    background: #152233;
-    border: 1px solid #25364e;
-    color: var(--text-primary);
-    padding: 6px 11px;
-    border-radius: 6px;
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: all 0.2s ease;
+    background: #172436; border: 1px solid #293c57; color: var(--text-primary);
+    padding: 6px 11px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.2s ease;
   }
-  .btn:hover:not(:disabled) { background: #1e324c; border-color: var(--accent-cyan); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: #005f73; border-color: #0a9396; color: #fff; }
-  .btn-amber { background: #3d2c05; border-color: var(--accent-amber); color: var(--accent-amber); }
-  .btn-amber:hover:not(:disabled) { background: #523b08; }
-  .btn-mint { background: #073b2c; border-color: var(--accent-mint); color: var(--accent-mint); }
-  .btn-sweep { background: #2b1c4a; border-color: #6b3ba7; color: #dfb2f4; }
-  .btn-sweep.running { background: #4a1c2b; border-color: #a73b6b; color: #f4b2df; }
+  .btn:hover:not(:disabled) { background: #21344d; border-color: var(--accent-cyan); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: #026378; border-color: #0891b2; color: #fff; }
+  .btn-amber { background: #453105; border-color: var(--accent-amber); color: var(--accent-amber); }
+  .btn-mint { background: #064030; border-color: var(--accent-mint); color: var(--accent-mint); }
+  .btn-sweep { background: #2e1d52; border-color: #7c3aed; color: #e9d5ff; }
+  .btn-sweep.running { background: #4c1d3d; border-color: #db2777; color: #fbcfe8; }
 
   .power-btn {
-    background: #1b2636;
-    border: 1px solid #2a3c54;
-    color: #fff;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.76rem;
-    cursor: pointer;
+    background: #1e293b; border: 1px solid #334155; color: #fff; padding: 6px 10px;
+    border-radius: 6px; font-weight: 700; font-size: 0.75rem; cursor: pointer;
   }
-  .power-btn.on {
-    background: #084033;
-    border-color: var(--accent-mint);
-    color: #79ffe1;
-    box-shadow: 0 0 10px rgba(5, 213, 158, 0.3);
-  }
+  .power-btn.on { background: #064e3b; border-color: #10b981; color: #6ee7b7; box-shadow: 0 0 10px rgba(16,185,129,0.3); }
   .power-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
   .range-row { display: flex; align-items: center; gap: 6px; }
-  input[type="range"] { flex: 1; accent-color: var(--accent-cyan); cursor: pointer; }
+  input[type="range"] { flex: 1; accent-color: #38bdf8; cursor: pointer; }
   .stepper-btn {
-    background: #152233;
-    border: 1px solid #25364e;
-    color: var(--text-primary);
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: bold;
+    background: #1e293b; border: 1px solid #334155; color: #fff; width: 24px; height: 24px; border-radius: 4px; cursor: pointer; font-weight: bold;
   }
 
-  .power-bar-bg { width: 100%; height: 6px; background: #060a10; border-radius: 3px; overflow: hidden; }
+  .power-bar-bg { width: 100%; height: 6px; background: #090d14; border-radius: 3px; overflow: hidden; }
   .power-bar-fill { height: 100%; width: 0%; background: var(--accent-mint); transition: width 0.15s ease; }
 
-  /* Table */
-  .table-wrap {
-    max-height: 180px;
-    overflow-y: auto;
-    border: 1px solid var(--panel-border);
-    border-radius: 6px;
-    background: #060a10;
-  }
-  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.74rem; text-align: right; }
-  th, td { padding: 6px 8px; border-bottom: 1px solid #142030; }
+  .table-wrap { max-height: 170px; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: 6px; background: #060a10; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.73rem; text-align: right; }
+  th, td { padding: 5px 8px; border-bottom: 1px solid #142030; }
   th { background: #0b1420; color: var(--text-secondary); position: sticky; top: 0; }
 
   .math-calc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    background: #070c14;
-    border: 1px solid var(--panel-border);
-    border-radius: 8px;
-    padding: 10px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: #070c14; border: 1px solid var(--panel-border); border-radius: 8px; padding: 10px;
   }
   .math-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; display: block; }
   .math-val { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: var(--accent-mint); }
@@ -466,10 +274,11 @@
 
 <header>
   <div class="header-titles">
-    <h1>EEE 1302 · Lab 02 Interactive Breadboard Practice & Simulator</h1>
-    <p>Step-by-Step Hands-On Component Wiring · Real-Time Shockley & Zener Breakdown Physics</p>
+    <h1>EEE 1302 · Hyper-Realistic Zener Diode Practice Lab (Lab 02)</h1>
+    <p>White ABS MB-102 Breadboard · Fluke-Style DMMs · Real-Time Shockley & Avalanche Physics</p>
   </div>
   <div class="header-controls">
+    <button id="soundBtn" class="btn" onclick="toggleSound()">🔊 Sound: ON</button>
     <div class="mode-switch">
       <button id="fwdBtn" class="mode-btn active" onclick="setMode('fwd')">Forward Bias</button>
       <button id="revBtn" class="mode-btn" onclick="setMode('rev')">Reverse Bias (Breakdown)</button>
@@ -482,43 +291,42 @@
   </div>
 </header>
 
-<!-- TOP ROW: Interactive Breadboard (Left) + Step-by-Step Practice Guide (Right) -->
 <div class="top-bench-grid">
 
-  <!-- Left: Interactive Breadboard Canvas -->
+  <!-- Left: ESD Anti-Static Mat & Realistic White Breadboard -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>Interactive Lab Breadboard</span>
+        <span>ESD Lab Mat & MB-102 Solderless Breadboard</span>
         <span class="tag amber" id="wiringBadge">0 / 8 Parts Placed</span>
       </div>
       <div style="font-size:0.74rem; color:var(--text-secondary);">
-        Click the <strong style="color:var(--accent-amber);">glowing yellow hole(s)</strong> on the breadboard to place each component/wire
+        Hover & click the <strong style="color:var(--accent-amber);">glowing yellow holes</strong> to snap components in place
       </div>
     </div>
 
-    <div class="canvas-wrap">
-      <canvas id="breadboardCanvas" width="760" height="315"></canvas>
+    <div class="esd-mat-wrap">
+      <canvas id="breadboardCanvas" width="760" height="330"></canvas>
     </div>
 
     <div id="boardToast" class="board-toast">
-      <span id="toastMsg">Step 1: Click glowing hole C6, then C11 to insert the 1 kΩ Resistor.</span>
-      <span style="font-family:var(--font-mono); font-size:0.75rem;" id="hoverHoleLabel">Hover: —</span>
+      <span id="toastMsg">Step 1: Click glowing hole C6, then C11 to snap the 1 kΩ Resistor.</span>
+      <span style="font-family:var(--font-mono); font-size:0.75rem;" id="hoverHoleLabel">Hole: —</span>
     </div>
   </div>
 
-  <!-- Right: Step-by-Step Practice Flow -->
+  <!-- Right: Hands-On Step Flow -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>Hands-On Wiring Steps</span>
+        <span>Hands-On Wiring Guide</span>
         <span class="tag blue" id="flowModeTag">Forward Flow</span>
       </div>
-      <button class="btn" onclick="resetBoard()" title="Clear breadboard and restart">↺ Reset</button>
+      <button class="btn" onclick="resetBoard()">↺ Reset</button>
     </div>
 
-    <div class="flow-progress">
-      <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary);">
+    <div>
+      <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-secondary); margin-bottom:4px;">
         <span id="progressLabel">0 of 8 parts placed</span>
         <span id="progressPct" style="font-family:var(--font-mono); color:var(--accent-mint);">0%</span>
       </div>
@@ -529,34 +337,31 @@
 
     <div class="active-step-box">
       <span id="stepBadge" class="step-badge">STEP 01 · RESISTOR</span>
-      <div id="stepTitle" class="step-title">1 kΩ Current-Limiting Resistor</div>
-      <div id="stepDesc" class="step-desc">Insert the 1 kΩ resistor (Brown-Black-Red-Gold) between holes C6 and C11. Polarity does not matter.</div>
+      <div id="stepTitle" class="step-title">1 kΩ Resistor</div>
+      <div id="stepDesc" class="step-desc">Click holes C6 and C11 on the white breadboard.</div>
       <div id="holePills" class="hole-pills"></div>
-      <div class="step-actions">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
         <button id="prevStepBtn" class="btn" onclick="prevStep()" disabled>← Back</button>
-        <button id="placeStepBtn" class="btn btn-amber" onclick="placeCurrentStep()">✓ Place This Part</button>
-        <button id="autoWireBtn" class="btn btn-mint" onclick="autoWireAll()">⚡ Auto-Wire All</button>
+        <button id="placeStepBtn" class="btn btn-amber" onclick="placeCurrentStep()">✓ Snap Part</button>
+        <button id="autoWireBtn" class="btn btn-mint" onclick="autoWireAll()">⚡ Auto-Wire</button>
       </div>
     </div>
 
-    <div id="stepList" class="step-list">
-      <!-- Populated dynamically -->
-    </div>
+    <div id="stepList" class="step-list"></div>
   </div>
 
 </div>
 
-<!-- BOTTOM ROW: Bench Instruments + Scope Curve Tracer & Data Log -->
 <div class="bottom-lab-grid">
 
-  <!-- Left: Instruments & Controls -->
+  <!-- Left: Realistic Hardware Instruments + Table -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>Bench Instruments & DC Supply</span>
-        <span class="tag amber" id="powerLockTag">🔒 Complete Wiring to Unlock Power</span>
+        <span>Hardware Bench Instruments</span>
+        <span class="tag amber" id="powerLockTag">🔒 Complete Wiring to Unlock</span>
       </div>
-      <div style="display:flex; gap:5px; flex-wrap:wrap;">
+      <div style="display:flex; gap:4px; flex-wrap:wrap;">
         <button class="chip preset-chip" onclick="setVoltage(0)" disabled>0V</button>
         <button class="chip preset-chip" onclick="setVoltage(0.7)" disabled>0.7V</button>
         <button class="chip preset-chip" onclick="setVoltage(2.0)" disabled>2V</button>
@@ -568,16 +373,16 @@
     </div>
 
     <div class="instruments-grid">
-      <!-- DC Supply -->
-      <div class="instrument-box">
+      <!-- Brushed Metal DC Supply -->
+      <div class="psu-chassis">
         <div class="inst-title">
-          <span>DC Bench Supply</span>
+          <span>DC POWER SUPPLY</span>
           <div id="psLed" class="led-indicator"></div>
         </div>
-        <div class="digital-display disp-cyan">
-          <span class="digital-value" id="dispSupply">0.00</span><span class="digital-unit">V</span>
+        <div class="psu-screen">
+          <span class="psu-val" id="dispSupply">0.00</span><span style="font-size:0.75rem; color:#64748b; margin-left:3px;">V</span>
         </div>
-        <button id="pwrBtn" class="power-btn" onclick="togglePower()" disabled>LOCKED (WIRE FIRST)</button>
+        <button id="pwrBtn" class="power-btn" onclick="togglePower()" disabled>LOCKED</button>
         <div class="range-row">
           <button class="stepper-btn" id="stepMinusBtn" onclick="stepVoltage(-0.5)" disabled>-</button>
           <input type="range" id="supplySlider" min="0" max="25" step="0.05" value="0" oninput="onSliderInput(this.value)" disabled>
@@ -585,43 +390,46 @@
         </div>
       </div>
 
-      <!-- DMM #1 Ammeter -->
-      <div class="instrument-box">
-        <div class="inst-title">
-          <span>DMM #1 (Ammeter)</span>
-          <span class="tag blue">DC mA</span>
-        </div>
-        <div class="digital-display disp-green">
-          <span class="digital-value" id="dispCurrent">0.00</span><span class="digital-unit">mA</span>
-        </div>
-        <div style="font-size:0.7rem; color:var(--text-muted);">
-          Diode Power: <span id="dispPowerMw" style="color:#fff; font-family:var(--font-mono);">0.0 mW</span>
-        </div>
-        <div class="power-bar-bg">
-          <div id="pwrBarFill" class="power-bar-fill"></div>
+      <!-- Fluke DMM #1 (Ammeter) -->
+      <div class="dmm-chassis">
+        <div class="dmm-inner">
+          <div class="inst-title"><span>DMM #1</span><span style="color:#10b981;">mA DC</span></div>
+          <div class="dmm-lcd">
+            <span class="dmm-lcd-val" id="dispCurrent">0.00</span><span class="dmm-lcd-unit">mA</span>
+          </div>
+          <div class="dmm-dial-row">
+            <span>RANGE: 40mA</span>
+            <div class="dmm-dial"></div>
+          </div>
+          <div style="font-size:0.66rem; color:#94a3b8;">
+            Power: <span id="dispPowerMw" style="color:#fff; font-family:var(--font-mono);">0.0 mW</span>
+          </div>
+          <div class="power-bar-bg"><div id="pwrBarFill" class="power-bar-fill"></div></div>
         </div>
       </div>
 
-      <!-- DMM #2 Voltmeter -->
-      <div class="instrument-box">
-        <div class="inst-title">
-          <span>DMM #2 (Voltmeter)</span>
-          <span class="tag blue">DC V</span>
-        </div>
-        <div class="digital-display disp-amber">
-          <span class="digital-value" id="dispVoltage">0.00</span><span class="digital-unit">V</span>
-        </div>
-        <div style="font-size:0.72rem; color:var(--accent-mint); font-family:var(--font-mono);" id="diodeStateText">
-          State: Incomplete Circuit
+      <!-- Fluke DMM #2 (Voltmeter) -->
+      <div class="dmm-chassis">
+        <div class="dmm-inner">
+          <div class="inst-title"><span>DMM #2</span><span style="color:#ffb703;">V DC</span></div>
+          <div class="dmm-lcd">
+            <span class="dmm-lcd-val" id="dispVoltage">0.00</span><span class="dmm-lcd-unit">V</span>
+          </div>
+          <div class="dmm-dial-row">
+            <span>RANGE: 20V</span>
+            <div class="dmm-dial"></div>
+          </div>
+          <div style="font-size:0.68rem; color:var(--accent-mint); font-family:var(--font-mono);" id="diodeStateText">
+            Incomplete
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Observation Logger -->
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-      <span style="font-size:0.85rem; font-weight:600;">Observation Data Log <span id="logCountLabel" style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.75rem;">(0)</span></span>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+      <span style="font-size:0.84rem; font-weight:600;">Observation Log <span id="logCountLabel" style="color:var(--text-muted); font-family:var(--font-mono); font-size:0.74rem;">(0)</span></span>
       <div style="display:flex; gap:6px;">
-        <button id="logBtn" class="btn btn-primary" onclick="logCurrentPoint()" disabled>📌 Log Point</button>
+        <button id="logBtn" class="btn btn-primary" onclick="logCurrentPoint()" disabled>📌 Log</button>
         <button class="btn" onclick="exportCSV()">📥 CSV</button>
         <button class="btn" onclick="clearTable()">🗑 Clear</button>
       </div>
@@ -630,33 +438,25 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>#</th>
-            <th>Mode</th>
-            <th>Vs (V)</th>
-            <th>VD (V)</th>
-            <th>ID (mA)</th>
-            <th>Power (mW)</th>
-            <th>State</th>
-          </tr>
+          <tr><th>#</th><th>Mode</th><th>Vs (V)</th><th>VD (V)</th><th>ID (mA)</th><th>Power (mW)</th><th>State</th></tr>
         </thead>
         <tbody id="obsTableBody"></tbody>
       </table>
     </div>
   </div>
 
-  <!-- Right: CRT Oscilloscope Curve Tracer -->
+  <!-- Right: Tektronix/GW Instek CRT Curve Tracer -->
   <div class="card">
     <div class="card-header">
       <div class="card-title">
-        <span>Real-Time V–I Curve Tracer</span>
+        <span>CRT Oscilloscope V–I Curve Tracer</span>
         <span class="tag blue" id="curveModeTag">Quadrant I: Forward</span>
       </div>
       <button id="autoSweepBtn" class="btn btn-sweep" onclick="toggleAutoSweep()" disabled>▶ Auto Sweep</button>
     </div>
 
-    <div class="canvas-wrap">
-      <canvas id="scopeCanvas" width="540" height="290"></canvas>
+    <div class="esd-mat-wrap" style="background:#02060a;">
+      <canvas id="scopeCanvas" width="540" height="295"></canvas>
     </div>
 
     <div class="math-calc-grid">
@@ -679,97 +479,65 @@
 
 <script>
 /* ============================================================
-   STEP-BY-STEP WIRING DEFINITIONS
+   WEB AUDIO SYNTHESIZER FOR TACTILE SNAP & SWITCH SOUNDS
+============================================================ */
+let soundEnabled = true;
+let audioCtx = null;
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (type === 'snap') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now); osc.stop(now + 0.05);
+    } else if (type === 'error') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.linearRampToValueAtTime(110, now + 0.12);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      osc.start(now); osc.stop(now + 0.13);
+    } else if (type === 'switch') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.04);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now); osc.stop(now + 0.05);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+}
+
+/* ============================================================
+   STEP DEFINITIONS
 ============================================================ */
 function getStepsForMode(mode) {
   const isRev = (mode === 'rev');
   return [
-    {
-      id: 0,
-      badge: 'STEP 01 · RESISTOR',
-      title: '1 kΩ Current-Limiting Resistor',
-      desc: 'Click glowing holes C6 and C11 on the breadboard to place the 1 kΩ resistor (Brown-Black-Red). No polarity.',
-      holes: ['C6', 'C11'],
-      type: 'resistor'
-    },
-    {
-      id: 1,
-      badge: 'STEP 02 · ZENER DIODE',
-      title: isRev ? 'Zener Diode (Reverse Bias)' : 'Zener Diode (Forward Bias)',
-      desc: isRev
-        ? 'Reverse Bias: Click D11 for Cathode (banded end K) and D16 for Anode (A).'
-        : 'Forward Bias: Click D11 for Anode (A) and D16 for Cathode (banded end K).',
-      holes: ['D11', 'D16'],
-      type: 'zener'
-    },
-    {
-      id: 2,
-      badge: 'STEP 03 · SUPPLY +',
-      title: 'DC Power Supply (+) Red Lead',
-      desc: 'Connect the DC Supply positive red cable to hole A3 (series input node).',
-      holes: ['A3'],
-      type: 'wire',
-      from: { x: 25, y: 70 },
-      color: '#ef4444',
-      label: 'Supply +'
-    },
-    {
-      id: 3,
-      badge: 'STEP 04 · AMMETER +',
-      title: 'DMM #1 Red mA Probe',
-      desc: 'Connect DMM #1 (fused mA jack) to hole B3. A3 and B3 share the same vertical column.',
-      holes: ['B3'],
-      type: 'wire',
-      from: { x: 200, y: 12 },
-      color: '#10b981',
-      label: 'DMM1 mA'
-    },
-    {
-      id: 4,
-      badge: 'STEP 05 · AMMETER −',
-      title: 'DMM #1 Black COM Probe',
-      desc: 'Connect DMM #1 COM to hole B6 (feeds series current into the 1 kΩ resistor at C6).',
-      holes: ['B6'],
-      type: 'wire',
-      from: { x: 280, y: 12 },
-      color: '#f59e0b',
-      label: 'DMM1 COM'
-    },
-    {
-      id: 5,
-      badge: 'STEP 06 · SUPPLY −',
-      title: 'DC Power Supply (−) Return Lead',
-      desc: 'Connect the DC Supply black ground return cable to hole E16 (completes loop from D16).',
-      holes: ['E16'],
-      type: 'wire',
-      from: { x: 25, y: 245 },
-      color: '#64748b',
-      label: 'Supply −'
-    },
-    {
-      id: 6,
-      badge: 'STEP 07 · VOLTMETER +',
-      title: 'DMM #2 Red VΩ Probe',
-      desc: isRev
-        ? 'Connect DMM #2 red probe to A11 (Cathode K node) to measure Zener voltage.'
-        : 'Connect DMM #2 red probe to A11 (Anode A node) to measure forward diode voltage.',
-      holes: ['A11'],
-      type: 'wire',
-      from: { x: 440, y: 12 },
-      color: '#00f2fe',
-      label: 'DMM2 VΩ'
-    },
-    {
-      id: 7,
-      badge: 'STEP 08 · VOLTMETER −',
-      title: 'DMM #2 Black COM Probe',
-      desc: 'Connect DMM #2 COM to A16 across the other terminal of the Zener diode.',
-      holes: ['A16'],
-      type: 'wire',
-      from: { x: 540, y: 12 },
-      color: '#a855f7',
-      label: 'DMM2 COM'
-    }
+    { id: 0, badge: 'STEP 01 · RESISTOR', title: '1 kΩ Resistor', desc: 'Click glowing holes C6 and C11 to insert the 1 kΩ ceramic resistor.', holes: ['C6', 'C11'], type: 'resistor' },
+    { id: 1, badge: 'STEP 02 · ZENER DIODE', title: isRev ? 'Zener Diode (Reverse)' : 'Zener Diode (Forward)', desc: isRev ? 'Reverse: Click D11 (Cathode K band) and D16 (Anode A).' : 'Forward: Click D11 (Anode A) and D16 (Cathode K band).', holes: ['D11', 'D16'], type: 'zener' },
+    { id: 2, badge: 'STEP 03 · SUPPLY +', title: 'DC Supply (+) Red Lead', desc: 'Plug red banana lead from PS+ port into hole A3.', holes: ['A3'], type: 'wire', portX: 115, portY: 18, color: '#dc2626', portLabel: 'PS +' },
+    { id: 3, badge: 'STEP 04 · AMMETER +', title: 'DMM #1 mA Red Probe', desc: 'Connect DMM #1 mA port to hole B3 (series with PS+).', holes: ['B3'], type: 'wire', portX: 215, portY: 18, color: '#059669', portLabel: 'mA' },
+    { id: 4, badge: 'STEP 05 · AMMETER −', title: 'DMM #1 COM Black Probe', desc: 'Connect DMM #1 COM port to hole B6 (into 1 kΩ resistor).', holes: ['B6'], type: 'wire', portX: 295, portY: 18, color: '#d97706', portLabel: 'A COM' },
+    { id: 5, badge: 'STEP 06 · SUPPLY −', title: 'DC Supply (−) Return Lead', desc: 'Plug black ground return lead from PS− port into hole E16.', holes: ['E16'], type: 'wire', portX: 115, portY: 312, color: '#334155', portLabel: 'PS −', bottomPort: true },
+    { id: 6, badge: 'STEP 07 · VOLTMETER +', title: 'DMM #2 VΩ Red Probe', desc: 'Connect DMM #2 VΩ probe to hole A11 across the diode.', holes: ['A11'], type: 'wire', portX: 430, portY: 18, color: '#0284c7', portLabel: 'VΩ' },
+    { id: 7, badge: 'STEP 08 · VOLTMETER −', title: 'DMM #2 COM Black Probe', desc: 'Connect DMM #2 COM probe to hole A16 to close measurement loop.', holes: ['A16'], type: 'wire', portX: 525, portY: 18, color: '#7c3aed', portLabel: 'V COM' }
   ];
 }
 
@@ -777,42 +545,26 @@ function getStepsForMode(mode) {
    STATE & PHYSICS ENGINE
 ============================================================ */
 let state = {
-  mode: 'fwd',
-  currentStep: 0,       // 0 to 8 (8 means complete)
-  placedHolesInStep: [],// e.g. ['C6'] before 'C11' is clicked
-  powerOn: false,
-  supplyVoltage: 0.0,
-  resistorR: 1000.0,
-  zenerVzNominal: 6.2,
-  zenerRz: 10.0,
-  diodeVf: 0.72,
-  sweepActive: false,
-  sweepDir: 1,
-  loggedPoints: [],
-  hoveredHole: null
+  mode: 'fwd', currentStep: 0, placedHolesInStep: [], powerOn: false,
+  supplyVoltage: 0.0, resistorR: 1000.0, zenerVzNominal: 6.2, zenerRz: 10.0,
+  sweepActive: false, sweepDir: 1, loggedPoints: [], hoveredHole: null
 };
 
 const DIODE_MODELS = {
-  '5.2': { name: 'ULAB Bench Measured', Vz: 5.20, rz: 12.5, Vf: 0.70 },
-  '6.2': { name: 'Standard 1N4735A',   Vz: 6.20, rz: 10.0, Vf: 0.72 },
-  '5.1': { name: '1N4733A Zener',       Vz: 5.10, rz: 7.2,  Vf: 0.71 }
+  '5.2': { Vz: 5.20, rz: 12.5 },
+  '6.2': { Vz: 6.20, rz: 10.0 },
+  '5.1': { Vz: 5.10, rz: 7.2 }
 };
 
-function isCircuitComplete() {
-  return state.currentStep >= 8;
-}
-
+function isCircuitComplete() { return state.currentStep >= 8; }
 function changeModel() {
   const m = DIODE_MODELS[document.getElementById('diodeModel').value];
-  state.zenerVzNominal = m.Vz;
-  state.zenerRz = m.rz;
-  state.diodeVf = m.Vf;
-  updateAll();
+  state.zenerVzNominal = m.Vz; state.zenerRz = m.rz; updateAll();
 }
 
 function solveCircuit(Vs, mode) {
   if (!isCircuitComplete() || !state.powerOn || Vs <= 0) {
-    return { V_D: 0.0, I_mA: 0.0, P_mW: 0.0, stateDesc: isCircuitComplete() ? 'Zero Bias' : 'Incomplete Circuit' };
+    return { V_D: 0.0, I_mA: 0.0, P_mW: 0.0, stateDesc: isCircuitComplete() ? 'Zero Bias' : 'Incomplete' };
   }
   const R = state.resistorR;
   if (mode === 'fwd') {
@@ -821,45 +573,28 @@ function solveCircuit(Vs, mode) {
     for (let i = 0; i < 25; i++) {
       const expTerm = Math.exp(Vd / (n * Vt));
       const Id = Is * (expTerm - 1);
-      const f = Vs - Vd - Id * R;
-      const df = -1 - (Is * R / (n * Vt)) * expTerm;
-      const dV = f / df;
-      Vd -= dV;
-      if (Math.abs(dV) < 1e-6) break;
+      const dV = (Vs - Vd - Id * R) / (-1 - (Is * R / (n * Vt)) * expTerm);
+      Vd -= dV; if (Math.abs(dV) < 1e-6) break;
     }
-    const Id = Math.max(0, (Vs - Vd) / R);
-    const I_mA = Id * 1000.0;
-    const P_mW = Vd * I_mA;
-    const stateDesc = Vd < 0.6 ? 'Cut-off' : (Vd < 0.75 ? 'Transition Knee' : 'Active Conduction');
-    return { V_D: Vd, I_mA, P_mW, stateDesc };
+    const I_mA = Math.max(0, (Vs - Vd) / R) * 1000.0;
+    return { V_D: Vd, I_mA, P_mW: Vd * I_mA, stateDesc: Vd < 0.6 ? 'Cut-off' : (Vd < 0.75 ? 'Knee' : 'Conduction') };
   } else {
-    const Vz = state.zenerVzNominal, rz = state.zenerRz, kneeWidth = 0.18;
-    let low = 0.0, high = Vs, Vz_diode = 0.0;
+    const Vz = state.zenerVzNominal, rz = state.zenerRz, kneeW = 0.18;
+    let low = 0.0, high = Vs, Vz_d = 0.0;
     for (let iter = 0; iter < 40; iter++) {
       const mid = (low + high) / 2.0;
-      let Iz = 0.0;
-      if (mid < Vz - kneeWidth) {
-        Iz = 5e-7 * (mid / Vz);
-      } else {
-        const delta = mid - Vz;
-        Iz = 0.0005 * Math.exp(delta / kneeWidth) + (delta > 0 ? delta / rz : 0);
-      }
-      if (Iz * R + mid < Vs) low = mid;
-      else high = mid;
-      Vz_diode = mid;
+      const Iz = mid < Vz - kneeW ? 5e-7 * (mid / Vz) : (0.0005 * Math.exp((mid - Vz) / kneeW) + (mid > Vz ? (mid - Vz) / rz : 0));
+      if (Iz * R + mid < Vs) low = mid; else high = mid;
+      Vz_d = mid;
     }
-    const Iz_A = Math.max(0, (Vs - Vz_diode) / R);
-    const I_mA = Iz_A * 1000.0;
-    const P_mW = Vz_diode * I_mA;
-    let stateDesc = 'Reverse Blocking';
-    if (Vz_diode >= Vz - kneeWidth && Vz_diode < Vz + 0.02) stateDesc = 'Zener Knee';
-    else if (Vz_diode >= Vz + 0.02) stateDesc = 'Avalanche Breakdown';
-    return { V_D: Vz_diode, I_mA, P_mW, stateDesc };
+    const I_mA = Math.max(0, (Vs - Vz_d) / R) * 1000.0;
+    const desc = Vz_d < Vz - kneeW ? 'Blocking' : (Vz_d < Vz + 0.02 ? 'Knee' : 'Breakdown');
+    return { V_D: Vz_d, I_mA, P_mW: Vz_d * I_mA, stateDesc: desc };
   }
 }
 
 /* ============================================================
-   STEP-BY-STEP INTERACTION HANDLERS
+   INTERACTION HANDLERS
 ============================================================ */
 function setMode(newMode) {
   if (state.powerOn) togglePower();
@@ -868,96 +603,74 @@ function setMode(newMode) {
   document.getElementById('revBtn').className = 'mode-btn' + (newMode === 'rev' ? ' active rev' : '');
   document.getElementById('flowModeTag').textContent = newMode === 'fwd' ? 'Forward Flow' : 'Reverse Flow';
   document.getElementById('curveModeTag').textContent = newMode === 'fwd' ? 'Quadrant I: Forward' : 'Quadrant III: Reverse';
-
-  // Reset to step 1 (flip diode) if already wired, or stay at current step
   if (state.currentStep > 1) {
-    state.currentStep = 1;
-    state.placedHolesInStep = [];
-    showToast('Mode changed! Flip the Zener diode polarity at Step 02 (D11 ↔ D16).', 'normal');
+    state.currentStep = 1; state.placedHolesInStep = [];
+    showToast('Mode switched! Flip Zener Diode polarity at Step 02 (D11 ↔ D16).', 'normal');
   }
+  playSound('switch');
   updateAll();
 }
 
 function resetBoard() {
   if (state.powerOn) togglePower();
-  state.currentStep = 0;
-  state.placedHolesInStep = [];
-  state.supplyVoltage = 0;
+  state.currentStep = 0; state.placedHolesInStep = []; state.supplyVoltage = 0;
   document.getElementById('supplySlider').value = 0;
-  showToast('Board cleared. Click glowing hole C6, then C11 to insert the 1 kΩ resistor.', 'normal');
-  updateAll();
+  showToast('Board cleared. Click glowing hole C6, then C11.', 'normal');
+  playSound('switch'); updateAll();
 }
 
 function prevStep() {
   if (state.powerOn) togglePower();
-  if (state.placedHolesInStep.length > 0) {
-    state.placedHolesInStep = [];
-  } else if (state.currentStep > 0) {
-    state.currentStep--;
-  }
-  updateAll();
+  if (state.placedHolesInStep.length > 0) state.placedHolesInStep = [];
+  else if (state.currentStep > 0) state.currentStep--;
+  playSound('switch'); updateAll();
 }
 
 function placeCurrentStep() {
   const steps = getStepsForMode(state.mode);
   if (state.currentStep >= steps.length) return;
-  state.placedHolesInStep = [];
-  state.currentStep++;
-  if (isCircuitComplete()) {
-    showToast('✓ Circuit 8/8 Complete! Power Supply is now unlocked.', 'complete');
-  } else {
-    const next = steps[state.currentStep];
-    showToast(`Step ${state.currentStep + 1}: Click hole ${next.holes.join(' then ')} on the breadboard.`, 'normal');
-  }
+  state.placedHolesInStep = []; state.currentStep++;
+  playSound('snap');
+  if (isCircuitComplete()) showToast('✓ Circuit 8/8 Complete! Power Supply unlocked.', 'complete');
+  else showToast(`Step ${state.currentStep + 1}: Click hole ${steps[state.currentStep].holes.join(' then ')}.`, 'normal');
   updateAll();
 }
 
 function autoWireAll() {
-  state.placedHolesInStep = [];
-  state.currentStep = 8;
-  showToast('✓ All 8 parts auto-wired! Power Supply unlocked for measurements.', 'complete');
+  state.placedHolesInStep = []; state.currentStep = 8;
+  playSound('snap');
+  showToast('✓ All 8 parts auto-wired! Power Supply unlocked.', 'complete');
   updateAll();
 }
 
 function showToast(msg, type) {
-  const box = document.getElementById('boardToast');
-  const txt = document.getElementById('toastMsg');
-  box.className = 'board-toast' + (type === 'complete' ? ' complete' : (type === 'error' ? ' error' : ''));
-  txt.textContent = msg;
+  document.getElementById('boardToast').className = 'board-toast' + (type === 'complete' ? ' complete' : (type === 'error' ? ' error' : ''));
+  document.getElementById('toastMsg').textContent = msg;
 }
 
 /* ============================================================
-   BREADBOARD CANVAS GEOMETRY & CLICK HIT-TESTING
+   BREADBOARD CANVAS HIT-TESTING & HYPER-REALISTIC RENDERER
 ============================================================ */
 const bbCanvas = document.getElementById('breadboardCanvas');
 const bbCtx = bbCanvas.getContext('2d');
 const ROW_LETTERS = ['A','B','C','D','E','F','G','H','I','J'];
-const START_X = 90;
-const STEP_X = 28;
-const STEP_Y = 19;
-const TOTAL_COLS = 22;
+const START_X = 95, STEP_X = 28, STEP_Y = 19, TOTAL_COLS = 22;
 
 function getHoleCoords(holeName) {
-  const rowLetter = holeName[0];
+  const rIdx = ROW_LETTERS.indexOf(holeName[0]);
   const col = parseInt(holeName.slice(1));
-  const rIdx = ROW_LETTERS.indexOf(rowLetter);
-  const h = bbCanvas.height;
   const x = START_X + (col - 1) * STEP_X;
-  const y = rIdx < 5 ? (55 + rIdx * STEP_Y) : (h / 2 + 20 + (rIdx - 5) * STEP_Y);
+  const y = rIdx < 5 ? (72 + rIdx * STEP_Y) : (182 + (rIdx - 5) * STEP_Y);
   return { x, y, name: holeName };
 }
 
 function findNearestHole(mx, my) {
-  let best = null, bestDist = 14; // 14px click radius
+  let best = null, bestDist = 14;
   for (let c = 1; c <= TOTAL_COLS; c++) {
     for (let r = 0; r < 10; r++) {
-      const name = ROW_LETTERS[r] + c;
-      const pt = getHoleCoords(name);
+      const pt = getHoleCoords(ROW_LETTERS[r] + c);
       const d = Math.hypot(mx - pt.x, my - pt.y);
-      if (d < bestDist) {
-        bestDist = d;
-        best = pt;
-      }
+      if (d < bestDist) { bestDist = d; best = pt; }
     }
   }
   return best;
@@ -965,206 +678,276 @@ function findNearestHole(mx, my) {
 
 bbCanvas.addEventListener('mousemove', (e) => {
   const rect = bbCanvas.getBoundingClientRect();
-  const scaleX = bbCanvas.width / rect.width;
-  const scaleY = bbCanvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top) * scaleY;
+  const mx = (e.clientX - rect.left) * (bbCanvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (bbCanvas.height / rect.height);
   const hit = findNearestHole(mx, my);
   state.hoveredHole = hit ? hit.name : null;
-  document.getElementById('hoverHoleLabel').textContent = hit ? `Hole: ${hit.name}` : 'Hover: —';
+  document.getElementById('hoverHoleLabel').textContent = hit ? `Hole: ${hit.name}` : 'Hole: —';
 });
 
 bbCanvas.addEventListener('click', (e) => {
   if (isCircuitComplete()) return;
   const rect = bbCanvas.getBoundingClientRect();
-  const scaleX = bbCanvas.width / rect.width;
-  const scaleY = bbCanvas.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top) * scaleY;
-
+  const mx = (e.clientX - rect.left) * (bbCanvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (bbCanvas.height / rect.height);
   const hit = findNearestHole(mx, my);
   if (!hit) return;
 
   const steps = getStepsForMode(state.mode);
   const activeStep = steps[state.currentStep];
-  const remainingHoles = activeStep.holes.filter(h => !state.placedHolesInStep.includes(h));
+  const remaining = activeStep.holes.filter(h => !state.placedHolesInStep.includes(h));
 
-  if (remainingHoles.includes(hit.name)) {
+  if (remaining.includes(hit.name)) {
+    playSound('snap');
     state.placedHolesInStep.push(hit.name);
     if (state.placedHolesInStep.length === activeStep.holes.length) {
-      // Completed this step!
-      state.placedHolesInStep = [];
-      state.currentStep++;
-      if (isCircuitComplete()) {
-        showToast('✓ Circuit 8/8 Complete! Power Supply is now unlocked.', 'complete');
-      } else {
-        const next = steps[state.currentStep];
-        showToast(`Great! Next -> ${next.title}: Click hole ${next.holes.join(' then ')}.`, 'normal');
-      }
+      state.placedHolesInStep = []; state.currentStep++;
+      if (isCircuitComplete()) showToast('✓ Circuit 8/8 Complete! Power Supply unlocked.', 'complete');
+      else showToast(`Great! Next -> Click hole ${steps[state.currentStep].holes.join(' then ')}.`, 'normal');
     } else {
       const rem = activeStep.holes.filter(h => !state.placedHolesInStep.includes(h));
-      showToast(`Pin 1 placed at ${hit.name}! Now click glowing hole ${rem[0]}.`, 'normal');
+      showToast(`Pin 1 snapped into ${hit.name}! Now click ${rem[0]}.`, 'normal');
     }
     updateAll();
   } else {
-    showToast(`Wrong hole (${hit.name})! Click the glowing yellow hole: ${remainingHoles.join(' or ')}.`, 'error');
+    playSound('error');
+    showToast(`Wrong hole (${hit.name})! Click glowing yellow hole: ${remaining.join(' or ')}.`, 'error');
   }
 });
 
-/* ============================================================
-   RENDER BREADBOARD & COMPONENTS
-============================================================ */
 function drawBreadboard(res) {
-  const w = bbCanvas.width;
-  const h = bbCanvas.height;
+  const w = bbCanvas.width, h = bbCanvas.height;
   bbCtx.clearRect(0, 0, w, h);
 
-  // Body
-  bbCtx.fillStyle = '#1b2432';
-  bbCtx.strokeStyle = '#2c3c52';
+  // 1. Instrument Binding Posts along Top & Bottom Bezel
+  const steps = getStepsForMode(state.mode);
+  steps.forEach(st => {
+    if (st.type === 'wire') {
+      bbCtx.save();
+      // Port metallic ring
+      bbCtx.fillStyle = '#334155';
+      bbCtx.beginPath(); bbCtx.arc(st.portX, st.portY, 9, 0, Math.PI * 2); bbCtx.fill();
+      bbCtx.fillStyle = st.color;
+      bbCtx.beginPath(); bbCtx.arc(st.portX, st.portY, 5.5, 0, Math.PI * 2); bbCtx.fill();
+      bbCtx.fillStyle = '#cbd5e1'; bbCtx.font = 'bold 9.5px monospace'; bbCtx.textAlign = 'center';
+      bbCtx.fillText(st.portLabel, st.portX, st.bottomPort ? st.portY - 12 : st.portY + 18);
+      bbCtx.restore();
+    }
+  });
+
+  // 2. White ABS Plastic MB-102 Breadboard Shadow & Body
+  bbCtx.save();
+  bbCtx.shadowColor = 'rgba(0,0,0,0.65)';
+  bbCtx.shadowBlur = 18;
+  bbCtx.shadowOffsetY = 8;
+  const bbGrad = bbCtx.createLinearGradient(0, 42, 0, 288);
+  bbGrad.addColorStop(0, '#f8f6f0');
+  bbGrad.addColorStop(1, '#e8e4da');
+  bbCtx.fillStyle = bbGrad;
+  bbCtx.beginPath();
+  bbCtx.roundRect(52, 42, w - 104, 246, 8);
+  bbCtx.fill();
+  bbCtx.restore();
+
+  // Outer plastic bevel border
+  bbCtx.strokeStyle = '#c9c3b4';
   bbCtx.lineWidth = 2;
   bbCtx.beginPath();
-  bbCtx.roundRect(50, 22, w - 100, h - 44, 10);
-  bbCtx.fill();
+  bbCtx.roundRect(52, 42, w - 104, 246, 8);
   bbCtx.stroke();
 
-  // Groove
-  bbCtx.fillStyle = '#0d131c';
-  bbCtx.fillRect(60, h / 2 - 6, w - 120, 12);
+  // Power rail stripes (Red + and Blue -)
+  bbCtx.strokeStyle = '#dc2626'; bbCtx.lineWidth = 2;
+  bbCtx.beginPath(); bbCtx.moveTo(70, 52); bbCtx.lineTo(w - 70, 52); bbCtx.stroke();
+  bbCtx.strokeStyle = '#2563eb';
+  bbCtx.beginPath(); bbCtx.moveTo(70, 278); bbCtx.lineTo(w - 70, 278); bbCtx.stroke();
 
-  // Power rails
-  bbCtx.strokeStyle = '#ef4444';
-  bbCtx.lineWidth = 1.5;
-  bbCtx.beginPath(); bbCtx.moveTo(65, 32); bbCtx.lineTo(w - 65, 32); bbCtx.stroke();
-  bbCtx.strokeStyle = '#3b82f6';
-  bbCtx.beginPath(); bbCtx.moveTo(65, h - 32); bbCtx.lineTo(w - 65, h - 32); bbCtx.stroke();
+  // Central DIP Channel Groove (3D recessed)
+  const grooveGrad = bbCtx.createLinearGradient(0, 158, 0, 172);
+  grooveGrad.addColorStop(0, '#cbc5b6');
+  grooveGrad.addColorStop(0.5, '#e0dcd0');
+  grooveGrad.addColorStop(1, '#f2efe7');
+  bbCtx.fillStyle = grooveGrad;
+  bbCtx.fillRect(62, 158, w - 124, 14);
 
-  // Grid Holes
-  bbCtx.font = '10px monospace';
+  // Column Numbers (1-22) & Square Recessed Contact Sockets
+  bbCtx.font = 'bold 9.5px monospace';
   bbCtx.textAlign = 'center';
 
   for (let c = 1; c <= TOTAL_COLS; c++) {
     const x = START_X + (c - 1) * STEP_X;
-    bbCtx.fillStyle = '#64748b';
-    bbCtx.fillText(c, x, 44);
+    bbCtx.fillStyle = '#334155';
+    bbCtx.fillText(c, x, 64);
+
     for (let r = 0; r < 10; r++) {
       const pt = getHoleCoords(ROW_LETTERS[r] + c);
-      bbCtx.fillStyle = '#070b11';
-      bbCtx.beginPath();
-      bbCtx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-      bbCtx.fill();
-      bbCtx.strokeStyle = state.hoveredHole === pt.name ? '#00f2fe' : '#233044';
-      bbCtx.lineWidth = state.hoveredHole === pt.name ? 1.5 : 1;
-      bbCtx.stroke();
+      // Plastic chamfered rim
+      bbCtx.fillStyle = '#d1cbbd';
+      bbCtx.fillRect(pt.x - 4.5, pt.y - 4.5, 9, 9);
+      // Dark interior contact socket
+      bbCtx.fillStyle = '#1e242b';
+      bbCtx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
+      // Tiny bronze/silver contact gleam
+      bbCtx.fillStyle = '#64748b';
+      bbCtx.fillRect(pt.x - 1.5, pt.y - 1.5, 3, 1.5);
+
+      if (state.hoveredHole === pt.name) {
+        bbCtx.strokeStyle = '#0284c7';
+        bbCtx.lineWidth = 1.5;
+        bbCtx.strokeRect(pt.x - 5.5, pt.y - 5.5, 11, 11);
+      }
     }
   }
 
-  // Row labels
-  bbCtx.fillStyle = '#64748b';
+  // Row Letters A-J silkscreen
+  bbCtx.fillStyle = '#334155';
   for (let r = 0; r < 10; r++) {
     const pt = getHoleCoords(ROW_LETTERS[r] + '1');
-    bbCtx.fillText(ROW_LETTERS[r], 70, pt.y + 3);
+    bbCtx.fillText(ROW_LETTERS[r], 72, pt.y + 3);
   }
 
-  // Highlight active target holes with pulsing yellow glow
-  const steps = getStepsForMode(state.mode);
+  // Glowing Target Holes + Ghost Hover Preview
   if (!isCircuitComplete()) {
     const active = steps[state.currentStep];
-    const pulse = 0.55 + 0.45 * Math.sin(Date.now() / 220);
-
+    const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 200);
     active.holes.forEach(hName => {
       const pt = getHoleCoords(hName);
       const isPlaced = state.placedHolesInStep.includes(hName);
       bbCtx.save();
       if (isPlaced) {
-        bbCtx.fillStyle = '#05d59e';
+        bbCtx.fillStyle = '#10b981';
         bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2); bbCtx.fill();
       } else {
-        bbCtx.strokeStyle = `rgba(255, 183, 3, ${pulse})`;
-        bbCtx.fillStyle = `rgba(255, 183, 3, ${0.35 * pulse})`;
+        bbCtx.strokeStyle = `rgba(245, 158, 11, ${pulse})`;
+        bbCtx.fillStyle = `rgba(245, 158, 11, ${0.45 * pulse})`;
         bbCtx.lineWidth = 2.5;
-        bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 9, 0, Math.PI * 2); bbCtx.fill(); bbCtx.stroke();
-
-        bbCtx.fillStyle = '#ffb703';
-        bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); bbCtx.fill();
+        bbCtx.beginPath(); bbCtx.arc(pt.x, pt.y, 9.5, 0, Math.PI * 2); bbCtx.fill(); bbCtx.stroke();
       }
       bbCtx.restore();
     });
   }
 
-  // Draw Completed Parts (0 up to currentStep - 1)
+  // Render Completed Components (0 up to currentStep - 1)
   for (let i = 0; i < state.currentStep; i++) {
     const st = steps[i];
     if (st.type === 'resistor') {
-      const p1 = getHoleCoords(st.holes[0]);
-      const p2 = getHoleCoords(st.holes[1]);
-      drawResistor(p1.x, p1.y, p2.x, p2.y);
+      const p1 = getHoleCoords(st.holes[0]), p2 = getHoleCoords(st.holes[1]);
+      drawRealisticResistor(p1.x, p1.y, p2.x, p2.y);
     } else if (st.type === 'zener') {
-      const p1 = getHoleCoords(st.holes[0]);
-      const p2 = getHoleCoords(st.holes[1]);
-      drawZener(p1.x, p1.y, p2.x, p2.y, state.mode === 'rev');
+      const p1 = getHoleCoords(st.holes[0]), p2 = getHoleCoords(st.holes[1]);
+      drawRealisticZener(p1.x, p1.y, p2.x, p2.y, state.mode === 'rev', res.P_mW);
     } else if (st.type === 'wire') {
       const p1 = getHoleCoords(st.holes[0]);
-      drawCurvedWire(st.from.x, st.from.y, p1.x, p1.y, st.color, res);
+      drawRealisticWire(st.portX, st.portY, p1.x, p1.y, st.color, res);
     }
   }
 
-  function drawResistor(x1, y1, x2, y2) {
+  function drawRealisticResistor(x1, y1, x2, y2) {
     bbCtx.save();
-    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.5;
-    bbCtx.beginPath();
-    bbCtx.moveTo(x1, y1); bbCtx.lineTo(x1, y1 - 9); bbCtx.lineTo(x2, y1 - 9); bbCtx.lineTo(x2, y2);
-    bbCtx.stroke();
+    const cy = y1 - 12, cx = (x1 + x2) / 2;
+    // Drop shadow on white breadboard
+    bbCtx.strokeStyle = 'rgba(0,0,0,0.22)'; bbCtx.lineWidth = 5;
+    bbCtx.beginPath(); bbCtx.moveTo(x1 + 3, y1 + 3); bbCtx.lineTo(x1 + 3, cy + 5); bbCtx.lineTo(x2 + 3, cy + 5); bbCtx.lineTo(x2 + 3, y2 + 3); bbCtx.stroke();
 
-    const cx = (x1 + x2) / 2, cy = y1 - 9, len = 42, rad = 6.5;
-    bbCtx.fillStyle = '#d4b483'; bbCtx.strokeStyle = '#8c704b'; bbCtx.lineWidth = 1;
-    bbCtx.beginPath(); bbCtx.roundRect(cx - len / 2, cy - rad, len, rad * 2, 4); bbCtx.fill(); bbCtx.stroke();
+    // Tinned copper metallic leads
+    const leadGrad = bbCtx.createLinearGradient(x1, cy, x2, cy);
+    leadGrad.addColorStop(0, '#94a3b8'); leadGrad.addColorStop(0.5, '#e2e8f0'); leadGrad.addColorStop(1, '#64748b');
+    bbCtx.strokeStyle = leadGrad; bbCtx.lineWidth = 2.6;
+    bbCtx.beginPath(); bbCtx.moveTo(x1, y1); bbCtx.lineTo(x1, cy); bbCtx.lineTo(x2, cy); bbCtx.lineTo(x2, y2); bbCtx.stroke();
 
-    ['#6e3b15', '#0f172a', '#dc2626', '#d4af37'].forEach((col, idx) => {
+    // Peanut ceramic body with 3D cylindrical shading
+    const len = 48, rad = 7;
+    const bodyGrad = bbCtx.createLinearGradient(0, cy - rad, 0, cy + rad);
+    bodyGrad.addColorStop(0, '#f3dcb3');
+    bodyGrad.addColorStop(0.3, '#e6c690');
+    bodyGrad.addColorStop(0.85, '#b8945e');
+    bodyGrad.addColorStop(1, '#8c6d40');
+    bbCtx.fillStyle = bodyGrad;
+    bbCtx.beginPath(); bbCtx.roundRect(cx - len / 2, cy - rad, len, rad * 2, 5); bbCtx.fill();
+
+    // Color bands (Brown, Black, Red, Gold)
+    ['#5c2d0c', '#0f172a', '#dc2626', '#eab308'].forEach((col, idx) => {
       bbCtx.fillStyle = col;
-      bbCtx.fillRect(cx - 14 + idx * 8, cy - rad, 4, rad * 2);
+      bbCtx.fillRect(cx - 16 + idx * 9, cy - rad, 4, rad * 2);
     });
+    // Specular shine strip
+    bbCtx.fillStyle = 'rgba(255,255,255,0.35)';
+    bbCtx.fillRect(cx - len / 2 + 4, cy - rad + 1.5, len - 8, 2);
     bbCtx.restore();
   }
 
-  function drawZener(x1, y1, x2, y2, isRev) {
+  function drawRealisticZener(x1, y1, x2, y2, isRev, pMw) {
     bbCtx.save();
-    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.5;
-    bbCtx.beginPath();
-    bbCtx.moveTo(x1, y1); bbCtx.lineTo(x1, y1 + 11); bbCtx.lineTo(x2, y1 + 11); bbCtx.lineTo(x2, y2);
-    bbCtx.stroke();
+    const cy = y1 + 14, cx = (x1 + x2) / 2;
 
-    const cx = (x1 + x2) / 2, cy = y1 + 11, len = 38, rad = 6.5;
-    bbCtx.fillStyle = 'rgba(239, 68, 68, 0.8)'; bbCtx.strokeStyle = '#f87171'; bbCtx.lineWidth = 1;
-    bbCtx.beginPath(); bbCtx.roundRect(cx - len / 2, cy - rad, len, rad * 2, 3); bbCtx.fill(); bbCtx.stroke();
+    // Thermal glow if > 350 mW
+    if (state.powerOn && pMw > 350) {
+      bbCtx.shadowColor = 'rgba(239, 68, 68, 0.9)';
+      bbCtx.shadowBlur = 18;
+    }
 
-    bbCtx.fillStyle = '#0f172a';
-    if (!isRev) bbCtx.fillRect(cx + len / 2 - 7, cy - rad, 5, rad * 2);
-    else bbCtx.fillRect(cx - len / 2 + 2, cy - rad, 5, rad * 2);
+    // Cast shadow
+    bbCtx.strokeStyle = 'rgba(0,0,0,0.22)'; bbCtx.lineWidth = 5;
+    bbCtx.beginPath(); bbCtx.moveTo(x1 + 3, y1 + 3); bbCtx.lineTo(x1 + 3, cy + 5); bbCtx.lineTo(x2 + 3, cy + 5); bbCtx.lineTo(x2 + 3, y2 + 3); bbCtx.stroke();
 
-    bbCtx.fillStyle = '#fff'; bbCtx.font = '8.5px sans-serif';
-    bbCtx.fillText(isRev ? '⮜ ZENER (K–A)' : 'ZENER (A–K) ⮞', cx, cy + 20);
+    // Metallic leads
+    bbCtx.strokeStyle = '#94a3b8'; bbCtx.lineWidth = 2.6;
+    bbCtx.beginPath(); bbCtx.moveTo(x1, y1); bbCtx.lineTo(x1, cy); bbCtx.lineTo(x2, cy); bbCtx.lineTo(x2, y2); bbCtx.stroke();
+
+    // DO-35 Glass Encapsulation
+    const len = 40, rad = 6.5;
+    const glassGrad = bbCtx.createLinearGradient(0, cy - rad, 0, cy + rad);
+    glassGrad.addColorStop(0, '#fca5a5');
+    glassGrad.addColorStop(0.35, '#ef4444');
+    glassGrad.addColorStop(0.85, '#991b1b');
+    glassGrad.addColorStop(1, '#450a0a');
+    bbCtx.fillStyle = glassGrad;
+    bbCtx.beginPath(); bbCtx.roundRect(cx - len / 2, cy - rad, len, rad * 2, 3.5); bbCtx.fill();
+
+    // Black Cathode Band
+    bbCtx.fillStyle = '#090d14';
+    if (!isRev) bbCtx.fillRect(cx + len / 2 - 8, cy - rad, 5.5, rad * 2);
+    else bbCtx.fillRect(cx - len / 2 + 2.5, cy - rad, 5.5, rad * 2);
+
+    // Glossy glass highlight
+    bbCtx.fillStyle = 'rgba(255,255,255,0.5)';
+    bbCtx.fillRect(cx - len / 2 + 3, cy - rad + 1.5, len - 6, 1.8);
+
+    // Polarity silkscreen helper
+    bbCtx.fillStyle = '#1e293b'; bbCtx.font = 'bold 8.5px monospace'; bbCtx.textAlign = 'center';
+    bbCtx.fillText(isRev ? 'K ◀── A' : 'A ──▶ K', cx, cy + 17);
     bbCtx.restore();
   }
 
-  function drawCurvedWire(x1, y1, x2, y2, color, resObj) {
+  function drawRealisticWire(x1, y1, x2, y2, color, resObj) {
     bbCtx.save();
-    bbCtx.strokeStyle = color; bbCtx.lineWidth = 3;
-    bbCtx.beginPath();
-    bbCtx.moveTo(x1, y1);
-    const midX = (x1 + x2) / 2, midY = (y1 + y2) / 2 + 16;
-    bbCtx.quadraticCurveTo(midX, midY, x2, y2);
-    bbCtx.stroke();
+    const midX = (x1 + x2) / 2, midY = (y1 + y2) / 2 + 22;
 
-    bbCtx.fillStyle = '#e2e8f0';
-    bbCtx.beginPath(); bbCtx.arc(x2, y2, 4.5, 0, Math.PI * 2); bbCtx.fill();
+    // Soft drop shadow on breadboard
+    bbCtx.strokeStyle = 'rgba(0,0,0,0.28)'; bbCtx.lineWidth = 4.5;
+    bbCtx.beginPath(); bbCtx.moveTo(x1 + 4, y1 + 5); bbCtx.quadraticCurveTo(midX + 4, midY + 5, x2 + 4, y2 + 5); bbCtx.stroke();
 
+    // Insulated PVC Wire
+    bbCtx.strokeStyle = color; bbCtx.lineWidth = 3.5; bbCtx.lineCap = 'round';
+    bbCtx.beginPath(); bbCtx.moveTo(x1, y1); bbCtx.quadraticCurveTo(midX, midY, x2, y2); bbCtx.stroke();
+
+    // Specular highlight along PVC insulation
+    bbCtx.strokeStyle = 'rgba(255,255,255,0.28)'; bbCtx.lineWidth = 1;
+    bbCtx.beginPath(); bbCtx.moveTo(x1, y1 - 0.8); bbCtx.quadraticCurveTo(midX, midY - 0.8, x2, y2 - 0.8); bbCtx.stroke();
+
+    // Black/colored plastic pin boot entering breadboard hole
+    bbCtx.fillStyle = '#1e293b';
+    bbCtx.beginPath(); bbCtx.arc(x2, y2, 4.8, 0, Math.PI * 2); bbCtx.fill();
+    bbCtx.fillStyle = color;
+    bbCtx.beginPath(); bbCtx.arc(x2, y2, 2.5, 0, Math.PI * 2); bbCtx.fill();
+
+    // Animated current flow pulses
     if (isCircuitComplete() && state.powerOn && resObj.I_mA > 0.05) {
-      const t = (Date.now() % 1400) / 1400;
+      const t = (Date.now() % 1300) / 1300;
       const px = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
       const py = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * midY + t * t * y2;
-      bbCtx.fillStyle = '#fff';
-      bbCtx.beginPath(); bbCtx.arc(px, py, 3, 0, Math.PI * 2); bbCtx.fill();
+      bbCtx.fillStyle = '#fff'; bbCtx.shadowColor = '#fff'; bbCtx.shadowBlur = 6;
+      bbCtx.beginPath(); bbCtx.arc(px, py, 2.6, 0, Math.PI * 2); bbCtx.fill();
     }
     bbCtx.restore();
   }
@@ -1179,97 +962,71 @@ const scopeCtx = scopeCanvas.getContext('2d');
 function drawScope(res) {
   const w = scopeCanvas.width, h = scopeCanvas.height;
   scopeCtx.clearRect(0, 0, w, h);
-  scopeCtx.fillStyle = '#03080e';
-  scopeCtx.fillRect(0, 0, w, h);
+  scopeCtx.fillStyle = '#02060b'; scopeCtx.fillRect(0, 0, w, h);
 
-  scopeCtx.strokeStyle = '#0e2433'; scopeCtx.lineWidth = 1;
-  for (let i = 0; i <= 10; i++) {
-    scopeCtx.beginPath(); scopeCtx.moveTo(i * (w / 10), 0); scopeCtx.lineTo(i * (w / 10), h); scopeCtx.stroke();
-  }
-  for (let j = 0; j <= 8; j++) {
-    scopeCtx.beginPath(); scopeCtx.moveTo(0, j * (h / 8)); scopeCtx.lineTo(w, j * (h / 8)); scopeCtx.stroke();
-  }
+  scopeCtx.strokeStyle = '#0d2230'; scopeCtx.lineWidth = 1;
+  for (let i = 0; i <= 10; i++) { scopeCtx.beginPath(); scopeCtx.moveTo(i*(w/10), 0); scopeCtx.lineTo(i*(w/10), h); scopeCtx.stroke(); }
+  for (let j = 0; j <= 8; j++) { scopeCtx.beginPath(); scopeCtx.moveTo(0, j*(h/8)); scopeCtx.lineTo(w, j*(h/8)); scopeCtx.stroke(); }
 
-  let originX, originY, scaleV, scaleI;
-  if (state.mode === 'fwd') {
-    originX = 50; originY = h - 38;
-    scaleV = (w - 80) / 1.2; scaleI = (h - 65) / 15.0;
-  } else {
-    originX = w - 50; originY = 38;
-    scaleV = (w - 90) / 10.0; scaleI = (h - 65) / 15.0;
-  }
+  let ox, oy, sv, si;
+  if (state.mode === 'fwd') { ox = 50; oy = h - 38; sv = (w - 80)/1.2; si = (h - 65)/15.0; }
+  else { ox = w - 50; oy = 38; sv = (w - 90)/10.0; si = (h - 65)/15.0; }
 
   scopeCtx.strokeStyle = '#22d3ee'; scopeCtx.lineWidth = 1.5;
-  scopeCtx.beginPath();
-  scopeCtx.moveTo(originX, 0); scopeCtx.lineTo(originX, h);
-  scopeCtx.moveTo(0, originY); scopeCtx.lineTo(w, originY);
-  scopeCtx.stroke();
+  scopeCtx.beginPath(); scopeCtx.moveTo(ox, 0); scopeCtx.lineTo(ox, h); scopeCtx.moveTo(0, oy); scopeCtx.lineTo(w, oy); scopeCtx.stroke();
 
   scopeCtx.fillStyle = '#67e8f9'; scopeCtx.font = '10px monospace';
   if (state.mode === 'fwd') {
-    scopeCtx.fillText('0 V', originX + 3, originY + 13);
-    scopeCtx.fillText('0.7 V', originX + 0.7 * scaleV - 10, originY + 13);
-    scopeCtx.fillText('VD (V) ➔', w - 65, originY - 6);
-    scopeCtx.fillText('▲ ID (mA)', originX + 6, 18);
+    scopeCtx.fillText('0 V', ox+3, oy+13); scopeCtx.fillText('0.7 V', ox+0.7*sv-10, oy+13);
+    scopeCtx.fillText('VD (V) ➔', w-65, oy-6); scopeCtx.fillText('▲ ID (mA)', ox+6, 18);
   } else {
-    scopeCtx.fillText('0 V', originX - 20, originY - 8);
-    scopeCtx.fillText('-5 V', originX - 5 * scaleV - 12, originY - 8);
-    scopeCtx.fillText('⮜ -Vz (V)', 16, originY - 8);
-    scopeCtx.fillText('▼ -Iz (mA)', originX - 68, h - 12);
+    scopeCtx.fillText('0 V', ox-20, oy-8); scopeCtx.fillText('-5 V', ox-5*sv-12, oy-8);
+    scopeCtx.fillText('⮜ -Vz (V)', 16, oy-8); scopeCtx.fillText('▼ -Iz (mA)', ox-68, h-12);
   }
 
   if (!isCircuitComplete()) {
-    scopeCtx.fillStyle = 'rgba(255, 183, 3, 0.7)';
-    scopeCtx.font = '13px sans-serif';
-    scopeCtx.textAlign = 'center';
-    scopeCtx.fillText('Complete Breadboard Wiring (8/8) to Activate Curve Tracer', w / 2, h / 2);
-    scopeCtx.textAlign = 'left';
-    return;
+    scopeCtx.fillStyle = 'rgba(255,183,3,0.75)'; scopeCtx.font = '13px sans-serif'; scopeCtx.textAlign = 'center';
+    scopeCtx.fillText('Wire 8/8 Parts on Breadboard to Activate Scope', w/2, h/2);
+    scopeCtx.textAlign = 'left'; return;
   }
 
-  // Theoretical characteristic curve
   scopeCtx.save();
   scopeCtx.strokeStyle = state.mode === 'fwd' ? '#05d59e' : '#ffb703';
-  scopeCtx.lineWidth = 2.5;
-  scopeCtx.shadowColor = state.mode === 'fwd' ? 'rgba(5,213,158,0.7)' : 'rgba(255,183,3,0.7)';
-  scopeCtx.shadowBlur = 8;
+  scopeCtx.lineWidth = 2.5; scopeCtx.shadowColor = scopeCtx.strokeStyle; scopeCtx.shadowBlur = 8;
   scopeCtx.beginPath();
-  const maxSweep = state.mode === 'fwd' ? 1.2 : 25.0;
+  const maxS = state.mode === 'fwd' ? 1.2 : 25.0;
   let first = true;
-  for (let sV = 0; sV <= maxSweep; sV += 0.05) {
+  for (let sV = 0; sV <= maxS; sV += 0.05) {
     const pt = solveCircuit(sV, state.mode);
-    const px = state.mode === 'fwd' ? originX + pt.V_D * scaleV : originX - pt.V_D * scaleV;
-    const py = state.mode === 'fwd' ? originY - pt.I_mA * scaleI : originY + pt.I_mA * scaleI;
+    const px = state.mode === 'fwd' ? ox + pt.V_D*sv : ox - pt.V_D*sv;
+    const py = state.mode === 'fwd' ? oy - pt.I_mA*si : oy + pt.I_mA*si;
     if (first) { scopeCtx.moveTo(px, py); first = false; } else scopeCtx.lineTo(px, py);
   }
-  scopeCtx.stroke();
-  scopeCtx.restore();
+  scopeCtx.stroke(); scopeCtx.restore();
 
   if (state.powerOn) {
-    const qx = state.mode === 'fwd' ? originX + res.V_D * scaleV : originX - res.V_D * scaleV;
-    const qy = state.mode === 'fwd' ? originY - res.I_mA * scaleI : originY + res.I_mA * scaleI;
-
+    const qx = state.mode === 'fwd' ? ox + res.V_D*sv : ox - res.V_D*sv;
+    const qy = state.mode === 'fwd' ? oy - res.I_mA*si : oy + res.I_mA*si;
     scopeCtx.save();
     scopeCtx.fillStyle = '#fff'; scopeCtx.shadowColor = '#00f2fe'; scopeCtx.shadowBlur = 12;
-    scopeCtx.beginPath(); scopeCtx.arc(qx, qy, 5, 0, Math.PI * 2); scopeCtx.fill();
-
+    scopeCtx.beginPath(); scopeCtx.arc(qx, qy, 5, 0, Math.PI*2); scopeCtx.fill();
     scopeCtx.strokeStyle = 'rgba(0,242,254,0.4)'; scopeCtx.setLineDash([3,3]);
-    scopeCtx.beginPath(); scopeCtx.moveTo(originX, qy); scopeCtx.lineTo(qx, qy); scopeCtx.lineTo(qx, originY); scopeCtx.stroke();
-
+    scopeCtx.beginPath(); scopeCtx.moveTo(ox, qy); scopeCtx.lineTo(qx, qy); scopeCtx.lineTo(qx, oy); scopeCtx.stroke();
     const txt = `(${res.V_D.toFixed(2)}V, ${res.I_mA.toFixed(2)}mA)`;
     scopeCtx.fillStyle = '#08121f'; scopeCtx.strokeStyle = '#00f2fe'; scopeCtx.setLineDash([]);
-    scopeCtx.fillRect(qx + 8, qy - 22, 108, 18); scopeCtx.strokeRect(qx + 8, qy - 22, 108, 18);
-    scopeCtx.fillStyle = '#00f2fe'; scopeCtx.fillText(txt, qx + 12, qy - 9);
+    scopeCtx.fillRect(qx+8, qy-22, 108, 18); scopeCtx.strokeRect(qx+8, qy-22, 108, 18);
+    scopeCtx.fillStyle = '#00f2fe'; scopeCtx.fillText(txt, qx+12, qy-9);
     scopeCtx.restore();
   }
 }
 
 /* ============================================================
-   CONTROLS, UI SYNC & DATA LOGGER
+   INSTRUMENTS & LOGGER SYNC
 ============================================================ */
 function togglePower() {
   if (!isCircuitComplete()) return;
   state.powerOn = !state.powerOn;
+  playSound('switch');
   if (!state.powerOn && state.sweepActive) toggleAutoSweep();
   updateAll();
 }
@@ -1282,73 +1039,47 @@ function setVoltage(v) {
   updateAll();
 }
 
-function stepVoltage(d) {
-  setVoltage(Math.min(25, Math.max(0, state.supplyVoltage + d)));
-}
-
-function onSliderInput(val) {
-  state.supplyVoltage = parseFloat(val);
-  updateAll();
-}
+function stepVoltage(d) { setVoltage(Math.min(25, Math.max(0, state.supplyVoltage + d))); }
+function onSliderInput(val) { state.supplyVoltage = parseFloat(val); updateAll(); }
 
 function updateAll() {
-  const steps = getStepsForMode(state.mode);
-  const doneCount = state.currentStep;
-  const complete = isCircuitComplete();
-
-  // Progress & Badges
+  const steps = getStepsForMode(state.mode), doneCount = state.currentStep, complete = isCircuitComplete();
   document.getElementById('wiringBadge').textContent = `${doneCount} / 8 Parts Placed`;
   document.getElementById('wiringBadge').className = 'tag ' + (complete ? 'green' : 'amber');
   document.getElementById('progressLabel').textContent = `${doneCount} of 8 parts placed`;
-  document.getElementById('progressPct').textContent = Math.round((doneCount / 8) * 100) + '%';
-  document.getElementById('progressFill').style.width = ((doneCount / 8) * 100) + '%';
+  document.getElementById('progressPct').textContent = Math.round((doneCount/8)*100) + '%';
+  document.getElementById('progressFill').style.width = ((doneCount/8)*100) + '%';
 
-  // Active step card
   document.getElementById('prevStepBtn').disabled = (doneCount === 0 && state.placedHolesInStep.length === 0);
   document.getElementById('placeStepBtn').disabled = complete;
   document.getElementById('autoWireBtn').disabled = complete;
 
-  const badge = document.getElementById('stepBadge');
-  const title = document.getElementById('stepTitle');
-  const desc = document.getElementById('stepDesc');
-  const pills = document.getElementById('holePills');
+  const badge = document.getElementById('stepBadge'), title = document.getElementById('stepTitle');
+  const desc = document.getElementById('stepDesc'), pills = document.getElementById('holePills');
 
   if (complete) {
-    badge.textContent = '✓ COMPLETE (8/8)';
-    badge.className = 'step-badge done';
+    badge.textContent = '✓ COMPLETE (8/8)'; badge.className = 'step-badge done';
     title.textContent = 'Circuit Assembly Verified!';
-    desc.textContent = 'All 8 components and meter probes are connected. Turn POWER ON below to sweep DC voltage and trace the V–I curve.';
+    desc.textContent = 'Turn POWER ON below to sweep DC voltage and trace the real-time V–I curve.';
     pills.innerHTML = '';
   } else {
     const s = steps[doneCount];
-    badge.textContent = s.badge;
-    badge.className = 'step-badge';
-    title.textContent = s.title;
-    desc.textContent = s.desc;
+    badge.textContent = s.badge; badge.className = 'step-badge';
+    title.textContent = s.title; desc.textContent = s.desc;
     pills.innerHTML = s.holes.map(h => {
-      const placed = state.placedHolesInStep.includes(h);
-      return `<span class="hole-pill ${placed ? 'placed' : ''}">${placed ? '✓ ' : ''}${h}</span>`;
+      const p = state.placedHolesInStep.includes(h);
+      return `<span class="hole-pill ${p?'placed':''}">${p?'✓ ':''}${h}</span>`;
     }).join('');
   }
 
-  // Step checklist
-  const listEl = document.getElementById('stepList');
-  listEl.innerHTML = steps.map((s, idx) => {
-    let cls = 'step-item';
-    let icon = '○';
-    if (idx < doneCount) { cls += ' done'; icon = '✓'; }
-    else if (idx === doneCount) { cls += ' current'; icon = '▶'; }
-    return `<div class="${cls}"><span>${icon} 0${idx+1}. ${s.title}</span><span style="font-family:var(--font-mono);">${s.holes.join('↔')}</span></div>`;
+  document.getElementById('stepList').innerHTML = steps.map((s, idx) => {
+    const cls = idx < doneCount ? 'step-item done' : (idx === doneCount ? 'step-item current' : 'step-item');
+    return `<div class="${cls}"><span>${idx<doneCount?'✓':(idx===doneCount?'▶':'○')} 0${idx+1}. ${s.title}</span><span style="font-family:var(--font-mono);">${s.holes.join('↔')}</span></div>`;
   }).join('');
 
-  // Power lock interlock
-  const lockTag = document.getElementById('powerLockTag');
-  const pwrBtn = document.getElementById('pwrBtn');
-  const psLed = document.getElementById('psLed');
-
-  lockTag.textContent = complete ? '🔓 Circuit Ready' : '🔒 Complete Wiring to Unlock Power';
+  const lockTag = document.getElementById('powerLockTag'), pwrBtn = document.getElementById('pwrBtn'), psLed = document.getElementById('psLed');
+  lockTag.textContent = complete ? '🔓 Unlocked' : '🔒 Complete Wiring to Unlock';
   lockTag.className = 'tag ' + (complete ? 'green' : 'amber');
-
   pwrBtn.disabled = !complete;
   document.getElementById('supplySlider').disabled = !complete;
   document.getElementById('stepMinusBtn').disabled = !complete;
@@ -1357,36 +1088,25 @@ function updateAll() {
   document.getElementById('logBtn').disabled = !complete || !state.powerOn;
   document.querySelectorAll('.preset-chip').forEach(c => c.disabled = !complete);
 
-  if (!complete) {
-    pwrBtn.textContent = 'LOCKED (WIRE 8/8)';
-    pwrBtn.className = 'power-btn';
-    psLed.className = 'led-indicator';
-  } else if (state.powerOn) {
-    pwrBtn.textContent = 'POWER ON';
-    pwrBtn.className = 'power-btn on';
-    psLed.className = 'led-indicator active';
-  } else {
-    pwrBtn.textContent = 'POWER OFF';
-    pwrBtn.className = 'power-btn';
-    psLed.className = 'led-indicator';
-  }
+  if (!complete) { pwrBtn.textContent = 'LOCKED'; pwrBtn.className = 'power-btn'; psLed.className = 'led-indicator'; }
+  else if (state.powerOn) { pwrBtn.textContent = 'POWER ON'; pwrBtn.className = 'power-btn on'; psLed.className = 'led-indicator active'; }
+  else { pwrBtn.textContent = 'POWER OFF'; pwrBtn.className = 'power-btn'; psLed.className = 'led-indicator'; }
 
-  // Physics & Meters
   const res = solveCircuit(state.supplyVoltage, state.mode);
   document.getElementById('dispSupply').textContent = (complete && state.powerOn) ? state.supplyVoltage.toFixed(2) : '0.00';
   document.getElementById('dispCurrent').textContent = res.I_mA.toFixed(2);
   document.getElementById('dispVoltage').textContent = res.V_D.toFixed(2);
   document.getElementById('dispPowerMw').textContent = res.P_mW.toFixed(1) + ' mW';
-  document.getElementById('diodeStateText').textContent = 'State: ' + res.stateDesc;
+  document.getElementById('diodeStateText').textContent = res.stateDesc;
 
-  const pct = Math.min(100, (res.P_mW / 500) * 100);
+  const pct = Math.min(100, (res.P_mW/500)*100);
   const fill = document.getElementById('pwrBarFill');
   fill.style.width = pct + '%';
   fill.style.background = pct > 80 ? 'var(--accent-red)' : (pct > 50 ? 'var(--accent-amber)' : 'var(--accent-mint)');
 
   document.getElementById('resVz').textContent = state.zenerVzNominal.toFixed(2) + ' V';
   document.getElementById('resRz').textContent = state.zenerRz.toFixed(1) + ' Ω';
-  document.getElementById('resStaticRz').textContent = res.I_mA > 0.1 ? ((res.V_D / (res.I_mA / 1000)).toFixed(0) + ' Ω') : '—';
+  document.getElementById('resStaticRz').textContent = res.I_mA > 0.1 ? ((res.V_D/(res.I_mA/1000)).toFixed(0)+' Ω') : '—';
 
   drawBreadboard(res);
   drawScope(res);
@@ -1396,39 +1116,31 @@ function logCurrentPoint() {
   if (!isCircuitComplete() || !state.powerOn) return;
   const res = solveCircuit(state.supplyVoltage, state.mode);
   state.loggedPoints.push({
-    id: state.loggedPoints.length + 1,
-    mode: state.mode.toUpperCase(),
+    id: state.loggedPoints.length+1, mode: state.mode.toUpperCase(),
     Vs: state.supplyVoltage.toFixed(2),
-    Vd: (state.mode === 'rev' ? '-' : '') + res.V_D.toFixed(2),
-    Id: (state.mode === 'rev' ? '-' : '') + res.I_mA.toFixed(2),
-    Pw: res.P_mW.toFixed(1),
-    state: res.stateDesc
+    Vd: (state.mode==='rev'?'-':'') + res.V_D.toFixed(2),
+    Id: (state.mode==='rev'?'-':'') + res.I_mA.toFixed(2),
+    Pw: res.P_mW.toFixed(1), state: res.stateDesc
   });
+  playSound('snap');
   renderTable();
 }
 
 function renderTable() {
-  const tbody = document.getElementById('obsTableBody');
   document.getElementById('logCountLabel').textContent = `(${state.loggedPoints.length})`;
-  tbody.innerHTML = state.loggedPoints.map(p => `
-    <tr>
-      <td>${p.id}</td>
-      <td><span class="tag ${p.mode==='FWD'?'green':'blue'}">${p.mode}</span></td>
-      <td>${p.Vs}</td><td>${p.Vd}</td><td>${p.Id}</td><td>${p.Pw}</td><td>${p.state}</td>
-    </tr>
+  document.getElementById('obsTableBody').innerHTML = state.loggedPoints.map(p => `
+    <tr><td>${p.id}</td><td><span class="tag ${p.mode==='FWD'?'green':'blue'}">${p.mode}</span></td>
+    <td>${p.Vs}</td><td>${p.Vd}</td><td>${p.Id}</td><td>${p.Pw}</td><td>${p.state}</td></tr>
   `).join('');
 }
-
 function clearTable() { state.loggedPoints = []; renderTable(); }
-
 function exportCSV() {
   if (!state.loggedPoints.length) return alert('No data logged yet!');
   let csv = 'Sample,Mode,Supply_Vs(V),Diode_VD(V),Current_ID(mA),Power_PD(mW),State\n';
   state.loggedPoints.forEach(p => csv += `${p.id},${p.mode},${p.Vs},${p.Vd},${p.Id},${p.Pw},${p.state}\n`);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = `EEE1302_Lab02_Data.csv`;
-  a.click();
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'EEE1302_Lab02_Data.csv'; a.click();
 }
 
 let sweepTimer = null;
@@ -1438,8 +1150,7 @@ function toggleAutoSweep() {
   const btn = document.getElementById('autoSweepBtn');
   if (state.sweepActive) {
     if (!state.powerOn) state.powerOn = true;
-    btn.textContent = '⏸ Pause'; btn.className = 'btn btn-sweep running';
-    runSweepStep();
+    btn.textContent = '⏸ Pause'; btn.className = 'btn btn-sweep running'; runSweepStep();
   } else {
     btn.textContent = '▶ Auto Sweep'; btn.className = 'btn btn-sweep';
     if (sweepTimer) cancelAnimationFrame(sweepTimer);
@@ -1457,7 +1168,6 @@ function runSweepStep() {
   sweepTimer = requestAnimationFrame(runSweepStep);
 }
 
-// Animation loop for pulsing yellow target holes and electron flow
 window.onload = () => {
   updateAll();
   setInterval(() => {
